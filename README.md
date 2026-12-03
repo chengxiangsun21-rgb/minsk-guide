@@ -2,14 +2,16 @@
 
 主题：白俄罗斯首都明斯克的城市漫游指南（景点、美食、三日行程、实用贴士）。
 实现：纯 Python 标准库，不依赖任何第三方包；内容写在脚本的数据区，
-运行脚本即可生成完整的静态网页 `index.html`。
+运行脚本即可生成 4 个静态网页：`index.html` 首页 +
+`faq.html`、`checklist.html`、`blog.html` 三个独立页面。
 
 ## 文件说明
 
 | 文件 | 说明 |
 | --- | --- |
 | `generate.py` | 唯一的源码：数据区（景点/美食/行程/贴士）+ 渲染函数 + HTML 模板 |
-| `index.html` | 运行 `generate.py` 后生成的网页，浏览器直接打开即可查看 |
+| `index.html` | 运行 `generate.py` 后生成的首页，浏览器直接打开即可查看 |
+| `faq.html` / `checklist.html` / `blog.html` | FAQ 与反馈、行前清单、博客三个独立页面，与首页共用同一套页眉 / 导航 / 页脚 |
 | `README.md` | 本说明，含发布步骤 |
 | `keyword-report.md` | 关键词优化报告：两组关键词、选词依据、布置位置（课堂展示用） |
 | `trends-short-tail.pdf` | Google Trends 短尾组对比截图（选词证据） |
@@ -23,7 +25,7 @@
 python generate.py
 ```
 
-运行后同目录会生成 `index.html`，双击用浏览器打开就能看。
+运行后同目录会生成 `index.html`、`faq.html`、`checklist.html`、`blog.html` 四个页面，双击用浏览器打开就能看。
 想改内容（换个景点、改一句话）时，只改 `generate.py` 数据区的文字，
 再运行一次脚本，页面就更新了。
 
@@ -94,8 +96,9 @@ python generate.py
 2. 点右上角 `+` → `New repository`，仓库名填 `minsk-guide`，
    选 Public（公开），点 `Create repository`。
 3. 空仓库没有 `Add file` 按钮：在页面中间深蓝色 `Quick setup` 框里点
-   `uploading an existing file`，把文件夹里的 3 个网站文件
-   （`index.html`、`generate.py`、`README.md`）
+   `uploading an existing file`，把文件夹里的网站文件
+   （`index.html`、`faq.html`、`checklist.html`、`blog.html`、
+   `generate.py`、`README.md`）
    一起拖进去，点 `Commit changes`。
    （`keyword-report.md` 和两张 Trends 截图是课堂展示材料，不用上传。）
    （传完之后仓库里有文件了，以后才会出现 `Add file` 按钮。）

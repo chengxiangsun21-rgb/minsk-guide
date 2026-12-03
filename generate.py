@@ -26,6 +26,13 @@
     ② “中国游客生存工具包”：俄语常用语（拉丁字母读音、点按复制）、
     BYN ↔ CNY 换算器、交通票价、紧急电话。数据在文件的数据区里。
 
+三个新栏目（2026-12-03，老师黑板上的新任务）：
+    ① FAQ + Feedback page：常见问题（可折叠）+ 留言反馈表，
+    反馈存在 localStorage 里，本页直接显示（静态站，没有服务器）。
+    ② CheckList：行前准备清单，分证件 / 钱 / 衣服 / 电子产品 /
+    健康杂物五组，勾选进度实时显示，同样存 localStorage。
+    ③ Blog：三篇明斯克游记短文，可展开阅读。
+
 实现思路：
     内容（景点 / 美食 / 行程 / 贴士）全部写成 Python 的列表和字典，
     再由 render_* 函数拼成 HTML，最后由 build_page() 组装成完整页面。
@@ -324,6 +331,158 @@ CHINESE_FOOD_TIPS = [
     "HoGo takes cards and delivers; most shops take cards too. Hours at the smaller shops change — call before you go.",
 ]
 
+# ---------------------------------------------------------------- 三个新栏目（2026-12-03）
+# FAQ：问题 / 回答。答案里的数字和政策以 2026 年 12 月为准，出行前请再核对。
+FAQS = [
+    (
+        "Do I need a visa to visit Belarus?",
+        "Chinese passport holders can stay in Belarus visa-free for up to 30 days "
+        "per visit (90 days a year) under the China–Belarus agreement. Bring a "
+        "valid passport, a return ticket and proof of funds. Visa rules change — "
+        "check the latest requirements before you travel.",
+    ),
+    (
+        "What currency should I bring?",
+        "The Belarusian ruble (BYN). Cards are widely accepted in malls, "
+        "restaurants and metro stations, but keep some cash for small shops, "
+        "markets and museum tickets. Exchange cash at banks or official "
+        "exchange offices — the rate is about 2.23 CNY per BYN (Nov 2026).",
+    ),
+    (
+        "Is Minsk safe for visitors?",
+        "Yes — Minsk is one of the safest capitals in Europe, day and night. "
+        "Normal common sense applies: watch your belongings in crowded places "
+        "and avoid unlit streets late at night.",
+    ),
+    (
+        "What language do people speak?",
+        "Russian is the everyday language (Belarusian is the other official "
+        "language). English is limited outside hotels and big museums, so a few "
+        "Russian phrases go a long way — see the Survival Kit below.",
+    ),
+    (
+        "How do I get from the airport to the city?",
+        "Bus 300Э runs regularly between Minsk National Airport (MSQ) and the "
+        "Central Bus Station, about 40 minutes. Taxis and ride-hailing apps are "
+        "also available at the terminal.",
+    ),
+    (
+        "When is the best time to visit?",
+        "May to September is the best time for walking — long days, green parks "
+        "and open-air cafés. Winters are long and cold, but the city is beautiful "
+        "in snow, with Christmas markets in December and an ice rink by the "
+        "Palace of Sports.",
+    ),
+    (
+        "Can I drink the tap water?",
+        "Better to buy bottled water. Most locals drink bottled or filtered water, "
+        "and it is cheap and sold everywhere.",
+    ),
+    (
+        "Is there free Wi-Fi?",
+        "In malls, cafés and hotels, yes. For data on the go, buy a local SIM "
+        "(A1, MTS or life:)) at the airport or any phone shop — cheap and quick "
+        "to set up with your passport.",
+    ),
+]
+
+# 行前准备清单：分组 / 每一项。冬天去明斯克，保暖的几项最重要。
+CHECKLIST = [
+    (
+        "📄 Documents",
+        [
+            "Passport (valid for at least 6 months after your trip)",
+            "Return ticket and hotel booking confirmation",
+            "Travel insurance",
+            "Visa — if your passport needs one (Chinese passport: visa-free up to 30 days)",
+            "Paper + phone copies of passport, tickets and insurance",
+        ],
+    ),
+    (
+        "💵 Money",
+        [
+            "Some Belarusian rubles (BYN) in cash",
+            "Bank card (Visa / Mastercard) — check it works abroad",
+            "Small change for buses and market stalls",
+        ],
+    ),
+    (
+        "🧥 Clothes",
+        [
+            "Warm jacket — winters are well below zero",
+            "Comfortable walking shoes (you will walk a lot)",
+            "Rain jacket or umbrella",
+            "Layers: thermal top, sweater, scarf, gloves, hat",
+        ],
+    ),
+    (
+        "🔌 Electronics",
+        [
+            "Phone + charger",
+            "Power bank",
+            "Plug adapter — Belarus uses type C / F, 220V",
+            "Headphones for the flight",
+        ],
+    ),
+    (
+        "🩹 Health & extras",
+        [
+            "Any medicines you take regularly",
+            "Sunscreen (summer) / lip balm (winter)",
+            "Water bottle",
+            "Snacks for the flight",
+        ],
+    ),
+]
+
+# 博客：标题 / 日期 / 摘要 / 正文（两到三段短文）。
+BLOG_POSTS = [
+    {
+        "title": "My first evening in Minsk",
+        "date": "28 November 2026",
+        "excerpt": "Wide avenues, a quiet metro, and the best potato pancakes I have ever had.",
+        "body": (
+            "I arrived on a cold evening and walked straight down Independence "
+            "Avenue. It is hard to describe how wide it is — eight lanes, "
+            "Stalinist buildings on both sides, and almost no traffic. The metro "
+            "was spotless and cheap, and the escalators seemed to go on forever.\n\n"
+            "Dinner was draniki at a small place near Victory Square: golden, "
+            "crisp potato pancakes with a big spoonful of sour cream. Twelve "
+            "rubles, and I was full. That was the moment Minsk stopped being a "
+            "name on a map and became a place I liked."
+        ),
+    },
+    {
+        "title": "The National Library at night: a diamond over the city",
+        "date": "30 November 2026",
+        "excerpt": "A glass rhombicuboctahedron that changes colour after dark — and the best view in town.",
+        "body": (
+            "By day the National Library looks like a giant glass diamond. After "
+            "dark it lights up and slowly changes colour — blue, green, red — "
+            "and you can see it from half the city. It is strange and wonderful "
+            "at the same time.\n\n"
+            "The observation deck on the top floor is worth the ten rubles. From "
+            "up there Minsk looks flat, green and endless, with the Svislach "
+            "river cutting through it. Go just before sunset and stay for the "
+            "lights coming on."
+        ),
+    },
+    {
+        "title": "Winter is coming: what Minsk looks like in December",
+        "date": "3 December 2026",
+        "excerpt": "Christmas markets, an ice rink, and borscht that tastes better in the cold.",
+        "body": (
+            "December in Minsk is properly cold — well below zero, snow on the "
+            "pavements, breath in the air. Dress for it and the city pays you "
+            "back: the Christmas fair by the Palace of Sports, wooden chalets "
+            "selling handmade ornaments, and the big tree on October Square.\n\n"
+            "My advice: warm up with a bowl of borscht, buy a pair of felt "
+            "souvenirs at the market, and skate at the outdoor rink if you dare. "
+            "Winter here is not something to survive — it is half the reason to come."
+        ),
+    },
+]
+
 # ---------------------------------------------------------------- 样式区
 # 纯 CSS，不依赖任何外部图片或字体文件，单文件就能完整显示。
 CSS = """
@@ -370,6 +529,7 @@ nav a {
     padding: 6px 14px; border-radius: 999px;
 }
 nav a:hover { background: #eef3f8; }
+nav a.active { background: #eef3f8; font-weight: 700; }
 main { max-width: 960px; margin: 0 auto; padding: 8px 20px 64px; }
 section { padding-top: 44px; }
 h2 { font-size: 24px; margin-bottom: 6px; }
@@ -468,6 +628,47 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 .fare-row b, .emg-row b { color: var(--navy); white-space: nowrap; }
 .emg-row small { display: block; color: var(--muted); font-size: 12px; }
 .price { font-size: 13px; color: var(--muted); }
+/* ---- FAQ + Feedback ---- */
+.faq details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 10px;
+}
+.faq summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15px; }
+.faq summary:hover { color: var(--navy-light); }
+.faq p { font-size: 14px; color: #3d4e5e; margin-top: 8px; }
+.feedback-form { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 24px; }
+.feedback-form h3 { font-size: 16px; color: var(--navy); margin-bottom: 12px; }
+.feedback-form label { display: block; font-size: 14px; margin: 10px 0 4px; }
+.feedback-form input, .feedback-form select, .feedback-form textarea {
+    width: 100%; font-size: 14px; padding: 8px 10px;
+    border: 1px solid var(--line); border-radius: 8px; font-family: inherit;
+}
+.feedback-form textarea { min-height: 90px; resize: vertical; }
+.feedback-form button {
+    margin-top: 14px; cursor: pointer; border: none; background: var(--navy);
+    color: #fff; border-radius: 999px; padding: 8px 22px; font-size: 14px;
+}
+.feedback-form button:hover { background: var(--navy-light); }
+.fb-item { background: #fff8ec; border: 1px solid #f3e2b8; border-radius: 12px; padding: 12px 16px; margin-top: 10px; font-size: 14px; }
+.fb-item .fb-meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+/* ---- CheckList ---- */
+.check-progress { background: #eef3f8; border-radius: 999px; height: 14px; overflow: hidden; margin: 6px 0 4px; }
+.check-progress i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+.check-count { font-size: 14px; color: var(--muted); }
+.check-group { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-top: 14px; }
+.check-group h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+.check-item { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 14px; cursor: pointer; }
+.check-item:last-child { border-bottom: none; }
+.check-item input { width: 18px; height: 18px; accent-color: var(--navy); flex-shrink: 0; }
+.check-item.done span { text-decoration: line-through; color: var(--muted); }
+/* ---- Blog ---- */
+.blog-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; border-top: 4px solid var(--gold); }
+.blog-card h3 { font-size: 18px; color: var(--navy); }
+.blog-card .blog-date { font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
+.blog-card .blog-excerpt { font-size: 14px; color: #3d4e5e; font-style: italic; }
+.blog-card details { margin-top: 10px; }
+.blog-card summary { cursor: pointer; color: var(--navy-light); font-size: 14px; font-weight: 700; }
+.blog-card .blog-body { font-size: 14px; color: #3d4e5e; margin-top: 10px; white-space: pre-line; }
 """
 
 
@@ -607,6 +808,96 @@ JS_KIT = """
             }
         });
     });
+})();
+"""
+
+# 行前清单：勾选存 localStorage（minsk-checklist），进度条实时更新。
+JS_CHECKLIST = """
+(function () {
+    var KEY = 'minsk-checklist';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+    var boxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+    var bar = document.getElementById('check-bar');
+    var count = document.getElementById('check-count');
+    var clearBtn = document.getElementById('check-clear');
+    if (!boxes.length || !bar || !count) return;
+    boxes.forEach(function (b) {
+        if (saved[b.value]) {
+            b.checked = true;
+            b.closest('.check-item').classList.add('done');
+        }
+    });
+    function update() {
+        var done = 0;
+        var state = {};
+        boxes.forEach(function (b) {
+            state[b.value] = b.checked;
+            b.closest('.check-item').classList.toggle('done', b.checked);
+            if (b.checked) done++;
+        });
+        var total = boxes.length;
+        bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+        count.textContent = 'Packed ' + done + ' of ' + total + ' items'
+            + (done === total && total > 0 ? ' — all set! 🎒' : '');
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', update); });
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        update();
+        try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+    update();
+})();
+"""
+
+# 反馈表：提交后存 localStorage（minsk-feedback），直接显示在本页下方。
+# 静态站没有服务器，所以反馈只保存在访客自己的浏览器里。
+JS_FEEDBACK = """
+(function () {
+    var KEY = 'minsk-feedback';
+    var form = document.getElementById('fb-form');
+    var list = document.getElementById('fb-list');
+    var empty = document.getElementById('fb-empty');
+    if (!form || !list) return;
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { items = []; }
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function render() {
+        if (!items.length) {
+            list.innerHTML = '';
+            if (empty) empty.style.display = '';
+            return;
+        }
+        if (empty) empty.style.display = 'none';
+        list.innerHTML = items.map(function (it) {
+            var stars = '★'.repeat(it.rating) + '☆'.repeat(5 - it.rating);
+            return '<div class="fb-item"><div class="fb-meta">' + esc(it.name || 'Anonymous')
+                + ' · ' + esc(it.date) + ' · ' + stars + '</div>'
+                + esc(it.message) + '</div>';
+        }).join('');
+    }
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('fb-name').value.trim();
+        var rating = parseInt(document.getElementById('fb-rating').value, 10) || 5;
+        var message = document.getElementById('fb-message').value.trim();
+        if (!message) return;
+        items.unshift({
+            name: name || 'Anonymous',
+            rating: rating,
+            message: message,
+            date: new Date().toLocaleDateString()
+        });
+        try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (err) {}
+        form.reset();
+        render();
+    });
+    render();
 })();
 """
 
@@ -775,15 +1066,189 @@ def render_chinese_food() -> str:
     return '<div class="cards">' + "".join(cards) + "</div>" + f'<ul class="tips" style="margin-top:16px">{tips}</ul>'
 
 
-def build_page() -> str:
-    """组装完整 HTML 页面并返回字符串。"""
+def render_faq() -> str:
+    """FAQ：可折叠的问答（<details>）+ 反馈表（存 localStorage，本页显示）。"""
+    items = "".join(
+        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
+        for q, a in FAQS
+    )
+    return f"""<div class="faq">{items}</div>
+    <form class="feedback-form" id="fb-form">
+      <h3>💬 Leave feedback</h3>
+      <p class="lead" style="margin-bottom:0">Found a mistake, or have a tip of your own? Tell us — it helps the next visitor.</p>
+      <label for="fb-name">Your name (optional)</label>
+      <input id="fb-name" type="text" maxlength="40" placeholder="Anonymous">
+      <label for="fb-rating">How was this guide?</label>
+      <select id="fb-rating">
+        <option value="5" selected>★★★★★ — Excellent</option>
+        <option value="4">★★★★☆ — Good</option>
+        <option value="3">★★★☆☆ — OK</option>
+        <option value="2">★★☆☆☆ — Could be better</option>
+        <option value="1">★☆☆☆☆ — Not helpful</option>
+      </select>
+      <label for="fb-message">Your message</label>
+      <textarea id="fb-message" maxlength="500" placeholder="Write your feedback here…" required></textarea>
+      <button type="submit">Send feedback</button>
+      <p class="plan-note">This is a static page with no server — your feedback is saved in this browser only and shown below.</p>
+    </form>
+    <div id="fb-list"></div>
+    <p class="plan-note" id="fb-empty">No feedback yet — be the first to leave one!</p>"""
+
+
+def render_checklist() -> str:
+    """行前准备清单：五组勾选项 + 进度条，勾选存 localStorage。"""
+    groups = []
+    idx = 0
+    for group, items in CHECKLIST:
+        rows = []
+        for item in items:
+            idx += 1
+            rows.append(
+                f'<label class="check-item"><input type="checkbox" value="item-{idx}">'
+                f"<span>{esc(item)}</span></label>"
+            )
+        groups.append(
+            f'<div class="check-group"><h3>{esc(group)}</h3>' + "".join(rows) + "</div>"
+        )
+    return f"""<div class="check-progress"><i id="check-bar"></i></div>
+    <p class="check-count" id="check-count"></p>
+    {''.join(groups)}
+    <button class="plan-clear" id="check-clear" type="button">Clear my checklist</button>
+    <p class="plan-note">Ticked items are saved in this browser, so you can close the page and come back to your list.</p>"""
+
+
+def render_blog() -> str:
+    """博客：三篇游记短文，点 Read more 展开全文。"""
+    cards = []
+    for post in BLOG_POSTS:
+        cards.append(
+            f"""<article class="blog-card">
+      <h3>{esc(post["title"])}</h3>
+      <div class="blog-date">{esc(post["date"])}</div>
+      <p class="blog-excerpt">{esc(post["excerpt"])}</p>
+      <details><summary>Read more</summary>
+      <p class="blog-body">{esc(post["body"])}</p>
+      </details>
+    </article>"""
+        )
+    return "".join(cards)
+
+
+# ---------------------------------------------------------------- 多页面
+# 老师要求（2026-12-03，黑板）：FAQ + 反馈、清单、博客各做成独立页面，
+# 首页只保留原有栏目，导航栏链接到这三个新页面。
+# 每个页面都是完整独立的单文件：同一套页眉 / 导航 / 页脚 / 样式，
+# 只加载自己需要的 JS（带星标收藏的 JS 只在首页，因为只有首页有星标）。
+NAV_SECTIONS = [
+    ("facts", "At a glance"),
+    ("sights", "Best places"),
+    ("foods", "What to eat"),
+    ("plan", "3-day plan"),
+    ("planner", "My planner"),
+    ("tips", "Good to know"),
+    ("kit", "For Chinese visitors"),
+    ("chinese-food", "Chinese food"),
+]
+NAV_PAGES = [
+    ("faq", "FAQ &amp; Feedback"),
+    ("checklist", "Checklist"),
+    ("blog", "Blog"),
+]
+
+# 首页的 8 个栏目：(锚点, 标题, 导语, 渲染函数)。
+INDEX_SECTIONS = [
+    ("facts", "At a Glance",
+     "A few numbers to know before you arrive in Minsk.", render_facts),
+    ("sights", "Best Places in Minsk",
+     "The best things to do in Minsk — grand squares, memorials and one very futuristic library. <span id=\"fav-count\"></span>",
+     render_sights),
+    ("foods", "What to Eat",
+     "Belarusian food is hearty and warming — don't miss these four.", render_foods),
+    ("plan", "3-Day Plan",
+     "At this pace, three days covers all the highlights — unhurried.", render_itinerary),
+    ("planner", "My Minsk Planner",
+     "Other guides hand you a fixed itinerary. Build your own here — tick what you want to see and eat, and see what the trip costs. Your choices are saved in this browser.",
+     render_planner),
+    ("tips", "Good to Know",
+     "A quick read before you go saves a few wrong turns.", render_tips),
+    ("kit", "Survival Kit for Chinese Visitors",
+     "Most Minsk guides are written for English speakers. This one is for visitors from China — phrases, money, fares and emergency numbers in one place.",
+     render_kit),
+    ("chinese-food", "Where to Buy Chinese Food",
+     "Craving a taste of home? These shops sell Chinese sauces, hot pot bases, noodles, tofu and snacks — with addresses, hours and phone numbers.",
+     render_chinese_food),
+]
+
+# 三个独立页面各只有 1 个栏目。
+SUB_SECTIONS = {
+    "faq": ("faq", "FAQ &amp; Feedback",
+            "The questions every visitor asks before coming to Minsk — tap a question to see the answer.",
+            render_faq),
+    "checklist": ("checklist", "Checklist: Before You Go",
+                  "Tick things off as you pack. Winter in Minsk is properly cold — the warm clothes are the ones that matter most.",
+                  render_checklist),
+    "blog": ("blog", "Blog",
+             "Short notes from Minsk — first impressions, the library at night, and winter in the city.",
+             render_blog),
+}
+
+PAGE_META = {
+    "index": {
+        "file": "index.html",
+        "title": PAGE_TITLE,
+        "description": META_DESCRIPTION,
+        "scripts": [JS, JS_COUNTER, JS_PLANNER, JS_KIT],
+    },
+    "faq": {
+        "file": "faq.html",
+        "title": "FAQ & Feedback — Minsk City Guide",
+        "description": "Frequently asked questions about visiting Minsk — visa, money, safety, transport — plus a feedback form.",
+        "scripts": [JS_COUNTER, JS_FEEDBACK],
+    },
+    "checklist": {
+        "file": "checklist.html",
+        "title": "Checklist: Before You Go — Minsk City Guide",
+        "description": "Packing checklist for a trip to Minsk — documents, money, clothes, electronics and health.",
+        "scripts": [JS_COUNTER, JS_CHECKLIST],
+    },
+    "blog": {
+        "file": "blog.html",
+        "title": "Blog — Minsk City Guide",
+        "description": "Short notes from Minsk — first impressions, the National Library at night, and winter in the city.",
+        "scripts": [JS_COUNTER],
+    },
+}
+
+
+def render_nav(current: str) -> str:
+    """导航栏：首页栏目在首页用锚点，在子页面上指向 index.html#栏目；
+    三个新页面互相链接，当前页高亮。"""
+    links = []
+    for anchor, label in NAV_SECTIONS:
+        href = f"#{anchor}" if current == "index" else f"index.html#{anchor}"
+        links.append(f'<a href="{href}">{label}</a>')
+    for page, label in NAV_PAGES:
+        cls = ' class="active"' if page == current else ""
+        links.append(f'<a href="{page}.html"{cls}>{label}</a>')
+    return "<nav>\n  " + "\n  ".join(links) + "\n</nav>"
+
+
+def build_page(page: str = "index") -> str:
+    """组装一个完整 HTML 页面：index 为首页，faq / checklist / blog 各为独立页面。"""
+    meta = PAGE_META[page]
+    sections = INDEX_SECTIONS if page == "index" else [SUB_SECTIONS[page]]
+    body = "".join(
+        f'  <section id="{sid}">\n    <h2>{h2}</h2>\n    <p class="lead">{lead}</p>\n    {fn()}\n  </section>\n'
+        for sid, h2, lead, fn in sections
+    )
+    scripts = "\n".join(f"<script>{js}</script>" for js in meta["scripts"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{esc(PAGE_TITLE)}</title>
-<meta name="description" content="{esc(META_DESCRIPTION)}">
+<title>{esc(meta["title"])}</title>
+<meta name="description" content="{esc(meta["description"])}">
 {METRIKA_SNIPPET}
 <style>{CSS}</style>
 </head>
@@ -794,81 +1259,32 @@ def build_page() -> str:
   <div class="tagline">{esc(CITY["tagline"])}</div>
   <p class="intro">{esc(CITY["intro"])}</p>
 </header>
-<nav>
-  <a href="#facts">At a glance</a>
-  <a href="#sights">Best places</a>
-  <a href="#foods">What to eat</a>
-  <a href="#plan">3-day plan</a>
-  <a href="#planner">My planner</a>
-  <a href="#tips">Good to know</a>
-  <a href="#kit">For Chinese visitors</a>
-  <a href="#chinese-food">Chinese food</a>
-</nav>
+{render_nav(page)}
 <main>
-  <section id="facts">
-    <h2>At a Glance</h2>
-    <p class="lead">A few numbers to know before you arrive in Minsk.</p>
-    {render_facts()}
-  </section>
-  <section id="sights">
-    <h2>Best Places in Minsk</h2>
-    <p class="lead">The best things to do in Minsk — grand squares, memorials and one very futuristic library. <span id="fav-count"></span></p>
-    {render_sights()}
-  </section>
-  <section id="foods">
-    <h2>What to Eat</h2>
-    <p class="lead">Belarusian food is hearty and warming — don't miss these four.</p>
-    {render_foods()}
-  </section>
-  <section id="plan">
-    <h2>3-Day Plan</h2>
-    <p class="lead">At this pace, three days covers all the highlights — unhurried.</p>
-    {render_itinerary()}
-  </section>
-  <section id="planner">
-    <h2>My Minsk Planner</h2>
-    <p class="lead">Other guides hand you a fixed itinerary. Build your own here — tick what you want to see and eat, and see what the trip costs. Your choices are saved in this browser.</p>
-    {render_planner()}
-  </section>
-  <section id="tips">
-    <h2>Good to Know</h2>
-    <p class="lead">A quick read before you go saves a few wrong turns.</p>
-    {render_tips()}
-  </section>
-  <section id="kit">
-    <h2>Survival Kit for Chinese Visitors</h2>
-    <p class="lead">Most Minsk guides are written for English speakers. This one is for visitors from China — phrases, money, fares and emergency numbers in one place.</p>
-    {render_kit()}
-  </section>
-  <section id="chinese-food">
-    <h2>Where to Buy Chinese Food</h2>
-    <p class="lead">Craving a taste of home? These shops sell Chinese sauces, hot pot bases, noodles, tofu and snacks — with addresses, hours and phone numbers.</p>
-    {render_chinese_food()}
-  </section>
-</main>
+{body}</main>
 <footer>
   {esc(CITY["name_zh"])} · Minsk City Guide — a short Minsk guide generated by the Python script generate.py.
   Edit the data in the script and run it again to update the page.
   <p class="counter">Visits from this browser: <span id="visit-count">…</span></p>
 </footer>
-<script>{JS}
-{JS_COUNTER}</script>
-<script>{JS_PLANNER}</script>
-<script>{JS_KIT}</script>
+{scripts}
 </body>
 </html>
 """
 
 
 def main() -> None:
-    """生成 index.html，放到脚本所在的目录。"""
+    """生成全部四个页面，放到脚本所在的目录。"""
     base = Path(__file__).resolve().parent
-    (base / "index.html").write_text(build_page(), encoding="utf-8")
-    print(f"已生成：{base / 'index.html'}")
+    for page, meta in PAGE_META.items():
+        out = base / meta["file"]
+        out.write_text(build_page(page), encoding="utf-8")
+        print(f"已生成：{out}")
     print(f"标题 {len(PAGE_TITLE)} 字符 · 描述 {len(META_DESCRIPTION)} 字符")
     print(f"景点 {len(SIGHTS)} 个 · 美食 {len(FOODS)} 种 · 行程 {len(ITINERARY)} 天 · 贴士 {len(TIPS)} 条")
     print(f"规划器：景点 {len(SIGHTS)} + 美食 {len(FOODS)} · 生存工具包：常用语 {len(PHRASES)} 条 · 票价 {len(FARES)} 项 · 紧急电话 {len(EMERGENCY)} 条")
     print(f"中国食品店 {len(CHINESE_STORES)} 家 · 买菜提醒 {len(CHINESE_FOOD_TIPS)} 条")
+    print(f"FAQ {len(FAQS)} 条 · 清单 {sum(len(items) for _g, items in CHECKLIST)} 项（{len(CHECKLIST)} 组）· 博客 {len(BLOG_POSTS)} 篇")
 
 
 if __name__ == "__main__":
