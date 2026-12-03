@@ -162,6 +162,47 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 .fare-row b, .emg-row b { color: var(--navy); white-space: nowrap; }
 .emg-row small { display: block; color: var(--muted); font-size: 12px; }
 .price { font-size: 13px; color: var(--muted); }
+/* ---- FAQ + Feedback ---- */
+.faq details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 10px;
+}
+.faq summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15px; }
+.faq summary:hover { color: var(--navy-light); }
+.faq p { font-size: 14px; color: #3d4e5e; margin-top: 8px; }
+.feedback-form { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 24px; }
+.feedback-form h3 { font-size: 16px; color: var(--navy); margin-bottom: 12px; }
+.feedback-form label { display: block; font-size: 14px; margin: 10px 0 4px; }
+.feedback-form input, .feedback-form select, .feedback-form textarea {
+    width: 100%; font-size: 14px; padding: 8px 10px;
+    border: 1px solid var(--line); border-radius: 8px; font-family: inherit;
+}
+.feedback-form textarea { min-height: 90px; resize: vertical; }
+.feedback-form button {
+    margin-top: 14px; cursor: pointer; border: none; background: var(--navy);
+    color: #fff; border-radius: 999px; padding: 8px 22px; font-size: 14px;
+}
+.feedback-form button:hover { background: var(--navy-light); }
+.fb-item { background: #fff8ec; border: 1px solid #f3e2b8; border-radius: 12px; padding: 12px 16px; margin-top: 10px; font-size: 14px; }
+.fb-item .fb-meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+/* ---- CheckList ---- */
+.check-progress { background: #eef3f8; border-radius: 999px; height: 14px; overflow: hidden; margin: 6px 0 4px; }
+.check-progress i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+.check-count { font-size: 14px; color: var(--muted); }
+.check-group { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-top: 14px; }
+.check-group h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+.check-item { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 14px; cursor: pointer; }
+.check-item:last-child { border-bottom: none; }
+.check-item input { width: 18px; height: 18px; accent-color: var(--navy); flex-shrink: 0; }
+.check-item.done span { text-decoration: line-through; color: var(--muted); }
+/* ---- Blog ---- */
+.blog-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; border-top: 4px solid var(--gold); }
+.blog-card h3 { font-size: 18px; color: var(--navy); }
+.blog-card .blog-date { font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
+.blog-card .blog-excerpt { font-size: 14px; color: #3d4e5e; font-style: italic; }
+.blog-card details { margin-top: 10px; }
+.blog-card summary { cursor: pointer; color: var(--navy-light); font-size: 14px; font-weight: 700; }
+.blog-card .blog-body { font-size: 14px; color: #3d4e5e; margin-top: 10px; white-space: pre-line; }
 </style>
 </head>
 <body>
@@ -180,6 +221,9 @@ footer .counter { margin-top: 8px; font-size: 12px; }
   <a href="#tips">Good to know</a>
   <a href="#kit">For Chinese visitors</a>
   <a href="#chinese-food">Chinese food</a>
+  <a href="#faq">FAQ &amp; Feedback</a>
+  <a href="#checklist">Checklist</a>
+  <a href="#blog">Blog</a>
 </nav>
 <main>
   <section id="facts">
@@ -338,6 +382,72 @@ footer .counter { margin-top: 8px; font-size: 12px; }
       <div class="metro">🚇 Metro: Instytut Kultury</div>
     </article></div><ul class="tips" style="margin-top:16px"><li>What you can find: soy sauce, black vinegar, chilli oil, hot pot base, dried noodles, rice, tofu, Lao Gan Ma, instant noodles, Chinese snacks and tea.</li><li>Prices are higher than in China — one local review notes the same goods cost about 3× less on Pinduoduo. Bring your favourite spices from home if you can.</li><li>Fresh Chinese greens are the hardest to find — check the stalls at Komarovka market first.</li><li>HoGo takes cards and delivers; most shops take cards too. Hours at the smaller shops change — call before you go.</li></ul>
   </section>
+  <section id="faq">
+    <h2>FAQ &amp; Feedback</h2>
+    <p class="lead">The questions every visitor asks before coming to Minsk — tap a question to see the answer.</p>
+    <div class="faq"><details><summary>Do I need a visa to visit Belarus?</summary><p>Chinese passport holders can stay in Belarus visa-free for up to 30 days per visit (90 days a year) under the China–Belarus agreement. Bring a valid passport, a return ticket and proof of funds. Visa rules change — check the latest requirements before you travel.</p></details><details><summary>What currency should I bring?</summary><p>The Belarusian ruble (BYN). Cards are widely accepted in malls, restaurants and metro stations, but keep some cash for small shops, markets and museum tickets. Exchange cash at banks or official exchange offices — the rate is about 2.23 CNY per BYN (Nov 2026).</p></details><details><summary>Is Minsk safe for visitors?</summary><p>Yes — Minsk is one of the safest capitals in Europe, day and night. Normal common sense applies: watch your belongings in crowded places and avoid unlit streets late at night.</p></details><details><summary>What language do people speak?</summary><p>Russian is the everyday language (Belarusian is the other official language). English is limited outside hotels and big museums, so a few Russian phrases go a long way — see the Survival Kit below.</p></details><details><summary>How do I get from the airport to the city?</summary><p>Bus 300Э runs regularly between Minsk National Airport (MSQ) and the Central Bus Station, about 40 minutes. Taxis and ride-hailing apps are also available at the terminal.</p></details><details><summary>When is the best time to visit?</summary><p>May to September is the best time for walking — long days, green parks and open-air cafés. Winters are long and cold, but the city is beautiful in snow, with Christmas markets in December and an ice rink by the Palace of Sports.</p></details><details><summary>Can I drink the tap water?</summary><p>Better to buy bottled water. Most locals drink bottled or filtered water, and it is cheap and sold everywhere.</p></details><details><summary>Is there free Wi-Fi?</summary><p>In malls, cafés and hotels, yes. For data on the go, buy a local SIM (A1, MTS or life:)) at the airport or any phone shop — cheap and quick to set up with your passport.</p></details></div>
+    <form class="feedback-form" id="fb-form">
+      <h3>💬 Leave feedback</h3>
+      <p class="lead" style="margin-bottom:0">Found a mistake, or have a tip of your own? Tell us — it helps the next visitor.</p>
+      <label for="fb-name">Your name (optional)</label>
+      <input id="fb-name" type="text" maxlength="40" placeholder="Anonymous">
+      <label for="fb-rating">How was this guide?</label>
+      <select id="fb-rating">
+        <option value="5" selected>★★★★★ — Excellent</option>
+        <option value="4">★★★★☆ — Good</option>
+        <option value="3">★★★☆☆ — OK</option>
+        <option value="2">★★☆☆☆ — Could be better</option>
+        <option value="1">★☆☆☆☆ — Not helpful</option>
+      </select>
+      <label for="fb-message">Your message</label>
+      <textarea id="fb-message" maxlength="500" placeholder="Write your feedback here…" required></textarea>
+      <button type="submit">Send feedback</button>
+      <p class="plan-note">This is a static page with no server — your feedback is saved in this browser only and shown below.</p>
+    </form>
+    <div id="fb-list"></div>
+    <p class="plan-note" id="fb-empty">No feedback yet — be the first to leave one!</p>
+  </section>
+  <section id="checklist">
+    <h2>Checklist: Before You Go</h2>
+    <p class="lead">Tick things off as you pack. Winter in Minsk is properly cold — the warm clothes are the ones that matter most.</p>
+    <div class="check-progress"><i id="check-bar"></i></div>
+    <p class="check-count" id="check-count"></p>
+    <div class="check-group"><h3>📄 Documents</h3><label class="check-item"><input type="checkbox" value="item-1"><span>Passport (valid for at least 6 months after your trip)</span></label><label class="check-item"><input type="checkbox" value="item-2"><span>Return ticket and hotel booking confirmation</span></label><label class="check-item"><input type="checkbox" value="item-3"><span>Travel insurance</span></label><label class="check-item"><input type="checkbox" value="item-4"><span>Visa — if your passport needs one (Chinese passport: visa-free up to 30 days)</span></label><label class="check-item"><input type="checkbox" value="item-5"><span>Paper + phone copies of passport, tickets and insurance</span></label></div><div class="check-group"><h3>💵 Money</h3><label class="check-item"><input type="checkbox" value="item-6"><span>Some Belarusian rubles (BYN) in cash</span></label><label class="check-item"><input type="checkbox" value="item-7"><span>Bank card (Visa / Mastercard) — check it works abroad</span></label><label class="check-item"><input type="checkbox" value="item-8"><span>Small change for buses and market stalls</span></label></div><div class="check-group"><h3>🧥 Clothes</h3><label class="check-item"><input type="checkbox" value="item-9"><span>Warm jacket — winters are well below zero</span></label><label class="check-item"><input type="checkbox" value="item-10"><span>Comfortable walking shoes (you will walk a lot)</span></label><label class="check-item"><input type="checkbox" value="item-11"><span>Rain jacket or umbrella</span></label><label class="check-item"><input type="checkbox" value="item-12"><span>Layers: thermal top, sweater, scarf, gloves, hat</span></label></div><div class="check-group"><h3>🔌 Electronics</h3><label class="check-item"><input type="checkbox" value="item-13"><span>Phone + charger</span></label><label class="check-item"><input type="checkbox" value="item-14"><span>Power bank</span></label><label class="check-item"><input type="checkbox" value="item-15"><span>Plug adapter — Belarus uses type C / F, 220V</span></label><label class="check-item"><input type="checkbox" value="item-16"><span>Headphones for the flight</span></label></div><div class="check-group"><h3>🩹 Health &amp; extras</h3><label class="check-item"><input type="checkbox" value="item-17"><span>Any medicines you take regularly</span></label><label class="check-item"><input type="checkbox" value="item-18"><span>Sunscreen (summer) / lip balm (winter)</span></label><label class="check-item"><input type="checkbox" value="item-19"><span>Water bottle</span></label><label class="check-item"><input type="checkbox" value="item-20"><span>Snacks for the flight</span></label></div>
+    <button class="plan-clear" id="check-clear" type="button">Clear my checklist</button>
+    <p class="plan-note">Ticked items are saved in this browser, so you can close the page and come back to your list.</p>
+  </section>
+  <section id="blog">
+    <h2>Blog</h2>
+    <p class="lead">Short notes from Minsk — first impressions, the library at night, and winter in the city.</p>
+    <article class="blog-card">
+      <h3>My first evening in Minsk</h3>
+      <div class="blog-date">28 November 2026</div>
+      <p class="blog-excerpt">Wide avenues, a quiet metro, and the best potato pancakes I have ever had.</p>
+      <details><summary>Read more</summary>
+      <p class="blog-body">I arrived on a cold evening and walked straight down Independence Avenue. It is hard to describe how wide it is — eight lanes, Stalinist buildings on both sides, and almost no traffic. The metro was spotless and cheap, and the escalators seemed to go on forever.
+
+Dinner was draniki at a small place near Victory Square: golden, crisp potato pancakes with a big spoonful of sour cream. Twelve rubles, and I was full. That was the moment Minsk stopped being a name on a map and became a place I liked.</p>
+      </details>
+    </article><article class="blog-card">
+      <h3>The National Library at night: a diamond over the city</h3>
+      <div class="blog-date">30 November 2026</div>
+      <p class="blog-excerpt">A glass rhombicuboctahedron that changes colour after dark — and the best view in town.</p>
+      <details><summary>Read more</summary>
+      <p class="blog-body">By day the National Library looks like a giant glass diamond. After dark it lights up and slowly changes colour — blue, green, red — and you can see it from half the city. It is strange and wonderful at the same time.
+
+The observation deck on the top floor is worth the ten rubles. From up there Minsk looks flat, green and endless, with the Svislach river cutting through it. Go just before sunset and stay for the lights coming on.</p>
+      </details>
+    </article><article class="blog-card">
+      <h3>Winter is coming: what Minsk looks like in December</h3>
+      <div class="blog-date">3 December 2026</div>
+      <p class="blog-excerpt">Christmas markets, an ice rink, and borscht that tastes better in the cold.</p>
+      <details><summary>Read more</summary>
+      <p class="blog-body">December in Minsk is properly cold — well below zero, snow on the pavements, breath in the air. Dress for it and the city pays you back: the Christmas fair by the Palace of Sports, wooden chalets selling handmade ornaments, and the big tree on October Square.
+
+My advice: warm up with a bowl of borscht, buy a pair of felt souvenirs at the market, and skate at the outdoor rink if you dare. Winter here is not something to survive — it is half the reason to come.</p>
+      </details>
+    </article>
+  </section>
 </main>
 <footer>
   明斯克 · Minsk City Guide — a short Minsk guide generated by the Python script generate.py.
@@ -470,6 +580,91 @@ refresh();
             }
         });
     });
+})();
+</script>
+<script>
+(function () {
+    var KEY = 'minsk-checklist';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+    var boxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+    var bar = document.getElementById('check-bar');
+    var count = document.getElementById('check-count');
+    var clearBtn = document.getElementById('check-clear');
+    if (!boxes.length || !bar || !count) return;
+    boxes.forEach(function (b) {
+        if (saved[b.value]) {
+            b.checked = true;
+            b.closest('.check-item').classList.add('done');
+        }
+    });
+    function update() {
+        var done = 0;
+        var state = {};
+        boxes.forEach(function (b) {
+            state[b.value] = b.checked;
+            b.closest('.check-item').classList.toggle('done', b.checked);
+            if (b.checked) done++;
+        });
+        var total = boxes.length;
+        bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+        count.textContent = 'Packed ' + done + ' of ' + total + ' items'
+            + (done === total && total > 0 ? ' — all set! 🎒' : '');
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', update); });
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        update();
+        try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+    update();
+})();
+</script>
+<script>
+(function () {
+    var KEY = 'minsk-feedback';
+    var form = document.getElementById('fb-form');
+    var list = document.getElementById('fb-list');
+    var empty = document.getElementById('fb-empty');
+    if (!form || !list) return;
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { items = []; }
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function render() {
+        if (!items.length) {
+            list.innerHTML = '';
+            if (empty) empty.style.display = '';
+            return;
+        }
+        if (empty) empty.style.display = 'none';
+        list.innerHTML = items.map(function (it) {
+            var stars = '★'.repeat(it.rating) + '☆'.repeat(5 - it.rating);
+            return '<div class="fb-item"><div class="fb-meta">' + esc(it.name || 'Anonymous')
+                + ' · ' + esc(it.date) + ' · ' + stars + '</div>'
+                + esc(it.message) + '</div>';
+        }).join('');
+    }
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('fb-name').value.trim();
+        var rating = parseInt(document.getElementById('fb-rating').value, 10) || 5;
+        var message = document.getElementById('fb-message').value.trim();
+        if (!message) return;
+        items.unshift({
+            name: name || 'Anonymous',
+            rating: rating,
+            message: message,
+            date: new Date().toLocaleDateString()
+        });
+        try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (err) {}
+        form.reset();
+        render();
+    });
+    render();
 })();
 </script>
 </body>
