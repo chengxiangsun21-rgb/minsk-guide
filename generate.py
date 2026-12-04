@@ -34,10 +34,11 @@
     ③ Blog：三篇明斯克游记短文，可展开阅读。
 
 基石内容金字塔（2026-12-04，老师录音新任务）：
-    每个主题一个内容金字塔：塔尖是总述性的基石文章，下面挂更具体、
-    更详细的支撑文章，支撑文章链回基石文章；两个主题的金字塔互相独立，
-    之间不加链接。选了景点和美食两个主题，各 1 篇基石 + 2 篇支撑，
-    共 6 个新页面；基石页进导航栏，支撑页只从基石页链入。
+    每个主题一个三级内容金字塔：1 级是总述性的基石文章，2 级是更具体
+    的支撑文章，3 级是详细的支撑文章，逐级往下链、逐级链回上一级；
+    两个主题的金字塔互相独立，之间不加链接。选了景点和美食两个主题，
+    各 1 篇基石 + 2 篇支撑，共 6 个新页面；基石页进导航栏，2、3 级页
+    面包屑显示三级位置。
 
 实现思路：
     内容（景点 / 美食 / 行程 / 贴士）全部写成 Python 的列表和字典，
@@ -683,6 +684,8 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 .pyramid b { color: var(--navy); }
 .pyramid ul { margin: 8px 0 0 18px; }
 .pyramid li { margin: 4px 0; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.crumb a { color: var(--navy-light); }
 """
 
 
@@ -1149,21 +1152,32 @@ def render_blog() -> str:
 
 
 # ---------------------------------------------------------------- 基石内容金字塔（2026-12-04，老师录音新任务）
-# 老师的要求：每个主题做一个内容金字塔 —— 塔尖是一篇总述性的基石文章
-# （cornerstone），下面挂更具体、更详细的支撑文章，支撑文章链回基石文章；
-# 两个主题的金字塔互相独立，之间不加链接。选了站里内容最丰富的两个主题：
-# 景点（Best Places）和美食（What to Eat），各 1 篇基石 + 2 篇支撑。
-# 基石页进导航栏（全站可见）；支撑页只从基石页链入，不进导航。
+# 老师的要求：每个主题做一个三级内容金字塔 —— 1 级是总述性的基石文章
+# （cornerstone），2 级是更具体的支撑文章，3 级是详细的支撑文章，
+# 逐级往下链、逐级链回上一级；两个主题的金字塔互相独立，之间不加链接。
+# 选了站里内容最丰富的两个主题：景点（Best Places）和美食（What to Eat），
+# 各 1 篇基石 + 2 篇支撑。基石页进导航栏（全站可见）；支撑页只从上一级
+# 链入，不进导航；2、3 级页面顶部有面包屑，显示三级位置。
 # 正文只用站里已有的数据（SIGHTS / FOODS / ITINERARY / TIPS / PHRASES），
 # 不编新事实；门票与餐价是 2026 年 11 月的约数。
 
-def render_pyramid_up(cornerstone_href: str, cornerstone_title: str) -> str:
-    """支撑文章底部的链接盒：只链回本主题的基石文章，不链向另一个金字塔。"""
+def render_pyramid_up(href: str, title: str, label: str) -> str:
+    """支撑文章底部的上行链接盒：链回上一级（基石或第二级），不链向另一个金字塔。"""
     return (
-        f'<div class="pyramid"><b>&uarr; Back to the cornerstone</b><br>'
-        f'This is a supporting article in the pyramid for one topic only — '
-        f'back to <a href="{cornerstone_href}">{esc(cornerstone_title)}</a>.</div>'
+        f'<div class="pyramid"><b>{label}</b><br>'
+        f'back to <a href="{href}">{esc(title)}</a>.</div>'
     )
+
+
+def render_crumb(levels) -> str:
+    """金字塔面包屑：levels 是 [(链接或 None, 标题), ...]，最后一级是当前页。"""
+    parts = []
+    for href, title in levels:
+        if href:
+            parts.append(f'<a href="{href}">{esc(title)}</a>')
+        else:
+            parts.append(esc(title))
+    return '<p class="crumb">' + " &rsaquo; ".join(parts) + "</p>"
 
 
 def render_pyramid_down(items) -> str:
@@ -1191,15 +1205,13 @@ def render_sights_guide() -> str:
       <p>Almost everything above is free to see from the outside. The only ticket in this guide is the library's observation deck — and the metro between them costs 1.25 BYN a ride.</p>
     </div>""" + render_pyramid_down([
         ("sights-old-town.html", "Upper Town & Trinity Suburb: Minsk's Old Town Walk",
-         "the old town, street by street"),
-        ("sights-landmarks.html", "Minsk's Great Landmarks in Detail",
-         "the great squares and the library, up close"),
+         "the old town, street by street — level 2, then the landmarks in detail at level 3"),
     ])
 
 
 def render_sights_old_town() -> str:
     """景点金字塔的支撑文章 1：更具体（more precise）—— 老城区步行路线。"""
-    return """<div class="article">
+    return '<div class="article">' + render_crumb([("sights-guide.html", "Best Places in Minsk: The Essential Guide"), (None, "Upper Town & Trinity Suburb: Minsk's Old Town Walk")]) + """
       <p>The old town is small enough to cover on foot — but it is the part of Minsk where the city's age actually shows. Start at Nyamiha station on Metro Line 2 and walk up to Freedom Square.</p>
       <h3>Stop 1 · Upper Town &amp; Freedom Square</h3>
       <p>The medieval market square, the city hall, and the blue-and-white Holy Spirit Cathedral, part of a 17th-century monastery. One of the few pockets of pre-war Minsk still standing. Come at dusk, when the square empties and the cathedral turns pale blue in the evening light.</p>
@@ -1208,12 +1220,15 @@ def render_sights_old_town() -> str:
       <h3>Stop 3 · Island of Tears</h3>
       <p>A small artificial island in the Svislach, reached by the footbridge from Trinity Suburb. Its memorial complex honours the Belarusian soldiers who died in the Soviet–Afghan War of 1979–1989; the weeping angel statue is the island's most moving sight. It is a place to be quiet in, not a place to rush through.</p>
       <p>The whole walk is free. It pairs with day 2 of the 3-day plan: the Museum of the Great Patriotic War in the morning, then the Island of Tears, Trinity Suburb and the Upper Town, and dinner on Freedom Square.</p>
-    </div>""" + render_pyramid_up("sights-guide.html", "Best Places in Minsk: The Essential Guide")
+    </div>""" + render_pyramid_down([
+        ("sights-landmarks.html", "Minsk's Great Landmarks in Detail",
+         "the great squares and the library, up close — level 3"),
+    ]) + render_pyramid_up("sights-guide.html", "Best Places in Minsk: The Essential Guide", "&uarr; Back to the cornerstone")
 
 
 def render_sights_landmarks() -> str:
     """景点金字塔的支撑文章 2：详细（detailed）—— 三处大地标 + 火车站门户。"""
-    return """<div class="article">
+    return '<div class="article">' + render_crumb([("sights-guide.html", "Best Places in Minsk: The Essential Guide"), ("sights-old-town.html", "Upper Town & Trinity Suburb: Minsk's Old Town Walk"), (None, "Minsk's Great Landmarks in Detail")]) + """
       <p>Three places carry the weight of Minsk's history, and a fourth greets you when you arrive. Here they are in detail.</p>
       <h3>Independence Square &amp; the Red Church</h3>
       <p>One of the largest squares in Europe, flanked by the House of Government from the early 1930s and the main building of Belarusian State University. On its western corner stands the Church of Saints Simon and Helena, built of dark red brick in 1905–1910 — the most photographed building in Minsk. Free to walk around; Metro Line 1, Ploshcha Lenina station.</p>
@@ -1223,7 +1238,7 @@ def render_sights_landmarks() -> str:
       <p>A glass rhombicuboctahedron opened in 2006, rising more than twenty storeys high and changing colour after dark — Minsk's most futuristic landmark. The top-floor observation deck gives a panoramic view over the whole city and costs about 10 BYN. Metro Line 1, Uschod station. Go just before sunset and stay for the lights coming on.</p>
       <h3>Minsk Gate</h3>
       <p>Twin eleven-storey towers in Stalinist Empire style, completed in 1953 to greet every traveller arriving by train. One tower carries the largest clock in Belarus — many visitors take their first Minsk photo right here. Free; Metro Line 1, Ploshcha Lenina station.</p>
-    </div>""" + render_pyramid_up("sights-guide.html", "Best Places in Minsk: The Essential Guide")
+    </div>""" + render_pyramid_up("sights-old-town.html", "Upper Town & Trinity Suburb: Minsk's Old Town Walk", "&uarr; Back one level")
 
 
 def render_foods_guide() -> str:
@@ -1236,15 +1251,13 @@ def render_foods_guide() -> str:
       <p>Any local restaurant in the centre serves all four — the 3-day plan ends day 2 with dinner on Freedom Square and day 3 with draniki at a local restaurant. Order in Russian if you can; a few words go a long way, and younger staff speak some English.</p>
     </div>""" + render_pyramid_down([
         ("foods-dishes.html", "Belarusian Classics on the Plate",
-         "the three dishes, up close"),
-        ("foods-eating-out.html", "Eating Out in Minsk: Prices, Places & How to Order",
-         "the practical detail"),
+         "the three dishes, up close — level 2, then the practical detail at level 3"),
     ])
 
 
 def render_foods_dishes() -> str:
     """美食金字塔的支撑文章 1：更具体（more precise）—— 三道主菜 + 饮品，逐个细说。"""
-    return """<div class="article">
+    return '<div class="article">' + render_crumb([("foods-guide.html", "What to Eat in Minsk: The Essential Guide"), (None, "Belarusian Classics on the Plate")]) + """
       <p>Three dishes and one drink. Here is what each one actually is — and how it arrives at the table.</p>
       <h3>Draniki — potato pancakes (about 12 BYN)</h3>
       <p>Grated potato, fried until golden and crisp outside and soft inside. Always with a spoonful of sour cream on top. It is the national dish, and every restaurant has its own version.</p>
@@ -1254,12 +1267,15 @@ def render_foods_dishes() -> str:
       <p>Hearty meat-filled dumplings served with butter and sour cream. Made for the end of a long day of walking — order them when you are properly hungry, not as a snack.</p>
       <h3>Kvass — the drink (about 3 BYN a cup)</h3>
       <p>A lightly sweet, slightly fizzy drink fermented from dark bread. Sold on street corners in summer for a couple of rubles a cup — the cheapest taste of Minsk there is.</p>
-    </div>""" + render_pyramid_up("foods-guide.html", "What to Eat in Minsk: The Essential Guide")
+    </div>""" + render_pyramid_down([
+        ("foods-eating-out.html", "Eating Out in Minsk: Prices, Places & How to Order",
+         "the practical detail — level 3"),
+    ]) + render_pyramid_up("foods-guide.html", "What to Eat in Minsk: The Essential Guide", "&uarr; Back to the cornerstone")
 
 
 def render_foods_eating_out() -> str:
     """美食金字塔的支撑文章 2：详细（detailed）—— 价格、地点、点餐用语、付款。"""
-    return """<div class="article">
+    return '<div class="article">' + render_crumb([("foods-guide.html", "What to Eat in Minsk: The Essential Guide"), ("foods-dishes.html", "Belarusian Classics on the Plate"), (None, "Eating Out in Minsk: Prices, Places & How to Order")]) + """
       <p>Eating out in Minsk is simple and cheap. The detail that matters: what things cost, where to go, and the words to order with.</p>
       <h3>What things cost</h3>
       <p>Draniki about 12 BYN, borscht about 9 BYN, kolduny about 14 BYN, kvass about 3 BYN a cup. Prices are 2026 approximate — one serving each. A main dish plus a drink is roughly 12–20 BYN.</p>
@@ -1269,7 +1285,7 @@ def render_foods_eating_out() -> str:
       <p>Russian is the everyday language. Three phrases cover most meals: “Сколько это стоит?” (Skol'ko eto stoit? — How much is this?), “Счёт, пожалуйста” (Schyot, pozhalusta — The bill, please) and “Спасибо” (Spasibo — Thank you). Younger people speak some English, and pointing at the menu always works.</p>
       <h3>Paying</h3>
       <p>Cards are widely accepted in restaurants, but keep some cash for small shops and market stalls. WeChat Pay and Alipay are almost never accepted in Minsk — bring a Visa or Mastercard, or cash in BYN.</p>
-    </div>""" + render_pyramid_up("foods-guide.html", "What to Eat in Minsk: The Essential Guide")
+    </div>""" + render_pyramid_up("foods-dishes.html", "Belarusian Classics on the Plate", "&uarr; Back one level")
 
 
 # ---------------------------------------------------------------- 多页面
@@ -1331,7 +1347,7 @@ SUB_SECTIONS = {
              "Short notes from Minsk — first impressions, the library at night, and winter in the city.",
              render_blog),
     "sights-guide": ("sights-guide", "Best Places in Minsk: The Essential Guide",
-                     "The cornerstone guide to Minsk's sights — the general picture. The two articles below go deeper.",
+                     "The cornerstone guide to Minsk's sights — level 1, the general picture. The articles below go deeper, level by level.",
                      render_sights_guide),
     "sights-old-town": ("sights-old-town", "Upper Town & Trinity Suburb: Minsk's Old Town Walk",
                         "A closer look at Minsk's oldest streets — the second level of the sights pyramid.",
@@ -1340,7 +1356,7 @@ SUB_SECTIONS = {
                          "A detailed look at the city's grand squares and its futuristic library — the third level of the sights pyramid.",
                          render_sights_landmarks),
     "foods-guide": ("foods-guide", "What to Eat in Minsk: The Essential Guide",
-                    "The cornerstone guide to eating in Minsk — the general picture. The two articles below go deeper.",
+                    "The cornerstone guide to eating in Minsk — level 1, the general picture. The articles below go deeper, level by level.",
                     render_foods_guide),
     "foods-dishes": ("foods-dishes", "Belarusian Classics on the Plate",
                      "A closer look at the three dishes every visitor should try — the second level of the foods pyramid.",
