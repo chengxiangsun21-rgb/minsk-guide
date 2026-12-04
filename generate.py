@@ -686,6 +686,8 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 .pyramid li { margin: 4px 0; }
 .crumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 .crumb a { color: var(--navy-light); }
+.article ul { margin: 0 0 14px 20px; }
+.article li { margin: 5px 0; font-size: 15px; color: #3d4e5e; }
 """
 
 
@@ -1195,14 +1197,27 @@ def render_pyramid_down(items) -> str:
 def render_sights_guide() -> str:
     """景点金字塔的基石文章：总述（general）—— 六处景点分三组，一句话一个。"""
     return """<div class="article">
-      <p>Minsk's sights fall into three groups, and two or three days is enough to see the best of all three. This is the general picture — the cornerstone guide. The two articles below go deeper: one walks the old town street by street, the other looks closely at the great landmarks.</p>
+      <p>Minsk's sights fall into three groups, and two or three days is enough to see the best of all three. This is the general picture — the cornerstone guide. The levels below go deeper: first a closer walk through the old town, then the great landmarks in full detail.</p>
       <h3>1 · Grand squares and memorials</h3>
-      <p>The city's ceremonial axis runs along Independence Avenue: Independence Square &amp; the Red Church, one of the largest squares in Europe, and Victory Square, the main WWII memorial with its tall granite obelisk and eternal flame. Both are free, and both sit right on Metro Line 1.</p>
+      <p>The city's ceremonial axis runs along Independence Avenue. Two places carry it:</p>
+      <ul>
+        <li><b>Independence Square &amp; the Red Church</b> — city landmark; one of the largest squares in Europe; Metro Line 1, Ploshcha Lenina station.</li>
+        <li><b>Victory Square</b> — memorial; the main WWII memorial, with its tall granite obelisk and eternal flame; Metro Line 1, Ploshcha Peramohi station.</li>
+      </ul>
       <h3>2 · The old town</h3>
       <p>The Upper Town &amp; Freedom Square is the closest Minsk comes to an old town — the medieval market square, the city hall, and the blue-and-white Holy Spirit Cathedral from a 17th-century monastery. Across the river, Trinity Suburb and the Island of Tears keep the city's quieter, older side. This is the part of Minsk to wander on foot, and best at dusk.</p>
+      <ul>
+        <li><b>Upper Town &amp; Freedom Square</b> — old town walk; Metro Line 2, Nyamiha station.</li>
+        <li><b>Island of Tears</b> — memorial; reached by footbridge from Trinity Suburb.</li>
+      </ul>
       <h3>3 · The modern landmarks</h3>
-      <p>Two buildings define the newer city: the National Library, a glass rhombicuboctahedron opened in 2006 that changes colour after dark, with a panoramic observation deck on the top floor (about 10 BYN), and Minsk Gate, the twin eleven-storey towers from 1953 that greet every traveller arriving by train — many visitors take their first Minsk photo right here.</p>
-      <p>Almost everything above is free to see from the outside. The only ticket in this guide is the library's observation deck — and the metro between them costs 1.25 BYN a ride.</p>
+      <p>Two buildings define the newer city:</p>
+      <ul>
+        <li><b>National Library of Belarus</b> — architectural wonder; a glass rhombicuboctahedron that changes colour after dark, with a panoramic observation deck (about 10 BYN); Metro Line 1, Uschod station.</li>
+        <li><b>Minsk Gate</b> — city landmark; twin eleven-storey towers from 1953 that greet every traveller arriving by train; Metro Line 1, Ploshcha Lenina station.</li>
+      </ul>
+      <h3>How to see them</h3>
+      <p>Almost everything above is free to see from the outside — the only ticket in this guide is the library's observation deck, about 10 BYN. The metro has 3 lines and is cheap; Line 1 runs under Independence Avenue, which makes it the easiest way to explore the main axis, and a ride costs 1.25 BYN. May to September is the best time for walking.</p>
     </div>""" + render_pyramid_down([
         ("sights-old-town.html", "Upper Town & Trinity Suburb: Minsk's Old Town Walk",
          "the old town, street by street — level 2, then the landmarks in detail at level 3"),
@@ -1212,14 +1227,16 @@ def render_sights_guide() -> str:
 def render_sights_old_town() -> str:
     """景点金字塔的支撑文章 1：更具体（more precise）—— 老城区步行路线。"""
     return '<div class="article">' + render_crumb([("sights-guide.html", "Best Places in Minsk: The Essential Guide"), (None, "Upper Town & Trinity Suburb: Minsk's Old Town Walk")]) + """
-      <p>The old town is small enough to cover on foot — but it is the part of Minsk where the city's age actually shows. Start at Nyamiha station on Metro Line 2 and walk up to Freedom Square.</p>
+      <p>The old town is small enough to cover on foot — but it is the part of Minsk where the city's age actually shows. Start at Nyamiha station on Metro Line 2 and walk up to Freedom Square, then on to Trinity Suburb and the Island of Tears.</p>
       <h3>Stop 1 · Upper Town &amp; Freedom Square</h3>
       <p>The medieval market square, the city hall, and the blue-and-white Holy Spirit Cathedral, part of a 17th-century monastery. One of the few pockets of pre-war Minsk still standing. Come at dusk, when the square empties and the cathedral turns pale blue in the evening light.</p>
+      <p>What to look for: the cathedral first — its blue-and-white front is the landmark of the square — then the city hall, and the square itself, which was the city's medieval market. Everything here is free, and it is all on foot.</p>
       <h3>Stop 2 · Trinity Suburb</h3>
-      <p>A short walk from the Upper Town, across the Svislach: low 19th-century houses in pastel colours, cafés on the ground floor, and the river on your right. This is the quietest corner of the centre — and the start of the footbridge.</p>
+      <p>A short walk from the Upper Town, across the Svislach: low 19th-century houses in pastel colours, cafés on the ground floor, and the river on your right. This is the quietest corner of the centre — and the start of the footbridge to the Island of Tears.</p>
       <h3>Stop 3 · Island of Tears</h3>
       <p>A small artificial island in the Svislach, reached by the footbridge from Trinity Suburb. Its memorial complex honours the Belarusian soldiers who died in the Soviet–Afghan War of 1979–1989; the weeping angel statue is the island's most moving sight. It is a place to be quiet in, not a place to rush through.</p>
-      <p>The whole walk is free. It pairs with day 2 of the 3-day plan: the Museum of the Great Patriotic War in the morning, then the Island of Tears, Trinity Suburb and the Upper Town, and dinner on Freedom Square.</p>
+      <h3>Getting there &amp; practical</h3>
+      <p>Get off at Nyamiha station (Metro Line 2) for the Upper Town, then walk — the whole route is on foot and free. It pairs with day 2 of the 3-day plan: the Museum of the Great Patriotic War in the morning, then the Island of Tears, Trinity Suburb and the Upper Town, and dinner on Freedom Square.</p>
     </div>""" + render_pyramid_down([
         ("sights-landmarks.html", "Minsk's Great Landmarks in Detail",
          "the great squares and the library, up close — level 3"),
@@ -1229,15 +1246,21 @@ def render_sights_old_town() -> str:
 def render_sights_landmarks() -> str:
     """景点金字塔的支撑文章 2：详细（detailed）—— 三处大地标 + 火车站门户。"""
     return '<div class="article">' + render_crumb([("sights-guide.html", "Best Places in Minsk: The Essential Guide"), ("sights-old-town.html", "Upper Town & Trinity Suburb: Minsk's Old Town Walk"), (None, "Minsk's Great Landmarks in Detail")]) + """
-      <p>Three places carry the weight of Minsk's history, and a fourth greets you when you arrive. Here they are in detail.</p>
+      <p>Three places carry the weight of Minsk's history, and a fourth greets you when you arrive. Here they are in detail — what each one is, what to look for, and how to get there.</p>
       <h3>Independence Square &amp; the Red Church</h3>
-      <p>One of the largest squares in Europe, flanked by the House of Government from the early 1930s and the main building of Belarusian State University. On its western corner stands the Church of Saints Simon and Helena, built of dark red brick in 1905–1910 — the most photographed building in Minsk. Free to walk around; Metro Line 1, Ploshcha Lenina station.</p>
+      <p>One of the largest squares in Europe, flanked by the House of Government from the early 1930s and the main building of Belarusian State University. On its western corner stands the Church of Saints Simon and Helena, built of dark red brick in 1905–1910 — the most photographed building in Minsk.</p>
+      <p>What to look for: the red church first — its dark brick stands out against the pale stone of the square — then the long facade of the House of Government. Free to walk around; Metro Line 1, Ploshcha Lenina station.</p>
       <h3>Victory Square</h3>
-      <p>Minsk's main WWII memorial: a tall granite obelisk crowned with the Order of Victory, an eternal flame burning at its foot, and an underground hall of memory whose walls carry the names of decorated soldiers and partisans. Free; Metro Line 1, Ploshcha Peramohi station.</p>
+      <p>Minsk's main WWII memorial: a tall granite obelisk crowned with the Order of Victory, an eternal flame burning at its foot, and an underground hall of memory whose walls carry the names of decorated soldiers and partisans.</p>
+      <p>What to look for: the obelisk and the flame above ground, then go down into the hall of memory — the names on the walls are the point of the place. Free; Metro Line 1, Ploshcha Peramohi station.</p>
       <h3>National Library of Belarus</h3>
-      <p>A glass rhombicuboctahedron opened in 2006, rising more than twenty storeys high and changing colour after dark — Minsk's most futuristic landmark. The top-floor observation deck gives a panoramic view over the whole city and costs about 10 BYN. Metro Line 1, Uschod station. Go just before sunset and stay for the lights coming on.</p>
+      <p>A glass rhombicuboctahedron opened in 2006, rising more than twenty storeys high and changing colour after dark — Minsk's most futuristic landmark. The top-floor observation deck gives a panoramic view over the whole city.</p>
+      <p>What to look for: the building itself by day, then the colours after dark — blue, green, red — visible from half the city. The observation deck costs about 10 BYN; Metro Line 1, Uschod station. Go just before sunset and stay for the lights coming on.</p>
       <h3>Minsk Gate</h3>
-      <p>Twin eleven-storey towers in Stalinist Empire style, completed in 1953 to greet every traveller arriving by train. One tower carries the largest clock in Belarus — many visitors take their first Minsk photo right here. Free; Metro Line 1, Ploshcha Lenina station.</p>
+      <p>Twin eleven-storey towers in Stalinist Empire style, completed in 1953 to greet every traveller arriving by train. One tower carries the largest clock in Belarus — many visitors take their first Minsk photo right here.</p>
+      <p>What to look for: the two towers framing the station square, and the clock — the largest in the country. Free; Metro Line 1, Ploshcha Lenina station, right outside the railway station.</p>
+      <h3>Putting them together</h3>
+      <p>All four sit on Metro Line 1, along Independence Avenue — Line 1 runs under the avenue, which makes it the easiest way to explore the main axis, at 1.25 BYN a ride. Day 1 of the 3-day plan walks this axis: Independence Square, the Red Church, a walk down Independence Avenue, Victory Square, and sunset in Gorky Park. The only ticket among the four is the library's observation deck, about 10 BYN; everything else is free.</p>
     </div>""" + render_pyramid_up("sights-old-town.html", "Upper Town & Trinity Suburb: Minsk's Old Town Walk", "&uarr; Back one level")
 
 
@@ -1246,7 +1269,12 @@ def render_foods_guide() -> str:
     return """<div class="article">
       <p>Belarusian food is hearty and warming — built for cold winters and long walks. This is the general picture — the cornerstone guide. Four things to try, and they cost very little: the most expensive dish on this page is about 14 BYN.</p>
       <h3>The four essentials</h3>
-      <p><b>Draniki</b> (about 12 BYN) — the national dish: potato pancakes, golden and crisp outside, soft inside, always with sour cream. <b>Borscht</b> (about 9 BYN) — deep-red beetroot soup with sour cream and dark bread, the warmest thing you can eat on a cold day. <b>Kvass</b> (about 3 BYN) — a lightly sweet, slightly fizzy drink fermented from dark bread, sold on street corners in summer. <b>Kolduny</b> (about 14 BYN) — hearty meat-filled dumplings with butter and sour cream, made for the end of a long day of walking.</p>
+      <p><b>Draniki</b> (about 12 BYN) — the national dish: potato pancakes, golden and crisp outside, soft inside, always with sour cream.</p>
+      <p><b>Borscht</b> (about 9 BYN) — deep-red beetroot soup with sour cream and dark bread, the warmest thing you can eat on a cold day.</p>
+      <p><b>Kvass</b> (about 3 BYN) — a lightly sweet, slightly fizzy drink fermented from dark bread, sold on street corners in summer.</p>
+      <p><b>Kolduny</b> (about 14 BYN) — hearty meat-filled dumplings with butter and sour cream, made for the end of a long day of walking.</p>
+      <h3>What a meal costs</h3>
+      <p>A main dish plus a drink is roughly 12–20 BYN. Prices are 2026 approximate — one serving each.</p>
       <h3>Where to try them</h3>
       <p>Any local restaurant in the centre serves all four — the 3-day plan ends day 2 with dinner on Freedom Square and day 3 with draniki at a local restaurant. Order in Russian if you can; a few words go a long way, and younger staff speak some English.</p>
     </div>""" + render_pyramid_down([
@@ -1258,15 +1286,15 @@ def render_foods_guide() -> str:
 def render_foods_dishes() -> str:
     """美食金字塔的支撑文章 1：更具体（more precise）—— 三道主菜 + 饮品，逐个细说。"""
     return '<div class="article">' + render_crumb([("foods-guide.html", "What to Eat in Minsk: The Essential Guide"), (None, "Belarusian Classics on the Plate")]) + """
-      <p>Three dishes and one drink. Here is what each one actually is — and how it arrives at the table.</p>
+      <p>Three dishes and one drink. Here is what each one actually is — what goes into it, how it arrives at the table, and when to order it.</p>
       <h3>Draniki — potato pancakes (about 12 BYN)</h3>
-      <p>Grated potato, fried until golden and crisp outside and soft inside. Always with a spoonful of sour cream on top. It is the national dish, and every restaurant has its own version.</p>
+      <p>Grated potato, fried until golden and crisp outside and soft inside. Always with a spoonful of sour cream on top. It is the national dish, and every restaurant has its own version — order it as your main, and expect to be full afterwards.</p>
       <h3>Borscht — beetroot soup (about 9 BYN)</h3>
-      <p>A deep-red beetroot soup served with sour cream and dark bread. It is the warmest thing you can eat on a cold day, and the cheapest hot meal in this guide.</p>
+      <p>A deep-red beetroot soup served with sour cream and dark bread. It is the warmest thing you can eat on a cold day, and the cheapest hot meal in this guide — a good lunch when you come in from the cold.</p>
       <h3>Kolduny — meat dumplings (about 14 BYN)</h3>
-      <p>Hearty meat-filled dumplings served with butter and sour cream. Made for the end of a long day of walking — order them when you are properly hungry, not as a snack.</p>
+      <p>Hearty meat-filled dumplings served with butter and sour cream. Made for the end of a long day of walking — order them when you are properly hungry, not as a snack. They are the most expensive dish in this guide, and still about 14 BYN.</p>
       <h3>Kvass — the drink (about 3 BYN a cup)</h3>
-      <p>A lightly sweet, slightly fizzy drink fermented from dark bread. Sold on street corners in summer for a couple of rubles a cup — the cheapest taste of Minsk there is.</p>
+      <p>A lightly sweet, slightly fizzy drink fermented from dark bread. Sold on street corners in summer for a couple of rubles a cup — the cheapest taste of Minsk there is, and the right drink with draniki on a warm day.</p>
     </div>""" + render_pyramid_down([
         ("foods-eating-out.html", "Eating Out in Minsk: Prices, Places & How to Order",
          "the practical detail — level 3"),
@@ -1278,11 +1306,27 @@ def render_foods_eating_out() -> str:
     return '<div class="article">' + render_crumb([("foods-guide.html", "What to Eat in Minsk: The Essential Guide"), ("foods-dishes.html", "Belarusian Classics on the Plate"), (None, "Eating Out in Minsk: Prices, Places & How to Order")]) + """
       <p>Eating out in Minsk is simple and cheap. The detail that matters: what things cost, where to go, and the words to order with.</p>
       <h3>What things cost</h3>
-      <p>Draniki about 12 BYN, borscht about 9 BYN, kolduny about 14 BYN, kvass about 3 BYN a cup. Prices are 2026 approximate — one serving each. A main dish plus a drink is roughly 12–20 BYN.</p>
+      <ul>
+        <li><b>Draniki</b> — about 12 BYN</li>
+        <li><b>Borscht</b> — about 9 BYN</li>
+        <li><b>Kolduny</b> — about 14 BYN</li>
+        <li><b>Kvass</b> — about 3 BYN a cup</li>
+      </ul>
+      <p>A main dish plus a drink is roughly 12–20 BYN. Prices are 2026 approximate — one serving each.</p>
       <h3>Where to eat</h3>
       <p>Local restaurants in the centre serve all four dishes. The 3-day plan suggests the rhythm: dinner on Freedom Square on day 2, and draniki at a local restaurant on day 3. In summer, look for kvass sold on street corners.</p>
       <h3>How to order</h3>
-      <p>Russian is the everyday language. Three phrases cover most meals: “Сколько это стоит?” (Skol'ko eto stoit? — How much is this?), “Счёт, пожалуйста” (Schyot, pozhalusta — The bill, please) and “Спасибо” (Spasibo — Thank you). Younger people speak some English, and pointing at the menu always works.</p>
+      <p>Russian is the everyday language. These phrases cover most meals:</p>
+      <ul>
+        <li><b>Здравствуйте</b> (Zdravstvuyte) — Hello</li>
+        <li><b>Сколько это стоит?</b> (Skol'ko eto stoit?) — How much is this?</li>
+        <li><b>Пожалуйста</b> (Pozhalusta) — Please</li>
+        <li><b>Счёт, пожалуйста</b> (Schyot, pozhalusta) — The bill, please</li>
+        <li><b>Спасибо</b> (Spasibo) — Thank you</li>
+        <li><b>Я не понимаю</b> (Ya ne ponimayu) — I don't understand</li>
+        <li><b>Вы говорите по-английски?</b> (Vy govorite po-angliyski?) — Do you speak English?</li>
+      </ul>
+      <p>Younger people speak some English, and pointing at the menu always works.</p>
       <h3>Paying</h3>
       <p>Cards are widely accepted in restaurants, but keep some cash for small shops and market stalls. WeChat Pay and Alipay are almost never accepted in Minsk — bring a Visa or Mastercard, or cash in BYN.</p>
     </div>""" + render_pyramid_up("foods-dishes.html", "Belarusian Classics on the Plate", "&uarr; Back one level")
