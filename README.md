@@ -2,8 +2,9 @@
 
 主题：白俄罗斯首都明斯克的城市漫游指南（景点、美食、三日行程、实用贴士）。
 实现：纯 Python 标准库，不依赖任何第三方包；内容写在脚本的数据区，
-运行脚本即可生成 4 个静态网页：`index.html` 首页 +
-`faq.html`、`checklist.html`、`blog.html` 三个独立页面。
+运行脚本即可生成 10 个静态网页：`index.html` 首页 +
+`faq.html`、`checklist.html`、`blog.html` 三个独立页面 +
+基石内容金字塔的 6 个页面（景点、美食各 1 篇基石 + 2 篇支撑）。
 
 ## 文件说明
 
@@ -12,6 +13,10 @@
 | `generate.py` | 唯一的源码：数据区（景点/美食/行程/贴士）+ 渲染函数 + HTML 模板 |
 | `index.html` | 运行 `generate.py` 后生成的首页，浏览器直接打开即可查看 |
 | `faq.html` / `checklist.html` / `blog.html` | FAQ 与反馈、行前清单、博客三个独立页面，与首页共用同一套页眉 / 导航 / 页脚 |
+| `sights-guide.html` / `foods-guide.html` | 基石内容金字塔的塔尖：景点、美食各一篇总述性基石文章，进导航栏 |
+| `sights-old-town.html` / `sights-landmarks.html` | 景点金字塔的两篇支撑文章：老城区步行路线（更具体）、大地标细说（详细），只从基石页链入 |
+| `foods-dishes.html` / `foods-eating-out.html` | 美食金字塔的两篇支撑文章：三道主菜细说（更具体）、外出就餐实用指南（详细），只从基石页链入 |
+| `sitemap.xml` | 站点地图：首页 + 9 个子页面（2026-12-04 加了 6 个金字塔页面） |
 | `README.md` | 本说明，含发布步骤 |
 | `keyword-report.md` | 关键词优化报告：两组关键词、选词依据、布置位置（课堂展示用） |
 | `trends-short-tail.pdf` | Google Trends 短尾组对比截图（选词证据） |
@@ -25,7 +30,8 @@
 python generate.py
 ```
 
-运行后同目录会生成 `index.html`、`faq.html`、`checklist.html`、`blog.html` 四个页面，双击用浏览器打开就能看。
+运行后同目录会生成 `index.html`、`faq.html`、`checklist.html`、`blog.html`
+和 6 个金字塔页面，共十个页面，双击用浏览器打开就能看。
 想改内容（换个景点、改一句话）时，只改 `generate.py` 数据区的文字，
 再运行一次脚本，页面就更新了。
 
@@ -59,6 +65,23 @@ python generate.py
      +375-29-6286868（24 小时）、证件咨询 +375-17-3117555，
      馆址 67A Pobediteley Avenue（信息来自大使馆官网）。
    代码在 `generate.py` 的 `JS_KIT` 与 `render_kit()` 里，数据在数据区。
+
+## 基石内容金字塔（2026-12-04，老师录音新任务）
+
+老师的要求：每个主题做一个内容金字塔 —— 塔尖是一篇总述性的基石文章
+（cornerstone），下面挂更具体、更详细的支撑文章，支撑文章链回基石文章；
+两个主题的金字塔互相独立，之间不加链接。选了站里内容最丰富的两个主题：
+
+- **景点金字塔**：基石 `sights-guide.html`（六处景点分三组总述）→
+  支撑 `sights-old-town.html`（老城区步行路线，更具体）→
+  支撑 `sights-landmarks.html`（独立广场、胜利广场、国家图书馆、明斯克门，详细）。
+- **美食金字塔**：基石 `foods-guide.html`（四样必吃总述）→
+  支撑 `foods-dishes.html`（三道主菜 + 克瓦斯，逐个细说，更具体）→
+  支撑 `foods-eating-out.html`（价格、地点、点餐用语、付款，详细）。
+
+结构：基石页进导航栏（全站可见），支撑页只从基石页链入、不进导航；
+首页的景点、美食两节各链向自己的基石页。两个金字塔的正文之间没有任何
+链接（已用脚本核查过）。正文只用站里已有的数据，不编新事实。
 
 ## 在哪买中国菜（2026-11-26 新增）
 
@@ -98,7 +121,9 @@ python generate.py
 3. 空仓库没有 `Add file` 按钮：在页面中间深蓝色 `Quick setup` 框里点
    `uploading an existing file`，把文件夹里的网站文件
    （`index.html`、`faq.html`、`checklist.html`、`blog.html`、
-   `generate.py`、`README.md`）
+   `sights-guide.html`、`sights-old-town.html`、`sights-landmarks.html`、
+   `foods-guide.html`、`foods-dishes.html`、`foods-eating-out.html`、
+   `sitemap.xml`、`generate.py`、`README.md`）
    一起拖进去，点 `Commit changes`。
    （`keyword-report.md` 和两张 Trends 截图是课堂展示材料，不用上传。）
    （传完之后仓库里有文件了，以后才会出现 `Add file` 按钮。）

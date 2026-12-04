@@ -33,6 +33,12 @@
     健康杂物五组，勾选进度实时显示，同样存 localStorage。
     ③ Blog：三篇明斯克游记短文，可展开阅读。
 
+基石内容金字塔（2026-12-04，老师录音新任务）：
+    每个主题一个内容金字塔：塔尖是总述性的基石文章，下面挂更具体、
+    更详细的支撑文章，支撑文章链回基石文章；两个主题的金字塔互相独立，
+    之间不加链接。选了景点和美食两个主题，各 1 篇基石 + 2 篇支撑，
+    共 6 个新页面；基石页进导航栏，支撑页只从基石页链入。
+
 实现思路：
     内容（景点 / 美食 / 行程 / 贴士）全部写成 Python 的列表和字典，
     再由 render_* 函数拼成 HTML，最后由 build_page() 组装成完整页面。
@@ -669,6 +675,14 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 .blog-card details { margin-top: 10px; }
 .blog-card summary { cursor: pointer; color: var(--navy-light); font-size: 14px; font-weight: 700; }
 .blog-card .blog-body { font-size: 14px; color: #3d4e5e; margin-top: 10px; white-space: pre-line; }
+/* ---- Cornerstone pyramids ---- */
+.article p { font-size: 15px; color: #3d4e5e; margin: 0 0 14px; }
+.article h3 { font-size: 18px; color: var(--navy); margin: 22px 0 8px; }
+.article h3:first-child { margin-top: 0; }
+.pyramid { background: #fff8ec; border: 1px solid #f3e2b8; border-radius: 12px; padding: 14px 18px; margin-top: 20px; font-size: 14px; }
+.pyramid b { color: var(--navy); }
+.pyramid ul { margin: 8px 0 0 18px; }
+.pyramid li { margin: 4px 0; }
 """
 
 
@@ -1134,6 +1148,130 @@ def render_blog() -> str:
     return "".join(cards)
 
 
+# ---------------------------------------------------------------- 基石内容金字塔（2026-12-04，老师录音新任务）
+# 老师的要求：每个主题做一个内容金字塔 —— 塔尖是一篇总述性的基石文章
+# （cornerstone），下面挂更具体、更详细的支撑文章，支撑文章链回基石文章；
+# 两个主题的金字塔互相独立，之间不加链接。选了站里内容最丰富的两个主题：
+# 景点（Best Places）和美食（What to Eat），各 1 篇基石 + 2 篇支撑。
+# 基石页进导航栏（全站可见）；支撑页只从基石页链入，不进导航。
+# 正文只用站里已有的数据（SIGHTS / FOODS / ITINERARY / TIPS / PHRASES），
+# 不编新事实；门票与餐价是 2026 年 11 月的约数。
+
+def render_pyramid_up(cornerstone_href: str, cornerstone_title: str) -> str:
+    """支撑文章底部的链接盒：只链回本主题的基石文章，不链向另一个金字塔。"""
+    return (
+        f'<div class="pyramid"><b>&uarr; Back to the cornerstone</b><br>'
+        f'This is a supporting article in the pyramid for one topic only — '
+        f'back to <a href="{cornerstone_href}">{esc(cornerstone_title)}</a>.</div>'
+    )
+
+
+def render_pyramid_down(items) -> str:
+    """基石文章底部的链接盒：链向本主题的两篇支撑文章。"""
+    links = "".join(
+        f'<li><a href="{href}">{esc(title)}</a> — {esc(note)}</li>'
+        for href, title, note in items
+    )
+    return (
+        f'<div class="pyramid"><b>Go deeper &darr;</b>'
+        f'<ul>{links}</ul></div>'
+    )
+
+
+def render_sights_guide() -> str:
+    """景点金字塔的基石文章：总述（general）—— 六处景点分三组，一句话一个。"""
+    return """<div class="article">
+      <p>Minsk's sights fall into three groups, and two or three days is enough to see the best of all three. This is the general picture — the cornerstone guide. The two articles below go deeper: one walks the old town street by street, the other looks closely at the great landmarks.</p>
+      <h3>1 · Grand squares and memorials</h3>
+      <p>The city's ceremonial axis runs along Independence Avenue: Independence Square &amp; the Red Church, one of the largest squares in Europe, and Victory Square, the main WWII memorial with its tall granite obelisk and eternal flame. Both are free, and both sit right on Metro Line 1.</p>
+      <h3>2 · The old town</h3>
+      <p>The Upper Town &amp; Freedom Square is the closest Minsk comes to an old town — the medieval market square, the city hall, and the blue-and-white Holy Spirit Cathedral from a 17th-century monastery. Across the river, Trinity Suburb and the Island of Tears keep the city's quieter, older side. This is the part of Minsk to wander on foot, and best at dusk.</p>
+      <h3>3 · The modern landmarks</h3>
+      <p>Two buildings define the newer city: the National Library, a glass rhombicuboctahedron opened in 2006 that changes colour after dark, with a panoramic observation deck on the top floor (about 10 BYN), and Minsk Gate, the twin eleven-storey towers from 1953 that greet every traveller arriving by train — many visitors take their first Minsk photo right here.</p>
+      <p>Almost everything above is free to see from the outside. The only ticket in this guide is the library's observation deck — and the metro between them costs 1.25 BYN a ride.</p>
+    </div>""" + render_pyramid_down([
+        ("sights-old-town.html", "Upper Town & Trinity Suburb: Minsk's Old Town Walk",
+         "the old town, street by street"),
+        ("sights-landmarks.html", "Minsk's Great Landmarks in Detail",
+         "the great squares and the library, up close"),
+    ])
+
+
+def render_sights_old_town() -> str:
+    """景点金字塔的支撑文章 1：更具体（more precise）—— 老城区步行路线。"""
+    return """<div class="article">
+      <p>The old town is small enough to cover on foot — but it is the part of Minsk where the city's age actually shows. Start at Nyamiha station on Metro Line 2 and walk up to Freedom Square.</p>
+      <h3>Stop 1 · Upper Town &amp; Freedom Square</h3>
+      <p>The medieval market square, the city hall, and the blue-and-white Holy Spirit Cathedral, part of a 17th-century monastery. One of the few pockets of pre-war Minsk still standing. Come at dusk, when the square empties and the cathedral turns pale blue in the evening light.</p>
+      <h3>Stop 2 · Trinity Suburb</h3>
+      <p>A short walk from the Upper Town, across the Svislach: low 19th-century houses in pastel colours, cafés on the ground floor, and the river on your right. This is the quietest corner of the centre — and the start of the footbridge.</p>
+      <h3>Stop 3 · Island of Tears</h3>
+      <p>A small artificial island in the Svislach, reached by the footbridge from Trinity Suburb. Its memorial complex honours the Belarusian soldiers who died in the Soviet–Afghan War of 1979–1989; the weeping angel statue is the island's most moving sight. It is a place to be quiet in, not a place to rush through.</p>
+      <p>The whole walk is free. It pairs with day 2 of the 3-day plan: the Museum of the Great Patriotic War in the morning, then the Island of Tears, Trinity Suburb and the Upper Town, and dinner on Freedom Square.</p>
+    </div>""" + render_pyramid_up("sights-guide.html", "Best Places in Minsk: The Essential Guide")
+
+
+def render_sights_landmarks() -> str:
+    """景点金字塔的支撑文章 2：详细（detailed）—— 三处大地标 + 火车站门户。"""
+    return """<div class="article">
+      <p>Three places carry the weight of Minsk's history, and a fourth greets you when you arrive. Here they are in detail.</p>
+      <h3>Independence Square &amp; the Red Church</h3>
+      <p>One of the largest squares in Europe, flanked by the House of Government from the early 1930s and the main building of Belarusian State University. On its western corner stands the Church of Saints Simon and Helena, built of dark red brick in 1905–1910 — the most photographed building in Minsk. Free to walk around; Metro Line 1, Ploshcha Lenina station.</p>
+      <h3>Victory Square</h3>
+      <p>Minsk's main WWII memorial: a tall granite obelisk crowned with the Order of Victory, an eternal flame burning at its foot, and an underground hall of memory whose walls carry the names of decorated soldiers and partisans. Free; Metro Line 1, Ploshcha Peramohi station.</p>
+      <h3>National Library of Belarus</h3>
+      <p>A glass rhombicuboctahedron opened in 2006, rising more than twenty storeys high and changing colour after dark — Minsk's most futuristic landmark. The top-floor observation deck gives a panoramic view over the whole city and costs about 10 BYN. Metro Line 1, Uschod station. Go just before sunset and stay for the lights coming on.</p>
+      <h3>Minsk Gate</h3>
+      <p>Twin eleven-storey towers in Stalinist Empire style, completed in 1953 to greet every traveller arriving by train. One tower carries the largest clock in Belarus — many visitors take their first Minsk photo right here. Free; Metro Line 1, Ploshcha Lenina station.</p>
+    </div>""" + render_pyramid_up("sights-guide.html", "Best Places in Minsk: The Essential Guide")
+
+
+def render_foods_guide() -> str:
+    """美食金字塔的基石文章：总述（general）—— 四样必吃，一句话一样。"""
+    return """<div class="article">
+      <p>Belarusian food is hearty and warming — built for cold winters and long walks. This is the general picture — the cornerstone guide. Four things to try, and they cost very little: the most expensive dish on this page is about 14 BYN.</p>
+      <h3>The four essentials</h3>
+      <p><b>Draniki</b> (about 12 BYN) — the national dish: potato pancakes, golden and crisp outside, soft inside, always with sour cream. <b>Borscht</b> (about 9 BYN) — deep-red beetroot soup with sour cream and dark bread, the warmest thing you can eat on a cold day. <b>Kvass</b> (about 3 BYN) — a lightly sweet, slightly fizzy drink fermented from dark bread, sold on street corners in summer. <b>Kolduny</b> (about 14 BYN) — hearty meat-filled dumplings with butter and sour cream, made for the end of a long day of walking.</p>
+      <h3>Where to try them</h3>
+      <p>Any local restaurant in the centre serves all four — the 3-day plan ends day 2 with dinner on Freedom Square and day 3 with draniki at a local restaurant. Order in Russian if you can; a few words go a long way, and younger staff speak some English.</p>
+    </div>""" + render_pyramid_down([
+        ("foods-dishes.html", "Belarusian Classics on the Plate",
+         "the three dishes, up close"),
+        ("foods-eating-out.html", "Eating Out in Minsk: Prices, Places & How to Order",
+         "the practical detail"),
+    ])
+
+
+def render_foods_dishes() -> str:
+    """美食金字塔的支撑文章 1：更具体（more precise）—— 三道主菜 + 饮品，逐个细说。"""
+    return """<div class="article">
+      <p>Three dishes and one drink. Here is what each one actually is — and how it arrives at the table.</p>
+      <h3>Draniki — potato pancakes (about 12 BYN)</h3>
+      <p>Grated potato, fried until golden and crisp outside and soft inside. Always with a spoonful of sour cream on top. It is the national dish, and every restaurant has its own version.</p>
+      <h3>Borscht — beetroot soup (about 9 BYN)</h3>
+      <p>A deep-red beetroot soup served with sour cream and dark bread. It is the warmest thing you can eat on a cold day, and the cheapest hot meal in this guide.</p>
+      <h3>Kolduny — meat dumplings (about 14 BYN)</h3>
+      <p>Hearty meat-filled dumplings served with butter and sour cream. Made for the end of a long day of walking — order them when you are properly hungry, not as a snack.</p>
+      <h3>Kvass — the drink (about 3 BYN a cup)</h3>
+      <p>A lightly sweet, slightly fizzy drink fermented from dark bread. Sold on street corners in summer for a couple of rubles a cup — the cheapest taste of Minsk there is.</p>
+    </div>""" + render_pyramid_up("foods-guide.html", "What to Eat in Minsk: The Essential Guide")
+
+
+def render_foods_eating_out() -> str:
+    """美食金字塔的支撑文章 2：详细（detailed）—— 价格、地点、点餐用语、付款。"""
+    return """<div class="article">
+      <p>Eating out in Minsk is simple and cheap. The detail that matters: what things cost, where to go, and the words to order with.</p>
+      <h3>What things cost</h3>
+      <p>Draniki about 12 BYN, borscht about 9 BYN, kolduny about 14 BYN, kvass about 3 BYN a cup. Prices are 2026 approximate — one serving each. A main dish plus a drink is roughly 12–20 BYN.</p>
+      <h3>Where to eat</h3>
+      <p>Local restaurants in the centre serve all four dishes. The 3-day plan suggests the rhythm: dinner on Freedom Square on day 2, and draniki at a local restaurant on day 3. In summer, look for kvass sold on street corners.</p>
+      <h3>How to order</h3>
+      <p>Russian is the everyday language. Three phrases cover most meals: “Сколько это стоит?” (Skol'ko eto stoit? — How much is this?), “Счёт, пожалуйста” (Schyot, pozhalusta — The bill, please) and “Спасибо” (Spasibo — Thank you). Younger people speak some English, and pointing at the menu always works.</p>
+      <h3>Paying</h3>
+      <p>Cards are widely accepted in restaurants, but keep some cash for small shops and market stalls. WeChat Pay and Alipay are almost never accepted in Minsk — bring a Visa or Mastercard, or cash in BYN.</p>
+    </div>""" + render_pyramid_up("foods-guide.html", "What to Eat in Minsk: The Essential Guide")
+
+
 # ---------------------------------------------------------------- 多页面
 # 老师要求（2026-12-03，黑板）：FAQ + 反馈、清单、博客各做成独立页面，
 # 首页只保留原有栏目，导航栏链接到这三个新页面。
@@ -1150,6 +1288,8 @@ NAV_SECTIONS = [
     ("chinese-food", "Chinese food"),
 ]
 NAV_PAGES = [
+    ("sights-guide", "Sights guide"),
+    ("foods-guide", "Food guide"),
     ("faq", "FAQ &amp; Feedback"),
     ("checklist", "Checklist"),
     ("blog", "Blog"),
@@ -1160,10 +1300,10 @@ INDEX_SECTIONS = [
     ("facts", "At a Glance",
      "A few numbers to know before you arrive in Minsk.", render_facts),
     ("sights", "Best Places in Minsk",
-     "The best things to do in Minsk — grand squares, memorials and one very futuristic library. <span id=\"fav-count\"></span>",
+     "The best things to do in Minsk — grand squares, memorials and one very futuristic library. <span id=\"fav-count\"></span> <a href=\"sights-guide.html\">Read the essential guide &rarr;</a>",
      render_sights),
     ("foods", "What to Eat",
-     "Belarusian food is hearty and warming — don't miss these four.", render_foods),
+     "Belarusian food is hearty and warming — don't miss these four. <a href=\"foods-guide.html\">Read the essential guide &rarr;</a>", render_foods),
     ("plan", "3-Day Plan",
      "At this pace, three days covers all the highlights — unhurried.", render_itinerary),
     ("planner", "My Minsk Planner",
@@ -1190,6 +1330,24 @@ SUB_SECTIONS = {
     "blog": ("blog", "Blog",
              "Short notes from Minsk — first impressions, the library at night, and winter in the city.",
              render_blog),
+    "sights-guide": ("sights-guide", "Best Places in Minsk: The Essential Guide",
+                     "The cornerstone guide to Minsk's sights — the general picture. The two articles below go deeper.",
+                     render_sights_guide),
+    "sights-old-town": ("sights-old-town", "Upper Town & Trinity Suburb: Minsk's Old Town Walk",
+                        "A closer look at Minsk's oldest streets — the second level of the sights pyramid.",
+                        render_sights_old_town),
+    "sights-landmarks": ("sights-landmarks", "Minsk's Great Landmarks in Detail",
+                         "A detailed look at the city's grand squares and its futuristic library — the third level of the sights pyramid.",
+                         render_sights_landmarks),
+    "foods-guide": ("foods-guide", "What to Eat in Minsk: The Essential Guide",
+                    "The cornerstone guide to eating in Minsk — the general picture. The two articles below go deeper.",
+                    render_foods_guide),
+    "foods-dishes": ("foods-dishes", "Belarusian Classics on the Plate",
+                     "A closer look at the three dishes every visitor should try — the second level of the foods pyramid.",
+                     render_foods_dishes),
+    "foods-eating-out": ("foods-eating-out", "Eating Out in Minsk: Prices, Places & How to Order",
+                         "The practical detail: what things cost, where to eat, and the words to order with — the third level of the foods pyramid.",
+                         render_foods_eating_out),
 }
 
 PAGE_META = {
@@ -1215,6 +1373,42 @@ PAGE_META = {
         "file": "blog.html",
         "title": "Blog — Minsk City Guide",
         "description": "Short notes from Minsk — first impressions, the National Library at night, and winter in the city.",
+        "scripts": [JS_COUNTER],
+    },
+    "sights-guide": {
+        "file": "sights-guide.html",
+        "title": "Best Places in Minsk: The Essential Guide — Minsk City Guide",
+        "description": "The essential guide to the best places in Minsk — grand squares, the old town and the National Library, with two deeper guides.",
+        "scripts": [JS_COUNTER],
+    },
+    "sights-old-town": {
+        "file": "sights-old-town.html",
+        "title": "Upper Town & Trinity Suburb: Minsk's Old Town Walk — Minsk City Guide",
+        "description": "A closer look at Minsk's old town — Upper Town, Freedom Square, Trinity Suburb and the Island of Tears, on foot.",
+        "scripts": [JS_COUNTER],
+    },
+    "sights-landmarks": {
+        "file": "sights-landmarks.html",
+        "title": "Minsk's Great Landmarks in Detail — Minsk City Guide",
+        "description": "Independence Square, Victory Square, the National Library and Minsk Gate — the great landmarks of Minsk in detail.",
+        "scripts": [JS_COUNTER],
+    },
+    "foods-guide": {
+        "file": "foods-guide.html",
+        "title": "What to Eat in Minsk: The Essential Guide — Minsk City Guide",
+        "description": "The essential guide to eating in Minsk — draniki, borscht, kvass and kolduny, with two deeper guides.",
+        "scripts": [JS_COUNTER],
+    },
+    "foods-dishes": {
+        "file": "foods-dishes.html",
+        "title": "Belarusian Classics on the Plate — Minsk City Guide",
+        "description": "Draniki, borscht, kolduny and kvass — the classic Belarusian dishes, up close.",
+        "scripts": [JS_COUNTER],
+    },
+    "foods-eating-out": {
+        "file": "foods-eating-out.html",
+        "title": "Eating Out in Minsk: Prices, Places & How to Order — Minsk City Guide",
+        "description": "Eating out in Minsk — what things cost, where to eat, and the Russian phrases to order with.",
         "scripts": [JS_COUNTER],
     },
 }
@@ -1285,6 +1479,7 @@ def main() -> None:
     print(f"规划器：景点 {len(SIGHTS)} + 美食 {len(FOODS)} · 生存工具包：常用语 {len(PHRASES)} 条 · 票价 {len(FARES)} 项 · 紧急电话 {len(EMERGENCY)} 条")
     print(f"中国食品店 {len(CHINESE_STORES)} 家 · 买菜提醒 {len(CHINESE_FOOD_TIPS)} 条")
     print(f"FAQ {len(FAQS)} 条 · 清单 {sum(len(items) for _g, items in CHECKLIST)} 项（{len(CHECKLIST)} 组）· 博客 {len(BLOG_POSTS)} 篇")
+    print("基石金字塔：景点 1 篇基石 + 2 篇支撑 · 美食 1 篇基石 + 2 篇支撑（共 6 个新页面）")
 
 
 if __name__ == "__main__":
