@@ -287,6 +287,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 <script>
 (function () {
     var KEY = 'minsk-visitor-profile';
+    var SRC_KEY = 'minsk-visitor-source';
     var LEGACY = { china: 'CN', muslim: 'TR', india: 'IN' };
     var REGIONS = {
         'eastern-europe': { label: '东欧区', countries: ['BY', 'RU', 'UA', 'PL', 'LT', 'LV', 'EE'] },
@@ -303,8 +304,18 @@ footer .counter { margin-top: 8px; font-size: 12px; }
     var select = document.getElementById('visitor-profile');
     var badge = document.getElementById('visitor-badge');
     var saved = 'default';
-    try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) { saved = 'default'; }
-    if (LEGACY[saved]) saved = LEGACY[saved];
+    var src = null;
+    try {
+        saved = localStorage.getItem(KEY) || 'default';
+        src = localStorage.getItem(SRC_KEY);
+    } catch (e) { saved = 'default'; src = null; }
+    if (LEGACY[saved]) {
+        saved = LEGACY[saved];
+        if (!src) {
+            src = 'manual';
+            try { localStorage.setItem(KEY, saved); localStorage.setItem(SRC_KEY, 'manual'); } catch (e) {}
+        }
+    }
     function lookup(code) {
         for (var r in REGIONS) {
             if (REGIONS[r].countries.indexOf(code) !== -1) return r;
@@ -318,8 +329,24 @@ footer .counter { margin-top: 8px; font-size: 12px; }
         }
         return out;
     }
-    if (saved !== 'default' && !lookup(saved)) saved = 'default';
-    function apply(code) {
+    function valid(code) {
+        return code === 'default' || !!lookup(code);
+    }
+    if (!valid(saved)) saved = 'default';
+    // ?country=XX 参数：演示用，优先级最高，不写入 localStorage。
+    function paramCode() {
+        var m = /[?&]country=([A-Za-z]{2})(?:&|$)/.exec(location.search || '');
+        if (!m) return null;
+        var c = m[1].toUpperCase();
+        return valid(c) ? c : null;
+    }
+    function store(code, source) {
+        try {
+            localStorage.setItem(KEY, code);
+            localStorage.setItem(SRC_KEY, source);
+        } catch (e) {}
+    }
+    function apply(code, source) {
         var region = code === 'default' ? null : lookup(code);
         var cultures = code === 'default' ? [] : culturesFor(code);
         var blocks = document.querySelectorAll('[data-region], [data-profile]');
@@ -337,21 +364,94 @@ footer .counter { margin-top: 8px; font-size: 12px; }
             blocks[i].style.display = show ? 'block' : 'none';
         }
         if (badge) {
-            badge.textContent = (code === 'default' || !region)
-                ? '默认版 · Europe / elsewhere'
-                : code + ' · ' + REGIONS[region].label
+            if (code === 'default' || !region) {
+                badge.textContent = '默认版 · Europe / elsewhere';
+            } else {
+                var label = code + ' · ' + REGIONS[region].label
                     + (cultures.indexOf('muslim') !== -1 ? ' + 穆斯林组' : '');
+                badge.textContent = source === 'auto' ? '已自动检测：' + label : label;
+            }
         }
-        if (select) select.value = code;
+        if (select) {
+            // 检测到的国家可能不在下拉框的 33 国里（如 AR、CL）：动态加一个选项。
+            var has = false;
+            for (var k = 0; k < select.options.length; k++) {
+                if (select.options[k].value === code) { has = true; break; }
+            }
+            if (!has && code !== 'default') {
+                var opt = document.createElement('option');
+                opt.value = code; opt.textContent = code;
+                select.appendChild(opt);
+            }
+            select.value = code;
+        }
     }
     if (select) {
         select.addEventListener('change', function () {
             var c = select.value;
-            try { localStorage.setItem(KEY, c); } catch (e) {}
-            apply(c);
+            store(c, 'manual');
+            apply(c, 'manual');
         });
     }
-    apply(saved);
+    // IP 自动检测：主接口 ipwho.is，备用 ipapi.co（均 HTTPS、免 key）；
+    // 3 秒总超时；失败、超时、限流都静默回落，页面不受影响。
+    function detectCountry(timeoutMs, cb) {
+        var done = false;
+        var timer = null;
+        function finish(code) {
+            if (done) return;
+            done = true;
+            if (timer) clearTimeout(timer);
+            cb(code);
+        }
+        timer = setTimeout(function () { finish(null); }, timeoutMs);
+        function parseIpwho(d) {
+            return (d && d.success !== false && typeof d.country_code === 'string')
+                ? d.country_code.toUpperCase() : null;
+        }
+        function parseIpapi(d) {
+            return (d && !d.error && typeof d.country_code === 'string')
+                ? d.country_code.toUpperCase() : null;
+        }
+        function tryUrl(url, parse, next) {
+            if (typeof fetch === 'undefined') { finish(null); return; }
+            fetch(url).then(function (resp) {
+                if (!resp.ok) throw new Error('http ' + resp.status);
+                return resp.json();
+            }).then(function (data) {
+                if (done) return;
+                var code = parse(data);
+                if (code && valid(code)) finish(code);
+                else next();
+            }).catch(function () { if (!done) next(); });
+        }
+        tryUrl('https://ipwho.is/', parseIpwho, function () {
+            tryUrl('https://ipapi.co/json/', parseIpapi, function () { finish(null); });
+        });
+    }
+    // 优先级：?country= 参数 > localStorage 手动选择 > IP 自动检测 > 默认版。
+    var param = paramCode();
+    if (param) {
+        apply(param, 'param');
+    } else if (src === 'manual') {
+        apply(saved, 'manual');
+    } else {
+        // 旧版存值（没有 source 标记）一律当作手动选择保留，不被自动检测覆盖。
+        if (!src && saved !== 'default') {
+            try { localStorage.setItem(SRC_KEY, 'manual'); } catch (e) {}
+            apply(saved, 'manual');
+        } else {
+            // 先按已存值（上次自动检测结果或默认版）显示，再在后台检测更新。
+            apply(saved, src === 'auto' ? 'auto' : 'manual');
+            detectCountry(3000, function (code) {
+                if (code && code !== saved) {
+                    saved = code;
+                    store(code, 'auto');
+                    apply(code, 'auto');
+                }
+            });
+        }
+    }
 })();
 </script>
 </body>

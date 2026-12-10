@@ -533,10 +533,15 @@ BLOG_POSTS = [
 
 # ---------------------------------------------------------------- 访客档案（2026-12-10，老师新要求）
 # 老师的要求：网页要根据访客的国籍 / 文化背景呈现不同内容（比如穆斯林
-# 访客怎么呈现、有哪些禁忌），按访客的地理位置动态更改。实现：访客在
-# 导航栏自选国家 / 地区（手动选择器，不用自动定位——静态站没有服务器，
-# 自动定位要调外部接口、不稳定；手动选最稳），选择存 localStorage，
+# 访客怎么呈现、有哪些禁忌），按访客的地理位置动态更改。实现：页面打开
+# 时先自动检测（浏览器端 fetch 调免费 IP 接口查国家代码，无服务器也能
+# 跑），访客也可以在导航栏手动选国家 / 地区；选择存 localStorage，
 # 换页后保持；默认版（Europe / elsewhere）就是现有内容，不加额外块。
+# 优先级：地址栏 ?country=XX 参数 > localStorage 手动选择 > IP 自动检测
+# > 默认版；手动改选择器会覆盖自动结果。接口失败、超时（3 秒）、限流时
+# 静默回落默认版，页面不受影响。localStorage 里除国家代码外还存一个
+# 来源标记（minsk-visitor-source：manual / auto），用来区分手动选择和
+# 自动检测结果；旧版没有来源标记的存值一律当作手动选择保留。
 # 分组：default（欧洲 / 其他，现有内容即默认版）、china、muslim、india。
 # 餐厅与清真寺名字都经过 2026-12-10 的 web search 核实（见 README）；
 # 没核实的名字、地址、价格一律不写，只给通用的可操作建议（怎么问、点菜
@@ -1481,10 +1486,16 @@ JS_FEEDBACK = """
 # 带 data-region 的块在所选国家属于该地区组时显示，带 data-profile 的块
 # 在所选国家属于该文化组时显示；一个国家可以同时属于一个地区组和一个
 # 文化组（如 TR = 中东区 + 穆斯林组），两组的内容块都显示。默认版什么
-# 额外块都不显示。徽章（#visitor-badge）显示国家代码 + 地区组，如 CN · 亚洲区。
+# 额外块都不显示。徽章（#visitor-badge）显示国家代码 + 地区组，如 CN · 亚洲区；
+# 自动检测到的前面加“已自动检测：”。页面打开时先自动检测 IP 国家代码
+# （主接口 ipwho.is，备用 ipapi.co，3 秒超时，失败静默回落）；优先级：
+# ?country=XX 参数 > localStorage 手动选择 > IP 自动检测 > 默认版。
+# 检测到的国家不在下拉框 33 国里时，JS 会动态加一个选项；来源标记
+# （minsk-visitor-source）区分手动选择和自动检测结果。
 JS_PROFILE = """
 (function () {
     var KEY = 'minsk-visitor-profile';
+    var SRC_KEY = 'minsk-visitor-source';
     var LEGACY = { china: 'CN', muslim: 'TR', india: 'IN' };
     var REGIONS = {
         'eastern-europe': { label: '东欧区', countries: ['BY', 'RU', 'UA', 'PL', 'LT', 'LV', 'EE'] },
@@ -1501,8 +1512,18 @@ JS_PROFILE = """
     var select = document.getElementById('visitor-profile');
     var badge = document.getElementById('visitor-badge');
     var saved = 'default';
-    try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) { saved = 'default'; }
-    if (LEGACY[saved]) saved = LEGACY[saved];
+    var src = null;
+    try {
+        saved = localStorage.getItem(KEY) || 'default';
+        src = localStorage.getItem(SRC_KEY);
+    } catch (e) { saved = 'default'; src = null; }
+    if (LEGACY[saved]) {
+        saved = LEGACY[saved];
+        if (!src) {
+            src = 'manual';
+            try { localStorage.setItem(KEY, saved); localStorage.setItem(SRC_KEY, 'manual'); } catch (e) {}
+        }
+    }
     function lookup(code) {
         for (var r in REGIONS) {
             if (REGIONS[r].countries.indexOf(code) !== -1) return r;
@@ -1516,8 +1537,24 @@ JS_PROFILE = """
         }
         return out;
     }
-    if (saved !== 'default' && !lookup(saved)) saved = 'default';
-    function apply(code) {
+    function valid(code) {
+        return code === 'default' || !!lookup(code);
+    }
+    if (!valid(saved)) saved = 'default';
+    // ?country=XX 参数：演示用，优先级最高，不写入 localStorage。
+    function paramCode() {
+        var m = /[?&]country=([A-Za-z]{2})(?:&|$)/.exec(location.search || '');
+        if (!m) return null;
+        var c = m[1].toUpperCase();
+        return valid(c) ? c : null;
+    }
+    function store(code, source) {
+        try {
+            localStorage.setItem(KEY, code);
+            localStorage.setItem(SRC_KEY, source);
+        } catch (e) {}
+    }
+    function apply(code, source) {
         var region = code === 'default' ? null : lookup(code);
         var cultures = code === 'default' ? [] : culturesFor(code);
         var blocks = document.querySelectorAll('[data-region], [data-profile]');
@@ -1535,21 +1572,94 @@ JS_PROFILE = """
             blocks[i].style.display = show ? 'block' : 'none';
         }
         if (badge) {
-            badge.textContent = (code === 'default' || !region)
-                ? '默认版 · Europe / elsewhere'
-                : code + ' · ' + REGIONS[region].label
+            if (code === 'default' || !region) {
+                badge.textContent = '默认版 · Europe / elsewhere';
+            } else {
+                var label = code + ' · ' + REGIONS[region].label
                     + (cultures.indexOf('muslim') !== -1 ? ' + 穆斯林组' : '');
+                badge.textContent = source === 'auto' ? '已自动检测：' + label : label;
+            }
         }
-        if (select) select.value = code;
+        if (select) {
+            // 检测到的国家可能不在下拉框的 33 国里（如 AR、CL）：动态加一个选项。
+            var has = false;
+            for (var k = 0; k < select.options.length; k++) {
+                if (select.options[k].value === code) { has = true; break; }
+            }
+            if (!has && code !== 'default') {
+                var opt = document.createElement('option');
+                opt.value = code; opt.textContent = code;
+                select.appendChild(opt);
+            }
+            select.value = code;
+        }
     }
     if (select) {
         select.addEventListener('change', function () {
             var c = select.value;
-            try { localStorage.setItem(KEY, c); } catch (e) {}
-            apply(c);
+            store(c, 'manual');
+            apply(c, 'manual');
         });
     }
-    apply(saved);
+    // IP 自动检测：主接口 ipwho.is，备用 ipapi.co（均 HTTPS、免 key）；
+    // 3 秒总超时；失败、超时、限流都静默回落，页面不受影响。
+    function detectCountry(timeoutMs, cb) {
+        var done = false;
+        var timer = null;
+        function finish(code) {
+            if (done) return;
+            done = true;
+            if (timer) clearTimeout(timer);
+            cb(code);
+        }
+        timer = setTimeout(function () { finish(null); }, timeoutMs);
+        function parseIpwho(d) {
+            return (d && d.success !== false && typeof d.country_code === 'string')
+                ? d.country_code.toUpperCase() : null;
+        }
+        function parseIpapi(d) {
+            return (d && !d.error && typeof d.country_code === 'string')
+                ? d.country_code.toUpperCase() : null;
+        }
+        function tryUrl(url, parse, next) {
+            if (typeof fetch === 'undefined') { finish(null); return; }
+            fetch(url).then(function (resp) {
+                if (!resp.ok) throw new Error('http ' + resp.status);
+                return resp.json();
+            }).then(function (data) {
+                if (done) return;
+                var code = parse(data);
+                if (code && valid(code)) finish(code);
+                else next();
+            }).catch(function () { if (!done) next(); });
+        }
+        tryUrl('https://ipwho.is/', parseIpwho, function () {
+            tryUrl('https://ipapi.co/json/', parseIpapi, function () { finish(null); });
+        });
+    }
+    // 优先级：?country= 参数 > localStorage 手动选择 > IP 自动检测 > 默认版。
+    var param = paramCode();
+    if (param) {
+        apply(param, 'param');
+    } else if (src === 'manual') {
+        apply(saved, 'manual');
+    } else {
+        // 旧版存值（没有 source 标记）一律当作手动选择保留，不被自动检测覆盖。
+        if (!src && saved !== 'default') {
+            try { localStorage.setItem(SRC_KEY, 'manual'); } catch (e) {}
+            apply(saved, 'manual');
+        } else {
+            // 先按已存值（上次自动检测结果或默认版）显示，再在后台检测更新。
+            apply(saved, src === 'auto' ? 'auto' : 'manual');
+            detectCountry(3000, function (code) {
+                if (code && code !== saved) {
+                    saved = code;
+                    store(code, 'auto');
+                    apply(code, 'auto');
+                }
+            });
+        }
+    }
 })();
 """
 
@@ -2254,7 +2364,7 @@ def main() -> None:
     print(f"中国食品店 {len(CHINESE_STORES)} 家 · 买菜提醒 {len(CHINESE_FOOD_TIPS)} 条")
     print(f"FAQ {len(FAQS)} 条 · 清单 {sum(len(items) for _g, items in CHECKLIST)} 项（{len(CHECKLIST)} 组）· 博客 {len(BLOG_POSTS)} 篇")
     print("基石金字塔：景点 1 篇基石 + 2 篇支撑 · 美食 1 篇基石 + 2 篇支撑（共 6 个新页面）")
-    print(f"访客档案：{len(REGION_GROUPS)} 个地区组（{sum(len(v[1]) for v in REGION_GROUPS.values())} 个国家代码）+ {len(CULTURE_GROUPS)} 个文化组 · 国家下拉框在导航栏，徽章显示国家代码 + 地区组，选择存 localStorage（国家代码），旧存值 china/muslim/india 映射到 CN/TR/IN")
+    print(f"访客档案：{len(REGION_GROUPS)} 个地区组（{sum(len(v[1]) for v in REGION_GROUPS.values())} 个国家代码）+ {len(CULTURE_GROUPS)} 个文化组 · 国家下拉框在导航栏，徽章显示国家代码 + 地区组，选择存 localStorage（国家代码），旧存值 china/muslim/india 映射到 CN/TR/IN · 自动检测：ipwho.is（备用 ipapi.co），优先级 ?country= 参数 > 手动选择 > IP 检测 > 默认版")
 
 
 if __name__ == "__main__":
