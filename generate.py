@@ -391,6 +391,14 @@ FAQS = [
         "(A1, MTS or life:)) at the airport or any phone shop — cheap and quick "
         "to set up with your passport.",
     ),
+    (
+        "I'm visiting from China / a Muslim-majority country / India — does this guide work for me?",
+        "Yes. Use the “Where are you from?” picker in the navigation bar at the "
+        "top of every page, and the guide will show tips for your trip: what you "
+        "can eat and what to avoid, halal and vegetarian options, prayer places "
+        "and useful phrases. Your choice is saved in your browser, so it stays "
+        "on when you change pages. If you pick nothing, you see the standard version.",
+    ),
 ]
 
 # 行前准备清单：分组 / 每一项。冬天去明斯克，保暖的几项最重要。
@@ -489,6 +497,143 @@ BLOG_POSTS = [
         ),
     },
 ]
+
+# ---------------------------------------------------------------- 访客档案（2026-12-10，老师新要求）
+# 老师的要求：网页要根据访客的国籍 / 文化背景呈现不同内容（比如穆斯林
+# 访客怎么呈现、有哪些禁忌），按访客的地理位置动态更改。实现：访客在
+# 导航栏自选国家 / 地区（手动选择器，不用自动定位——静态站没有服务器，
+# 自动定位要调外部接口、不稳定；手动选最稳），选择存 localStorage，
+# 换页后保持；默认版（Europe / elsewhere）就是现有内容，不加额外块。
+# 分组：default（欧洲 / 其他，现有内容即默认版）、china、muslim、india。
+# 餐厅与清真寺名字都经过 2026-12-10 的 web search 核实（见 README）；
+# 没核实的名字、地址、价格一律不写，只给通用的可操作建议（怎么问、点菜
+# 时确认什么）。内容块里不放跨页 <a> 链接：金字塔页面只链本金字塔内部，
+# 两个金字塔之间零交叉链接；首页欢迎框里的锚点（#kit / #chinese-food）
+# 是同页跳转，不算跨页。
+# 内容是作者写的 HTML 片段（和基石文章正文一样），渲染时直接插入、不转义。
+PROFILES = [
+    ("default", "Europe / elsewhere"),
+    ("china", "China （中国）"),
+    ("muslim", "Muslim-majority country"),
+    ("india", "India （印度）"),
+]
+
+# 首页访客提示框：档案 -> （标题，[要点…]）。默认版没有提示框。
+PROFILE_WELCOME = {
+    "china": (
+        "🇨🇳 Visiting from China? A few things made for you",
+        [
+            "Hot water: ask <b>Горячая вода, пожалуйста</b> (Goryachaya voda, pozhalusta) — most restaurants and hotels will bring boiled water. Buy bottled water rather than drinking from the tap.",
+            "Chopsticks: ask <b>Можно палочки?</b> (Mozhno palochki?) — some restaurants have them; if not, a fork works fine.",
+            "This guide already has a <b>Survival Kit for Chinese Visitors</b> below — Russian phrases, a BYN ↔ CNY converter and emergency numbers — and a list of Chinese grocery shops under <b>Where to Buy Chinese Food</b>.",
+            "Hungry for a taste of home? Chinese restaurants in the centre: <b>Yangtze</b> (Ploshchad Svobody 8, 11:00–23:00), <b>Tan Chao</b> (Oktyabrskaya 19, 11:00–23:00), <b>Gu Xiang</b> (Yakuba Kolasa 37, 11:00–01:00).",
+            "Payment: WeChat Pay and Alipay are almost never accepted in Minsk — bring a Visa/Mastercard or cash in BYN.",
+        ],
+    ),
+    "muslim": (
+        "☪️ Visiting from a Muslim-majority country? Welcome — here's what to know",
+        [
+            "Halal food: formal halal certification is rare in Minsk. The reliable options are Turkish doner shops and Central Asian restaurants — try <b>Halal Doner</b> (Griboyedova 30, 10:00–23:00), <b>Ramiz</b> (6th floor, Galleria Minsk, Pobediteley Ave 9, 11:00–23:00) or <b>Iskender</b> (Turkish, Komsomolskaya 34).",
+            "Ask before you order: <b>Это халяль?</b> (Eto halal'?) — Is this halal? <b>Здесь есть свинина?</b> (Zdes' yest' svinina?) — Is there pork in this?",
+            "Prayer: <b>Minsk Cathedral Mosque</b> (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.",
+            "The four local dishes: draniki (potato — usually fine, but ask — some cafés fry in lard or serve it with meat), borscht (often made with meat broth — ask for a meat-free version), kvass (a fermented drink with a little alcohol — many visitors skip it), kolduny (meat-filled, usually pork — skip unless a halal version is offered).",
+            "Alcohol is served in most restaurants and bars. In churches, dress modestly — women cover their heads inside Orthodox churches — and ask before taking photos.",
+        ],
+    ),
+    "india": (
+        "🇮🇳 Visiting from India? A few things made for you",
+        [
+            "Vegetarian food: draniki (potato pancakes) are vegetarian-friendly — ask them to confirm no meat or lard. Borscht is often made with meat broth — ask for a vegetarian version. Kolduny are meat-filled, so skip them.",
+            "No beef worries here: beef is rarely in these dishes — kolduny are usually pork.",
+            "Spice: Belarusian food is very mild — “spicy” here means a little black pepper. If you like heat, bring your own chilli or ask for hot sauce.",
+            "Missing Indian food? <b>Taj</b> is a North Indian restaurant with a tandoor and vegetarian options (Romanovskaya Sloboda 26, 12:00–24:00, English menu available).",
+            "Language: English is understood by younger people; Hindi is not spoken. A few Russian phrases help — the food pages list the ones you need to order.",
+        ],
+    ),
+}
+
+# 美食三页的档案内容块：档案 -> （标题，[要点…]）。每页都显示同一块。
+PROFILE_FOOD = {
+    "china": (
+        "🇨🇳 Eating in Minsk — if you're visiting from China",
+        [
+            "What you can eat: draniki ✓ (ask whether it is fried with meat or lard) · borscht ✓ (ask for no meat if you prefer) · kvass ✓ (lightly sweet, slightly fizzy) · kolduny ⚠ (meat-filled, usually pork — ask before you order).",
+            "Hot water: ask <b>Горячая вода, пожалуйста</b> (Goryachaya voda, pozhalusta). Chopsticks: <b>Можно палочки?</b> (Mozhno palochki?).",
+            "Chinese restaurants in the centre: <b>Yangtze</b> (Ploshchad Svobody 8, 11:00–23:00), <b>Tan Chao</b> (Oktyabrskaya 19, 11:00–23:00), <b>Gu Xiang</b> (Yakuba Kolasa 37, 11:00–01:00).",
+            "Payment: WeChat Pay and Alipay are almost never accepted — bring a Visa/Mastercard or cash in BYN.",
+        ],
+    ),
+    "muslim": (
+        "☪️ Eating in Minsk — halal notes",
+        [
+            "What you can eat: draniki ✓ (usually fine — potato-based; ask: some cafés fry in lard or serve it with meat) · borscht ⚠ (often made with meat broth — ask for a meat-free version) · kvass ⚠ (a fermented drink with a little alcohol — many visitors skip it) · kolduny ✗ (meat-filled, usually pork — skip unless a halal version is offered).",
+            "Where to eat halal: <b>Halal Doner</b> (Griboyedova 30, 10:00–23:00), <b>Ramiz</b> (6th floor, Galleria Minsk, Pobediteley Ave 9, 11:00–23:00), <b>Iskender</b> (Turkish, Komsomolskaya 34). Formal halal certification is rare in Minsk — Turkish doner shops and Central Asian restaurants are the usual reliable choice.",
+            "Useful phrases: <b>Это халяль?</b> (Eto halal'?) — Is this halal? <b>Здесь есть свинина?</b> (Zdes' yest' svinina?) — Is there pork in this? <b>Без свинины, пожалуйста</b> (Bez svininy, pozhalusta) — Without pork, please.",
+        ],
+    ),
+    "india": (
+        "🇮🇳 Eating in Minsk — vegetarian notes",
+        [
+            "What you can eat: draniki ✓ (vegetarian-friendly potato pancakes — ask them to confirm no meat or lard) · borscht ⚠ (often made with meat broth — ask for a vegetarian version) · kvass ✓ (no meat — lightly sweet, slightly fizzy, made from dark bread) · kolduny ✗ (meat-filled — skip; ask if they have potato or mushroom dumplings).",
+            "Spice: Belarusian food is very mild — “spicy” here means a little black pepper. Bring your own chilli or ask for hot sauce if you like heat.",
+            "Missing Indian food? <b>Taj</b> (North Indian, tandoor, vegetarian options, English menu) — Romanovskaya Sloboda 26, 12:00–24:00.",
+            "Useful phrase: <b>У вас есть вегетарианские блюда?</b> (U vas yest' vegetarianskie blyuda?) — Do you have vegetarian dishes?",
+        ],
+    ),
+}
+
+# 景点三页的档案内容块（轻量提示）：档案 -> （标题，[要点…]）。
+PROFILE_SIGHTS = {
+    "china": (
+        "🇨🇳 Visiting from China? At the sights",
+        [
+            "Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).",
+            "Inside churches, be quiet and ask before taking photos. Photography outdoors is fine everywhere.",
+            "Russian is the everyday language; younger people speak some English. The home page has a Survival Kit with Russian phrases and the Chinese Embassy's emergency numbers.",
+        ],
+    ),
+    "muslim": (
+        "☪️ Visiting from a Muslim-majority country? At the sights",
+        [
+            "Minsk Cathedral Mosque (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.",
+            "In Orthodox churches, dress modestly — women cover their heads inside — and ask before taking photos.",
+            "Memorials like Victory Square and the Island of Tears are places to be quiet and respectful.",
+        ],
+    ),
+    "india": (
+        "🇮🇳 Visiting from India? At the sights",
+        [
+            "You don't need to remove your shoes in churches or museums here — that custom doesn't apply in Belarus.",
+            "In Orthodox churches, dress modestly and ask before taking photos inside.",
+            "Most sights are free and outdoors; the only ticket in this guide is the National Library observation deck (about 10 BYN).",
+        ],
+    ),
+}
+
+# 首页美食卡片上的 per-dish 适配标注：FOODS 下标 -> {档案: 标注}。
+# ✓ 能吃 / ⚠ 问清楚再吃 / ✗ 避开。只出现在首页美食卡片里，不动原有文字。
+FOOD_FIT = {
+    0: {  # Draniki
+        "muslim": "✓ Usually fine — potato-based. Ask: some cafés fry in lard or serve it with meat.",
+        "india": "✓ Vegetarian-friendly — potato pancakes. Ask them to confirm no meat or lard.",
+        "china": "✓ Fine for most visitors. Ask if it is fried with meat or lard.",
+    },
+    1: {  # Borscht
+        "muslim": "⚠ Often cooked with meat broth — ask for a meat-free version.",
+        "india": "⚠ Often cooked with meat broth — ask for a vegetarian version.",
+        "china": "✓ Usually fine. Ask for no meat if you prefer.",
+    },
+    2: {  # Kvass
+        "muslim": "⚠ Fermented drink — contains a little alcohol. Many visitors skip it.",
+        "india": "✓ No meat. Lightly sweet and fizzy, made from dark bread.",
+        "china": "✓ A local favourite — lightly sweet, slightly fizzy.",
+    },
+    3: {  # Kolduny
+        "muslim": "✗ Meat-filled, usually pork — skip unless a halal version is offered.",
+        "india": "✗ Meat-filled — skip. Ask if they have potato or mushroom dumplings.",
+        "china": "⚠ Meat-filled, usually pork — ask before you order.",
+    },
+}
 
 # ---------------------------------------------------------------- 样式区
 # 纯 CSS，不依赖任何外部图片或字体文件，单文件就能完整显示。
@@ -688,6 +833,15 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 .crumb a { color: var(--navy-light); }
 .article ul { margin: 0 0 14px 20px; }
 .article li { margin: 5px 0; font-size: 15px; color: #3d4e5e; }
+/* ---- Visitor profile picker (2026-12-10) ---- */
+.visitor-pick { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 10px; white-space: nowrap; }
+.visitor-pick select { font-size: 14px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.profile-box { display: none; background: #eef6f0; border: 1px solid #cfe4d4; border-radius: 14px; padding: 20px 22px; margin-top: 20px; }
+.profile-box h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+.profile-box p { font-size: 14px; color: #3d4e5e; margin: 6px 0; }
+.profile-box ul { margin: 6px 0 6px 20px; }
+.profile-box li { font-size: 14px; color: #3d4e5e; margin: 4px 0; }
+.food .fit { display: none; font-size: 12px; color: #3d4e5e; margin-top: 6px; }
 """
 
 
@@ -920,6 +1074,38 @@ JS_FEEDBACK = """
 })();
 """
 
+# 访客档案切换（2026-12-10，老师新要求：按访客国家/文化动态呈现内容）：
+# 导航栏的下拉框让访客自选国家/地区；选择存 localStorage
+# （minsk-visitor-profile），换页、刷新后保持；默认版（Europe / elsewhere）
+# 不显示任何额外内容块，就是现有内容。带 data-profile 的内容块按所选档案
+# 显示或隐藏：每个页面都加载这段 JS。
+JS_PROFILE = """
+(function () {
+    var KEY = 'minsk-visitor-profile';
+    var VALID = ['default', 'china', 'muslim', 'india'];
+    var select = document.getElementById('visitor-profile');
+    var saved = 'default';
+    try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) { saved = 'default'; }
+    if (VALID.indexOf(saved) === -1) saved = 'default';
+    function apply(profile) {
+        var blocks = document.querySelectorAll('[data-profile]');
+        for (var i = 0; i < blocks.length; i++) {
+            var want = blocks[i].getAttribute('data-profile').split(' ');
+            blocks[i].style.display = want.indexOf(profile) !== -1 ? 'block' : 'none';
+        }
+        if (select) select.value = profile;
+    }
+    if (select) {
+        select.addEventListener('change', function () {
+            var p = select.value;
+            try { localStorage.setItem(KEY, p); } catch (e) {}
+            apply(p);
+        });
+    }
+    apply(saved);
+})();
+"""
+
 # Yandex Metrica 计数器代码（Yandex 官方标准代码，编号由 YANDEX_METRIKA_ID 填入）。
 METRIKA_SNIPPET = """
 <!-- Yandex.Metrika counter -->
@@ -972,12 +1158,19 @@ def render_sights() -> str:
 
 
 def render_foods() -> str:
-    """必吃美食：两列小卡片，带约价。"""
-    items = "".join(
-        f'<div class="food"><b>{esc(name)}</b> <span class="price">≈ {price} BYN</span><p>{esc(desc)}</p></div>'
-        for name, desc, price in FOODS
-    )
-    return f'<div class="food-list">{items}</div>'
+    """必吃美食：两列小卡片，带约价；每道菜下面按访客档案加一行适配标注
+    （✓ 能吃 / ⚠ 问清楚 / ✗ 避开），默认版不显示。原有文字不动。"""
+    cards = []
+    for i, (name, desc, price) in enumerate(FOODS):
+        fits = "".join(
+            f'<span class="fit" data-profile="{p}">{esc(note)}</span>'
+            for p, note in FOOD_FIT.get(i, {}).items()
+        )
+        cards.append(
+            f'<div class="food"><b>{esc(name)}</b> <span class="price">≈ {price} BYN</span>'
+            f"<p>{esc(desc)}</p>{fits}</div>"
+        )
+    return f'<div class="food-list">{"".join(cards)}</div>'
 
 
 def render_itinerary() -> str:
@@ -1151,6 +1344,48 @@ def render_blog() -> str:
     </article>"""
         )
     return "".join(cards)
+
+
+def render_profile_box(data: dict) -> str:
+    """访客档案内容块：每个档案一个 div，带 data-profile 属性，JS 按选择显示。
+    默认版没有块，所以 data 里没有 default。"""
+    boxes = []
+    for profile, (title, lines) in data.items():
+        items = "".join(f"<li>{line}</li>" for line in lines)
+        boxes.append(
+            f'<div class="profile-box" data-profile="{profile}">'
+            f"<h3>{title}</h3><ul>{items}</ul></div>"
+        )
+    return "".join(boxes)
+
+
+def render_profile_welcome() -> str:
+    """首页访客提示框：欢迎语 + 贴士 + 禁忌（放在 <main> 最前面）。"""
+    return render_profile_box(PROFILE_WELCOME)
+
+
+def render_profile_food() -> str:
+    """美食三页的档案内容块：能吃什么 / 避开什么 + 点餐提示（放在正文后面）。"""
+    return render_profile_box(PROFILE_FOOD)
+
+
+def render_profile_sights() -> str:
+    """景点三页的档案内容块：轻量提示（放在正文后面）。"""
+    return render_profile_box(PROFILE_SIGHTS)
+
+
+def profile_top(page: str) -> str:
+    """页面顶部的档案块：只有首页有欢迎框。"""
+    return render_profile_welcome() if page == "index" else ""
+
+
+def profile_bottom(page: str) -> str:
+    """页面底部的档案块：美食三页 / 景点三页各一块；其余页面没有。"""
+    if page in ("foods-guide", "foods-dishes", "foods-eating-out"):
+        return render_profile_food()
+    if page in ("sights-guide", "sights-old-town", "sights-landmarks"):
+        return render_profile_sights()
+    return ""
 
 
 # ---------------------------------------------------------------- 基石内容金字塔（2026-12-04，老师录音新任务）
@@ -1473,6 +1708,10 @@ PAGE_META = {
     },
 }
 
+# 访客档案 JS（2026-12-10）：每个页面都加载，选择器在导航栏，选择存 localStorage。
+for _meta in PAGE_META.values():
+    _meta["scripts"].append(JS_PROFILE)
+
 
 def render_nav(current: str) -> str:
     """导航栏：首页栏目在首页用锚点，在子页面上指向 index.html#栏目；
@@ -1484,7 +1723,16 @@ def render_nav(current: str) -> str:
     for page, label in NAV_PAGES:
         cls = ' class="active"' if page == current else ""
         links.append(f'<a href="{page}.html"{cls}>{label}</a>')
-    return "<nav>\n  " + "\n  ".join(links) + "\n</nav>"
+    picker = (
+        '<label class="visitor-pick">🌍 Where are you from? '
+        '<select id="visitor-profile">'
+        + "".join(
+            f'<option value="{value}">{esc(label)}</option>'
+            for value, label in PROFILES
+        )
+        + "</select></label>"
+    )
+    return "<nav>\n  " + "\n  ".join(links) + "\n  " + picker + "\n</nav>"
 
 
 def build_page(page: str = "index") -> str:
@@ -1515,7 +1763,7 @@ def build_page(page: str = "index") -> str:
 </header>
 {render_nav(page)}
 <main>
-{body}</main>
+{profile_top(page)}{body}{profile_bottom(page)}</main>
 <footer>
   {esc(CITY["name_zh"])} · Minsk City Guide — a short Minsk guide generated by the Python script generate.py.
   Edit the data in the script and run it again to update the page.
@@ -1540,6 +1788,7 @@ def main() -> None:
     print(f"中国食品店 {len(CHINESE_STORES)} 家 · 买菜提醒 {len(CHINESE_FOOD_TIPS)} 条")
     print(f"FAQ {len(FAQS)} 条 · 清单 {sum(len(items) for _g, items in CHECKLIST)} 项（{len(CHECKLIST)} 组）· 博客 {len(BLOG_POSTS)} 篇")
     print("基石金字塔：景点 1 篇基石 + 2 篇支撑 · 美食 1 篇基石 + 2 篇支撑（共 6 个新页面）")
+    print(f"访客档案：{len(PROFILES)} 组（default / china / muslim / india）· 选择器在导航栏，选择存 localStorage")
 
 
 if __name__ == "__main__":

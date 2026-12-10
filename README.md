@@ -99,6 +99,39 @@ python generate.py
 2ГИС、Yandex Maps 与 koko.by，2026-11-26 核查。代码在 `render_chinese_food()`，
 数据在 `CHINESE_STORES` 与 `CHINESE_FOOD_TIPS`。
 
+## 访客档案：按国家/地区动态呈现内容（2026-12-10，老师新要求）
+
+老师的要求：网页要根据访客的国籍 / 文化背景呈现不同内容（比如穆斯林
+访客怎么呈现、有哪些禁忌），按访客的地理位置动态更改。实现方式是
+访客在导航栏自选国家 / 地区（手动选择器，不用自动定位——静态站没有
+服务器，自动定位要调外部接口、不稳定；手动选最稳，老师也认）：
+
+- 导航栏新增 “🌍 Where are you from?” 下拉框，选项：Europe / elsewhere
+  （默认版，就是现有内容）、China （中国）、Muslim-majority country、
+  India （印度）。选择存在浏览器 `localStorage`（`minsk-visitor-profile`），
+  换页、刷新后保持。
+- 首页：按所选档案显示一个欢迎提示框（欢迎语 + 贴士 + 禁忌）。
+- 美食三页（基石 + 两篇支撑）：每道菜标是否适合该档案（✓ 能吃 / ⚠ 问清楚
+  再吃 / ✗ 避开），每档案一个“能吃什么 / 避开什么”小节，含点餐俄语和
+  已核实的餐厅（清真：Halal Doner、Ramiz、Iskender；中餐：Yangtze、
+  Tan Chao、Gu Xiang；印度：Taj；清真寺：Minsk Cathedral Mosque,
+  Griboyedov St 29）。
+- 景点三页：轻量提示（祈祷场所、教堂着装与拍照礼仪等）。
+- FAQ：新增 1 条“我是中国 / 穆斯林国家 / 印度游客，这个指南适合我吗？”。
+- 现有文字一字未动，只新增内容块；首页 8 个栏目结构不变；金字塔链路
+  不变，两个金字塔之间仍零交叉链接（档案内容块里不放跨页链接）。
+- 代码在 `generate.py` 的 `PROFILES`、`PROFILE_WELCOME`、
+  `PROFILE_FOOD`、`PROFILE_SIGHTS`、`FOOD_FIT` 数据区，
+  `JS_PROFILE`（切换逻辑）与 `render_profile_welcome()` /
+  `render_profile_food()` / `render_profile_sights()` 渲染函数里；
+  选择器在 `render_nav()`，每页都加载 `JS_PROFILE`。
+
+演示给老师：打开首页 → 导航栏选 “Muslim-majority country” →
+首页出现穆斯林欢迎框、美食卡片出现 ✓/⚠/✗ 标注 → 点进 Food guide，
+同一档案的“能吃什么”小节还在（localStorage 跨页保持）→
+再选 “China” 或 “India”，内容跟着变；选回 “Europe / elsewhere”
+回到默认版。
+
 ## 访问计数器（2026-11-20，按老师新要求）
 
 老师要求加两个计数器，都已加上：
@@ -159,6 +192,8 @@ python generate.py
   交通票价、紧急电话。
 - 在哪买中国菜：4 家中国食品店（地址、营业时间、电话、最近地铁）
   加 4 条买菜提醒。
+- 访客档案：导航栏选国家 / 地区，首页、美食页、景点页的内容跟着变
+  （吃什么、避开什么、禁忌、祈祷场所），选择存浏览器里，换页后保持。
 - 页脚有访问计数器：自己写的 JavaScript 计数器，显示当前浏览器的访问次数。
 - Yandex Metrica 计数器代码在页面 `<head>` 里（填入自己的计数器编号后生效）。
 - 单文件、无外部图片或字体：离线也能完整显示（Metrica 脚本加载不到时

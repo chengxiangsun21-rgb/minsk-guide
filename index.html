@@ -216,6 +216,15 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 .crumb a { color: var(--navy-light); }
 .article ul { margin: 0 0 14px 20px; }
 .article li { margin: 5px 0; font-size: 15px; color: #3d4e5e; }
+/* ---- Visitor profile picker (2026-12-10) ---- */
+.visitor-pick { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 10px; white-space: nowrap; }
+.visitor-pick select { font-size: 14px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.profile-box { display: none; background: #eef6f0; border: 1px solid #cfe4d4; border-radius: 14px; padding: 20px 22px; margin-top: 20px; }
+.profile-box h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+.profile-box p { font-size: 14px; color: #3d4e5e; margin: 6px 0; }
+.profile-box ul { margin: 6px 0 6px 20px; }
+.profile-box li { font-size: 14px; color: #3d4e5e; margin: 4px 0; }
+.food .fit { display: none; font-size: 12px; color: #3d4e5e; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -239,9 +248,10 @@ footer .counter { margin-top: 8px; font-size: 12px; }
   <a href="faq.html">FAQ &amp; Feedback</a>
   <a href="checklist.html">Checklist</a>
   <a href="blog.html">Blog</a>
+  <label class="visitor-pick">🌍 Where are you from? <select id="visitor-profile"><option value="default">Europe / elsewhere</option><option value="china">China （中国）</option><option value="muslim">Muslim-majority country</option><option value="india">India （印度）</option></select></label>
 </nav>
 <main>
-  <section id="facts">
+<div class="profile-box" data-profile="china"><h3>🇨🇳 Visiting from China? A few things made for you</h3><ul><li>Hot water: ask <b>Горячая вода, пожалуйста</b> (Goryachaya voda, pozhalusta) — most restaurants and hotels will bring boiled water. Buy bottled water rather than drinking from the tap.</li><li>Chopsticks: ask <b>Можно палочки?</b> (Mozhno palochki?) — some restaurants have them; if not, a fork works fine.</li><li>This guide already has a <b>Survival Kit for Chinese Visitors</b> below — Russian phrases, a BYN ↔ CNY converter and emergency numbers — and a list of Chinese grocery shops under <b>Where to Buy Chinese Food</b>.</li><li>Hungry for a taste of home? Chinese restaurants in the centre: <b>Yangtze</b> (Ploshchad Svobody 8, 11:00–23:00), <b>Tan Chao</b> (Oktyabrskaya 19, 11:00–23:00), <b>Gu Xiang</b> (Yakuba Kolasa 37, 11:00–01:00).</li><li>Payment: WeChat Pay and Alipay are almost never accepted in Minsk — bring a Visa/Mastercard or cash in BYN.</li></ul></div><div class="profile-box" data-profile="muslim"><h3>☪️ Visiting from a Muslim-majority country? Welcome — here's what to know</h3><ul><li>Halal food: formal halal certification is rare in Minsk. The reliable options are Turkish doner shops and Central Asian restaurants — try <b>Halal Doner</b> (Griboyedova 30, 10:00–23:00), <b>Ramiz</b> (6th floor, Galleria Minsk, Pobediteley Ave 9, 11:00–23:00) or <b>Iskender</b> (Turkish, Komsomolskaya 34).</li><li>Ask before you order: <b>Это халяль?</b> (Eto halal'?) — Is this halal? <b>Здесь есть свинина?</b> (Zdes' yest' svinina?) — Is there pork in this?</li><li>Prayer: <b>Minsk Cathedral Mosque</b> (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.</li><li>The four local dishes: draniki (potato — usually fine, but ask — some cafés fry in lard or serve it with meat), borscht (often made with meat broth — ask for a meat-free version), kvass (a fermented drink with a little alcohol — many visitors skip it), kolduny (meat-filled, usually pork — skip unless a halal version is offered).</li><li>Alcohol is served in most restaurants and bars. In churches, dress modestly — women cover their heads inside Orthodox churches — and ask before taking photos.</li></ul></div><div class="profile-box" data-profile="india"><h3>🇮🇳 Visiting from India? A few things made for you</h3><ul><li>Vegetarian food: draniki (potato pancakes) are vegetarian-friendly — ask them to confirm no meat or lard. Borscht is often made with meat broth — ask for a vegetarian version. Kolduny are meat-filled, so skip them.</li><li>No beef worries here: beef is rarely in these dishes — kolduny are usually pork.</li><li>Spice: Belarusian food is very mild — “spicy” here means a little black pepper. If you like heat, bring your own chilli or ask for hot sauce.</li><li>Missing Indian food? <b>Taj</b> is a North Indian restaurant with a tandoor and vegetarian options (Romanovskaya Sloboda 26, 12:00–24:00, English menu available).</li><li>Language: English is understood by younger people; Hindi is not spoken. A few Russian phrases help — the food pages list the ones you need to order.</li></ul></div>  <section id="facts">
     <h2>At a Glance</h2>
     <p class="lead">A few numbers to know before you arrive in Minsk.</p>
     <div class="facts"><div class="fact"><b>Around 2 million</b><span>Population</span></div><div class="fact"><b>Belarusian Ruble (BYN)</b><span>Currency</span></div><div class="fact"><b>Russian, Belarusian</b><span>Languages</span></div><div class="fact"><b>3 lines</b><span>Metro</span></div><div class="fact"><b>May – September</b><span>Best season</span></div><div class="fact"><b>UTC+3</b><span>Time zone</span></div></div>
@@ -302,7 +312,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
   <section id="foods">
     <h2>What to Eat</h2>
     <p class="lead">Belarusian food is hearty and warming — don't miss these four. <a href="foods-guide.html">Read the essential guide &rarr;</a></p>
-    <div class="food-list"><div class="food"><b>Draniki (Potato Pancakes)</b> <span class="price">≈ 12 BYN</span><p>The national dish: grated potato fried until golden and crisp outside, soft inside. Always with a spoonful of sour cream.</p></div><div class="food"><b>Borscht</b> <span class="price">≈ 9 BYN</span><p>A deep-red beetroot soup served with sour cream and dark bread — the warmest thing you can eat on a cold day.</p></div><div class="food"><b>Kvass</b> <span class="price">≈ 3 BYN</span><p>A lightly sweet, slightly fizzy drink fermented from dark bread. Sold on street corners in summer for a couple of rubles a cup.</p></div><div class="food"><b>Kolduny (Belarusian Dumplings)</b> <span class="price">≈ 14 BYN</span><p>Hearty meat-filled dumplings served with butter and sour cream. Made for the end of a long day of walking.</p></div></div>
+    <div class="food-list"><div class="food"><b>Draniki (Potato Pancakes)</b> <span class="price">≈ 12 BYN</span><p>The national dish: grated potato fried until golden and crisp outside, soft inside. Always with a spoonful of sour cream.</p><span class="fit" data-profile="muslim">✓ Usually fine — potato-based. Ask: some cafés fry in lard or serve it with meat.</span><span class="fit" data-profile="india">✓ Vegetarian-friendly — potato pancakes. Ask them to confirm no meat or lard.</span><span class="fit" data-profile="china">✓ Fine for most visitors. Ask if it is fried with meat or lard.</span></div><div class="food"><b>Borscht</b> <span class="price">≈ 9 BYN</span><p>A deep-red beetroot soup served with sour cream and dark bread — the warmest thing you can eat on a cold day.</p><span class="fit" data-profile="muslim">⚠ Often cooked with meat broth — ask for a meat-free version.</span><span class="fit" data-profile="india">⚠ Often cooked with meat broth — ask for a vegetarian version.</span><span class="fit" data-profile="china">✓ Usually fine. Ask for no meat if you prefer.</span></div><div class="food"><b>Kvass</b> <span class="price">≈ 3 BYN</span><p>A lightly sweet, slightly fizzy drink fermented from dark bread. Sold on street corners in summer for a couple of rubles a cup.</p><span class="fit" data-profile="muslim">⚠ Fermented drink — contains a little alcohol. Many visitors skip it.</span><span class="fit" data-profile="india">✓ No meat. Lightly sweet and fizzy, made from dark bread.</span><span class="fit" data-profile="china">✓ A local favourite — lightly sweet, slightly fizzy.</span></div><div class="food"><b>Kolduny (Belarusian Dumplings)</b> <span class="price">≈ 14 BYN</span><p>Hearty meat-filled dumplings served with butter and sour cream. Made for the end of a long day of walking.</p><span class="fit" data-profile="muslim">✗ Meat-filled, usually pork — skip unless a halal version is offered.</span><span class="fit" data-profile="india">✗ Meat-filled — skip. Ask if they have potato or mushroom dumplings.</span><span class="fit" data-profile="china">⚠ Meat-filled, usually pork — ask before you order.</span></div></div>
   </section>
   <section id="plan">
     <h2>3-Day Plan</h2>
@@ -529,6 +539,32 @@ refresh();
             }
         });
     });
+})();
+</script>
+<script>
+(function () {
+    var KEY = 'minsk-visitor-profile';
+    var VALID = ['default', 'china', 'muslim', 'india'];
+    var select = document.getElementById('visitor-profile');
+    var saved = 'default';
+    try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) { saved = 'default'; }
+    if (VALID.indexOf(saved) === -1) saved = 'default';
+    function apply(profile) {
+        var blocks = document.querySelectorAll('[data-profile]');
+        for (var i = 0; i < blocks.length; i++) {
+            var want = blocks[i].getAttribute('data-profile').split(' ');
+            blocks[i].style.display = want.indexOf(profile) !== -1 ? 'block' : 'none';
+        }
+        if (select) select.value = profile;
+    }
+    if (select) {
+        select.addEventListener('change', function () {
+            var p = select.value;
+            try { localStorage.setItem(KEY, p); } catch (e) {}
+            apply(p);
+        });
+    }
+    apply(saved);
 })();
 </script>
 </body>

@@ -216,6 +216,15 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 .crumb a { color: var(--navy-light); }
 .article ul { margin: 0 0 14px 20px; }
 .article li { margin: 5px 0; font-size: 15px; color: #3d4e5e; }
+/* ---- Visitor profile picker (2026-12-10) ---- */
+.visitor-pick { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 10px; white-space: nowrap; }
+.visitor-pick select { font-size: 14px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.profile-box { display: none; background: #eef6f0; border: 1px solid #cfe4d4; border-radius: 14px; padding: 20px 22px; margin-top: 20px; }
+.profile-box h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+.profile-box p { font-size: 14px; color: #3d4e5e; margin: 6px 0; }
+.profile-box ul { margin: 6px 0 6px 20px; }
+.profile-box li { font-size: 14px; color: #3d4e5e; margin: 4px 0; }
+.food .fit { display: none; font-size: 12px; color: #3d4e5e; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -239,12 +248,13 @@ footer .counter { margin-top: 8px; font-size: 12px; }
   <a href="faq.html" class="active">FAQ &amp; Feedback</a>
   <a href="checklist.html">Checklist</a>
   <a href="blog.html">Blog</a>
+  <label class="visitor-pick">🌍 Where are you from? <select id="visitor-profile"><option value="default">Europe / elsewhere</option><option value="china">China （中国）</option><option value="muslim">Muslim-majority country</option><option value="india">India （印度）</option></select></label>
 </nav>
 <main>
   <section id="faq">
     <h2>FAQ &amp; Feedback</h2>
     <p class="lead">The questions every visitor asks before coming to Minsk — tap a question to see the answer.</p>
-    <div class="faq"><details><summary>Do I need a visa to visit Belarus?</summary><p>Chinese passport holders can stay in Belarus visa-free for up to 30 days per visit (90 days a year) under the China–Belarus agreement. Bring a valid passport, a return ticket and proof of funds. Visa rules change — check the latest requirements before you travel.</p></details><details><summary>What currency should I bring?</summary><p>The Belarusian ruble (BYN). Cards are widely accepted in malls, restaurants and metro stations, but keep some cash for small shops, markets and museum tickets. Exchange cash at banks or official exchange offices — the rate is about 2.23 CNY per BYN (Nov 2026).</p></details><details><summary>Is Minsk safe for visitors?</summary><p>Yes — Minsk is one of the safest capitals in Europe, day and night. Normal common sense applies: watch your belongings in crowded places and avoid unlit streets late at night.</p></details><details><summary>What language do people speak?</summary><p>Russian is the everyday language (Belarusian is the other official language). English is limited outside hotels and big museums, so a few Russian phrases go a long way — see the Survival Kit below.</p></details><details><summary>How do I get from the airport to the city?</summary><p>Bus 300Э runs regularly between Minsk National Airport (MSQ) and the Central Bus Station, about 40 minutes. Taxis and ride-hailing apps are also available at the terminal.</p></details><details><summary>When is the best time to visit?</summary><p>May to September is the best time for walking — long days, green parks and open-air cafés. Winters are long and cold, but the city is beautiful in snow, with Christmas markets in December and an ice rink by the Palace of Sports.</p></details><details><summary>Can I drink the tap water?</summary><p>Better to buy bottled water. Most locals drink bottled or filtered water, and it is cheap and sold everywhere.</p></details><details><summary>Is there free Wi-Fi?</summary><p>In malls, cafés and hotels, yes. For data on the go, buy a local SIM (A1, MTS or life:)) at the airport or any phone shop — cheap and quick to set up with your passport.</p></details></div>
+    <div class="faq"><details><summary>Do I need a visa to visit Belarus?</summary><p>Chinese passport holders can stay in Belarus visa-free for up to 30 days per visit (90 days a year) under the China–Belarus agreement. Bring a valid passport, a return ticket and proof of funds. Visa rules change — check the latest requirements before you travel.</p></details><details><summary>What currency should I bring?</summary><p>The Belarusian ruble (BYN). Cards are widely accepted in malls, restaurants and metro stations, but keep some cash for small shops, markets and museum tickets. Exchange cash at banks or official exchange offices — the rate is about 2.23 CNY per BYN (Nov 2026).</p></details><details><summary>Is Minsk safe for visitors?</summary><p>Yes — Minsk is one of the safest capitals in Europe, day and night. Normal common sense applies: watch your belongings in crowded places and avoid unlit streets late at night.</p></details><details><summary>What language do people speak?</summary><p>Russian is the everyday language (Belarusian is the other official language). English is limited outside hotels and big museums, so a few Russian phrases go a long way — see the Survival Kit below.</p></details><details><summary>How do I get from the airport to the city?</summary><p>Bus 300Э runs regularly between Minsk National Airport (MSQ) and the Central Bus Station, about 40 minutes. Taxis and ride-hailing apps are also available at the terminal.</p></details><details><summary>When is the best time to visit?</summary><p>May to September is the best time for walking — long days, green parks and open-air cafés. Winters are long and cold, but the city is beautiful in snow, with Christmas markets in December and an ice rink by the Palace of Sports.</p></details><details><summary>Can I drink the tap water?</summary><p>Better to buy bottled water. Most locals drink bottled or filtered water, and it is cheap and sold everywhere.</p></details><details><summary>Is there free Wi-Fi?</summary><p>In malls, cafés and hotels, yes. For data on the go, buy a local SIM (A1, MTS or life:)) at the airport or any phone shop — cheap and quick to set up with your passport.</p></details><details><summary>I&#x27;m visiting from China / a Muslim-majority country / India — does this guide work for me?</summary><p>Yes. Use the “Where are you from?” picker in the navigation bar at the top of every page, and the guide will show tips for your trip: what you can eat and what to avoid, halal and vegetarian options, prayer places and useful phrases. Your choice is saved in your browser, so it stays on when you change pages. If you pick nothing, you see the standard version.</p></details></div>
     <form class="feedback-form" id="fb-form">
       <h3>💬 Leave feedback</h3>
       <p class="lead" style="margin-bottom:0">Found a mistake, or have a tip of your own? Tell us — it helps the next visitor.</p>
@@ -327,6 +337,32 @@ footer .counter { margin-top: 8px; font-size: 12px; }
         render();
     });
     render();
+})();
+</script>
+<script>
+(function () {
+    var KEY = 'minsk-visitor-profile';
+    var VALID = ['default', 'china', 'muslim', 'india'];
+    var select = document.getElementById('visitor-profile');
+    var saved = 'default';
+    try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) { saved = 'default'; }
+    if (VALID.indexOf(saved) === -1) saved = 'default';
+    function apply(profile) {
+        var blocks = document.querySelectorAll('[data-profile]');
+        for (var i = 0; i < blocks.length; i++) {
+            var want = blocks[i].getAttribute('data-profile').split(' ');
+            blocks[i].style.display = want.indexOf(profile) !== -1 ? 'block' : 'none';
+        }
+        if (select) select.value = profile;
+    }
+    if (select) {
+        select.addEventListener('change', function () {
+            var p = select.value;
+            try { localStorage.setItem(KEY, p); } catch (e) {}
+            apply(p);
+        });
+    }
+    apply(saved);
 })();
 </script>
 </body>
