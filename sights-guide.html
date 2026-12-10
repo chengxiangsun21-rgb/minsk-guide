@@ -219,6 +219,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 /* ---- Visitor profile picker (2026-12-10) ---- */
 .visitor-pick { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 10px; white-space: nowrap; }
 .visitor-pick select { font-size: 14px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.visitor-badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--navy); background: #fdf3e0; border: 1px solid var(--gold); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 .profile-box { display: none; background: #eef6f0; border: 1px solid #cfe4d4; border-radius: 14px; padding: 20px 22px; margin-top: 20px; }
 .profile-box h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
 .profile-box p { font-size: 14px; color: #3d4e5e; margin: 6px 0; }
@@ -248,7 +249,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
   <a href="faq.html">FAQ &amp; Feedback</a>
   <a href="checklist.html">Checklist</a>
   <a href="blog.html">Blog</a>
-  <label class="visitor-pick">🌍 Where are you from? <select id="visitor-profile"><option value="default">Europe / elsewhere</option><option value="china">China （中国）</option><option value="muslim">Muslim-majority country</option><option value="india">India （印度）</option></select></label>
+  <label class="visitor-pick">🌍 Where are you from? <select id="visitor-profile"><option value="default">Europe / elsewhere (default)</option><optgroup label="东欧区"><option value="BY">Belarus (BY)</option><option value="RU">Russia (RU)</option><option value="UA">Ukraine (UA)</option><option value="PL">Poland (PL)</option><option value="LT">Lithuania (LT)</option><option value="LV">Latvia (LV)</option><option value="EE">Estonia (EE)</option></optgroup><optgroup label="西欧区"><option value="DE">Germany (DE)</option><option value="FR">France (FR)</option><option value="GB">United Kingdom (GB)</option><option value="IT">Italy (IT)</option><option value="ES">Spain (ES)</option><option value="NL">Netherlands (NL)</option><option value="CH">Switzerland (CH)</option><option value="SE">Sweden (SE)</option></optgroup><optgroup label="美洲区"><option value="US">United States (US)</option><option value="CA">Canada (CA)</option><option value="BR">Brazil (BR)</option><option value="MX">Mexico (MX)</option></optgroup><optgroup label="中东区"><option value="TR">Türkiye (TR)</option><option value="SA">Saudi Arabia (SA)</option><option value="AE">United Arab Emirates (AE)</option><option value="EG">Egypt (EG)</option></optgroup><optgroup label="亚洲区"><option value="CN">China (CN)</option><option value="JP">Japan (JP)</option><option value="KR">South Korea (KR)</option><option value="IN">India (IN)</option><option value="SG">Singapore (SG)</option><option value="TH">Thailand (TH)</option><option value="ID">Indonesia (ID)</option><option value="MY">Malaysia (MY)</option><option value="KZ">Kazakhstan (KZ)</option><option value="UZ">Uzbekistan (UZ)</option></optgroup></select><span class="visitor-badge" id="visitor-badge">默认版 · Europe / elsewhere</span></label>
 </nav>
 <main>
   <section id="sights-guide">
@@ -278,7 +279,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
       <p>Almost everything above is free to see from the outside — the only ticket in this guide is the library's observation deck, about 10 BYN. The metro has 3 lines and is cheap; Line 1 runs under Independence Avenue, which makes it the easiest way to explore the main axis, and a ride costs 1.25 BYN. May to September is the best time for walking.</p>
     </div><div class="pyramid"><b>Go deeper &darr;</b><ul><li><a href="sights-old-town.html">Upper Town &amp; Trinity Suburb: Minsk&#x27;s Old Town Walk</a> — the old town, street by street — level 2, then the landmarks in detail at level 3</li></ul></div>
   </section>
-<div class="profile-box" data-profile="china"><h3>🇨🇳 Visiting from China? At the sights</h3><ul><li>Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).</li><li>Inside churches, be quiet and ask before taking photos. Photography outdoors is fine everywhere.</li><li>Russian is the everyday language; younger people speak some English. The home page has a Survival Kit with Russian phrases and the Chinese Embassy's emergency numbers.</li></ul></div><div class="profile-box" data-profile="muslim"><h3>☪️ Visiting from a Muslim-majority country? At the sights</h3><ul><li>Minsk Cathedral Mosque (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.</li><li>In Orthodox churches, dress modestly — women cover their heads inside — and ask before taking photos.</li><li>Memorials like Victory Square and the Island of Tears are places to be quiet and respectful.</li></ul></div><div class="profile-box" data-profile="india"><h3>🇮🇳 Visiting from India? At the sights</h3><ul><li>You don't need to remove your shoes in churches or museums here — that custom doesn't apply in Belarus.</li><li>In Orthodox churches, dress modestly and ask before taking photos inside.</li><li>Most sights are free and outdoors; the only ticket in this guide is the National Library observation deck (about 10 BYN).</li></ul></div></main>
+<div class="profile-box" data-region="eastern-europe"><h3>🇧🇾 Visiting from Eastern Europe? At the sights</h3><ul><li>You know the history: Victory Square and the Island of Tears are memorials to the same war your grandparents remember — they are places to be quiet in.</li><li>The National Library observation deck (about 10 BYN) is the only ticket in this guide — everything else is free and outdoors.</li><li>Russian is the everyday language — you can read the signs and ask the way in Russian.</li><li>In Orthodox churches, dress modestly and ask before taking photos inside.</li></ul></div><div class="profile-box" data-region="western-europe"><h3>🇪🇺 Visiting from Western Europe? At the sights</h3><ul><li>Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).</li><li>Register if you stay more than 10 days — your hotel usually does it; ask at check-in.</li><li>Inside churches, be quiet, dress modestly and ask before taking photos. Photography outdoors is fine everywhere.</li><li>Memorials like Victory Square and the Island of Tears are places to be quiet and respectful.</li><li>The metro is the easiest way between sights — Line 1 runs under Independence Avenue, 1.25 BYN a ride.</li></ul></div><div class="profile-box" data-region="americas"><h3>🌎 Visiting from the Americas? At the sights</h3><ul><li>Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).</li><li>Jet lag tip: Minsk is UTC+3 — 7–8 hours ahead of the US East Coast. Start with the open-air sights on day one and save the museums for when you are rested.</li><li>Inside churches, dress modestly and ask before taking photos. Photography outdoors is fine everywhere.</li><li>The metro is spotless, cheap (1.25 BYN a ride) and easy — Line 1 runs under Independence Avenue.</li></ul></div><div class="profile-box" data-region="middle-east"><h3>🌍 Visiting from the Middle East? At the sights</h3><ul><li>Minsk Cathedral Mosque (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.</li><li>In Orthodox churches, dress modestly — women cover their heads inside — and ask before taking photos.</li><li>Memorials like Victory Square and the Island of Tears are places to be quiet and respectful.</li><li>Most sights are free and outdoors; the only ticket in this guide is the National Library observation deck (about 10 BYN).</li><li>Summer days are long — sunset is late, so you can sightsee well into the evening.</li></ul></div><div class="profile-box" data-region="asia"><h3>🌏 Visiting from Asia? At the sights</h3><ul><li>Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).</li><li>Inside churches, be quiet and ask before taking photos. Photography outdoors is fine everywhere.</li><li>You don't need to remove your shoes in churches or museums here — that custom doesn't apply in Belarus.</li><li>Russian is the everyday language; younger people speak some English. The home page has a Survival Kit with Russian phrases.</li><li>The metro has 3 lines and costs 1.25 BYN a ride — Line 1 runs under Independence Avenue, the city's main axis.</li></ul></div><div class="profile-box" data-profile="china"><h3>🇨🇳 Visiting from China? At the sights</h3><ul><li>Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).</li><li>Inside churches, be quiet and ask before taking photos. Photography outdoors is fine everywhere.</li><li>Russian is the everyday language; younger people speak some English. The home page has a Survival Kit with Russian phrases and the Chinese Embassy's emergency numbers.</li><li>Emergency: police 102, ambulance 103, fire 101. The Chinese Embassy's 24-hour consular line is +375-29-6286868.</li></ul></div><div class="profile-box" data-profile="muslim"><h3>☪️ Visiting from a Muslim-majority country? At the sights</h3><ul><li>Minsk Cathedral Mosque (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.</li><li>In Orthodox churches, dress modestly — women cover their heads inside — and ask before taking photos.</li><li>Memorials like Victory Square and the Island of Tears are places to be quiet and respectful.</li><li>Friday prayers: the Cathedral Mosque (29 Griboyedov St) is the main place — arrive early, as it fills up.</li></ul></div><div class="profile-box" data-profile="india"><h3>🇮🇳 Visiting from India? At the sights</h3><ul><li>You don't need to remove your shoes in churches or museums here — that custom doesn't apply in Belarus.</li><li>In Orthodox churches, dress modestly and ask before taking photos inside.</li><li>Most sights are free and outdoors; the only ticket in this guide is the National Library observation deck (about 10 BYN).</li><li>Emergency: police 102, ambulance 103, fire 101 — they work from any phone, no SIM balance needed.</li></ul></div></main>
 <footer>
   明斯克 · Minsk City Guide — a short Minsk guide generated by the Python script generate.py.
   Edit the data in the script and run it again to update the page.
@@ -298,24 +299,68 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 <script>
 (function () {
     var KEY = 'minsk-visitor-profile';
-    var VALID = ['default', 'china', 'muslim', 'india'];
+    var LEGACY = { china: 'CN', muslim: 'TR', india: 'IN' };
+    var REGIONS = {
+        'eastern-europe': { label: '东欧区', countries: ['BY', 'RU', 'UA', 'PL', 'LT', 'LV', 'EE'] },
+        'western-europe': { label: '西欧区', countries: ['DE', 'FR', 'GB', 'IT', 'ES', 'NL', 'AT', 'CH', 'SE', 'NO', 'DK', 'FI', 'BE', 'IE', 'PT', 'GR', 'CZ', 'HU', 'SK', 'HR', 'RO', 'BG', 'SI', 'MT', 'LU', 'IS', 'LI', 'MC', 'AD', 'SM', 'VA', 'BA', 'MK', 'CY'] },
+        'americas': { label: '美洲区', countries: ['US', 'CA', 'BR', 'MX', 'AR', 'CL', 'UY', 'PE', 'CO', 'VE', 'EC'] },
+        'middle-east': { label: '中东区', countries: ['TR', 'SA', 'AE', 'EG', 'IL', 'QA', 'KW', 'BH', 'JO', 'LB', 'OM', 'IQ', 'IR', 'YE', 'AZ'] },
+        'asia': { label: '亚洲区', countries: ['CN', 'JP', 'KR', 'IN', 'SG', 'TH', 'ID', 'MY', 'VN', 'PH', 'KZ', 'UZ', 'KG', 'TJ', 'TM', 'MN', 'PK', 'AF', 'BD'] }
+    };
+    var CULTURES = {
+        muslim: ['TR', 'SA', 'AE', 'EG', 'ID', 'MY', 'KZ', 'UZ', 'KG', 'TJ', 'TM', 'QA', 'KW', 'BH', 'JO', 'LB', 'OM', 'IQ', 'IR', 'AZ', 'PK', 'AF', 'BD'],
+        china: ['CN'],
+        india: ['IN']
+    };
     var select = document.getElementById('visitor-profile');
+    var badge = document.getElementById('visitor-badge');
     var saved = 'default';
     try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) { saved = 'default'; }
-    if (VALID.indexOf(saved) === -1) saved = 'default';
-    function apply(profile) {
-        var blocks = document.querySelectorAll('[data-profile]');
-        for (var i = 0; i < blocks.length; i++) {
-            var want = blocks[i].getAttribute('data-profile').split(' ');
-            blocks[i].style.display = want.indexOf(profile) !== -1 ? 'block' : 'none';
+    if (LEGACY[saved]) saved = LEGACY[saved];
+    function lookup(code) {
+        for (var r in REGIONS) {
+            if (REGIONS[r].countries.indexOf(code) !== -1) return r;
         }
-        if (select) select.value = profile;
+        return null;
+    }
+    function culturesFor(code) {
+        var out = [];
+        for (var c in CULTURES) {
+            if (CULTURES[c].indexOf(code) !== -1) out.push(c);
+        }
+        return out;
+    }
+    if (saved !== 'default' && !lookup(saved)) saved = 'default';
+    function apply(code) {
+        var region = code === 'default' ? null : lookup(code);
+        var cultures = code === 'default' ? [] : culturesFor(code);
+        var blocks = document.querySelectorAll('[data-region], [data-profile]');
+        for (var i = 0; i < blocks.length; i++) {
+            var show = false;
+            var dr = blocks[i].getAttribute('data-region');
+            if (dr && region && dr.split(' ').indexOf(region) !== -1) show = true;
+            var dp = blocks[i].getAttribute('data-profile');
+            if (dp) {
+                var want = dp.split(' ');
+                for (var j = 0; j < want.length; j++) {
+                    if (cultures.indexOf(want[j]) !== -1) show = true;
+                }
+            }
+            blocks[i].style.display = show ? 'block' : 'none';
+        }
+        if (badge) {
+            badge.textContent = (code === 'default' || !region)
+                ? '默认版 · Europe / elsewhere'
+                : code + ' · ' + REGIONS[region].label
+                    + (cultures.indexOf('muslim') !== -1 ? ' + 穆斯林组' : '');
+        }
+        if (select) select.value = code;
     }
     if (select) {
         select.addEventListener('change', function () {
-            var p = select.value;
-            try { localStorage.setItem(KEY, p); } catch (e) {}
-            apply(p);
+            var c = select.value;
+            try { localStorage.setItem(KEY, c); } catch (e) {}
+            apply(c);
         });
     }
     apply(saved);

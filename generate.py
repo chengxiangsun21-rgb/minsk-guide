@@ -399,6 +399,39 @@ FAQS = [
         "and useful phrases. Your choice is saved in your browser, so it stays "
         "on when you change pages. If you pick nothing, you see the standard version.",
     ),
+    (
+        "I'm not from China or Europe — do I need a visa?",
+        "It depends on your passport. Citizens of 38 European states can enter "
+        "visa-free for up to 30 days (until 31 December 2027); Russians travel "
+        "freely; Turks for 30 days; Chinese for 30 days per visit. Citizens of "
+        "Canada, Japan, South Korea, Singapore, Indonesia, Malaysia, Saudi Arabia "
+        "and the UAE can enter visa-free for up to 30 days when arriving by air — "
+        "Indians and Egyptians only with a valid multiple-entry EU/Schengen visa "
+        "that has already been used. US passport holders need an e-visa or a visa "
+        "in advance. Visa rules change — check the latest requirements before you travel.",
+    ),
+    (
+        "I'm Muslim / vegetarian — can I eat well in Minsk?",
+        "Yes, with a little planning. Formal halal certification is rare, so "
+        "Turkish doner shops and Central Asian restaurants are the reliable "
+        "choice — Halal Doner (Griboyedova 30), Ramiz (Galleria Minsk, 6th floor), "
+        "Iskender (Komsomolskaya 34). Draniki (potato pancakes) are usually fine "
+        "— ask whether they are fried in lard. Borscht is often made with meat "
+        "broth — ask for a meat-free version. Kolduny are meat-filled, usually "
+        "pork. Vegetarians: ask “U vas yest' vegetarianskie blyuda?” (Do you "
+        "have vegetarian dishes?). The food pages mark every dish with a tick, a "
+        "warning or a cross for your trip — pick your country in the navigation "
+        "bar and the marks appear.",
+    ),
+    (
+        "How should I pay — do cards work, or do I need cash?",
+        "Cards (Visa/Mastercard) are widely accepted in malls, restaurants and "
+        "metro stations, but keep some BYN cash for small shops, markets and "
+        "museum tickets. WeChat Pay and Alipay are almost never accepted. Tell "
+        "your bank you are travelling so your card is not blocked, and exchange "
+        "cash at banks or official exchange offices. The rate is about 2.23 CNY "
+        "per BYN (Nov 2026).",
+    ),
 ]
 
 # 行前准备清单：分组 / 每一项。冬天去明斯克，保暖的几项最重要。
@@ -511,12 +544,49 @@ BLOG_POSTS = [
 # 两个金字塔之间零交叉链接；首页欢迎框里的锚点（#kit / #chinese-food）
 # 是同页跳转，不算跨页。
 # 内容是作者写的 HTML 片段（和基石文章正文一样），渲染时直接插入、不转义。
-PROFILES = [
-    ("default", "Europe / elsewhere"),
-    ("china", "China （中国）"),
-    ("muslim", "Muslim-majority country"),
-    ("india", "India （印度）"),
+# 2026-12-10 升级（老师要求的第 3 点：按国家代码的地区组合配置）：
+# 地区组用国家代码写死；再加一个跨地区的穆斯林国家组（清真内容用）。
+# 选择器现在是按地区分组的国家下拉框（33 个常见国家），选后导航栏旁边
+# 显示国家代码 + 地区组徽章（如 CN · 亚洲区）。内容块按地区组
+# （data-region）和文化组（data-profile）打标签，JS 按所选国家映射到
+# 地区组再控制显隐；一个国家可以同时属于一个地区组和一个文化组
+# （如 TR = 中东区 + 穆斯林组），两组的内容块都显示。默认项不显示任何
+# 额外块。localStorage 里存国家代码；旧的存值 china / muslim / india
+# 映射到 CN / TR / IN，非法值回落默认。签证说法以 2026-12-10 核实为准
+# （来源见 README）：38 个欧洲国家 30 天免签至 2027-12-31（PL/LT/LV 90 天）；
+# 中国 30 天/次、每年 90 天；俄罗斯自由流动；土耳其 30 天；美国需提前办
+# 电子签；印度/埃及经机场免签须另持有效多次申根签；不确定的只写“出行前确认最新政策”。
+
+# 地区组：地区代码 -> （中文名，[国家代码…]）。西欧区列出 38 国免签名单中除东欧四国（PL/LT/LV/EE）外的 34 国。
+REGION_GROUPS = {
+    "eastern-europe": ("东欧区", ["BY", "RU", "UA", "PL", "LT", "LV", "EE"]),
+    "western-europe": ("西欧区", ["DE", "FR", "GB", "IT", "ES", "NL", "AT", "CH", "SE", "NO", "DK", "FI", "BE", "IE", "PT", "GR", "CZ", "HU", "SK", "HR", "RO", "BG", "SI", "MT", "LU", "IS", "LI", "MC", "AD", "SM", "VA", "BA", "MK", "CY"]),
+    "americas": ("美洲区", ["US", "CA", "BR", "MX", "AR", "CL", "UY", "PE", "CO", "VE", "EC"]),
+    "middle-east": ("中东区", ["TR", "SA", "AE", "EG", "IL", "QA", "KW", "BH", "JO", "LB", "OM", "IQ", "IR", "YE", "AZ"]),
+    "asia": ("亚洲区", ["CN", "JP", "KR", "IN", "SG", "TH", "ID", "MY", "VN", "PH", "KZ", "UZ", "KG", "TJ", "TM", "MN", "PK", "AF", "BD"]),
+}
+
+# 跨地区文化组：穆斯林国家（用于清真内容）。成员国同时属于上面某个地区组。
+MUSLIM_GROUP = ["TR", "SA", "AE", "EG", "ID", "MY", "KZ", "UZ", "KG", "TJ", "TM", "QA", "KW", "BH", "JO", "LB", "OM", "IQ", "IR", "AZ", "PK", "AF", "BD"]
+
+# 文化组：文化代码 -> 成员国家代码。china / india 是单国文化组（内容针对性强，单独成组）。
+CULTURE_GROUPS = {
+    "muslim": MUSLIM_GROUP,
+    "china": ["CN"],
+    "india": ["IN"],
+}
+
+# 选择器里的国家下拉框：按地区分组，每组列常见国家（共 33 个）。
+COUNTRY_OPTIONS = [
+    ("eastern-europe", [("BY", "Belarus"), ("RU", "Russia"), ("UA", "Ukraine"), ("PL", "Poland"), ("LT", "Lithuania"), ("LV", "Latvia"), ("EE", "Estonia")]),
+    ("western-europe", [("DE", "Germany"), ("FR", "France"), ("GB", "United Kingdom"), ("IT", "Italy"), ("ES", "Spain"), ("NL", "Netherlands"), ("CH", "Switzerland"), ("SE", "Sweden")]),
+    ("americas", [("US", "United States"), ("CA", "Canada"), ("BR", "Brazil"), ("MX", "Mexico")]),
+    ("middle-east", [("TR", "Türkiye"), ("SA", "Saudi Arabia"), ("AE", "United Arab Emirates"), ("EG", "Egypt")]),
+    ("asia", [("CN", "China"), ("JP", "Japan"), ("KR", "South Korea"), ("IN", "India"), ("SG", "Singapore"), ("TH", "Thailand"), ("ID", "Indonesia"), ("MY", "Malaysia"), ("KZ", "Kazakhstan"), ("UZ", "Uzbekistan")]),
 ]
+
+# 旧版 localStorage 存值（2026-12-10 第一版的档案名）-> 新版国家代码。
+LEGACY_PROFILE_MAP = {"china": "CN", "muslim": "TR", "india": "IN"}
 
 # 首页访客提示框：档案 -> （标题，[要点…]）。默认版没有提示框。
 PROFILE_WELCOME = {
@@ -528,6 +598,8 @@ PROFILE_WELCOME = {
             "This guide already has a <b>Survival Kit for Chinese Visitors</b> below — Russian phrases, a BYN ↔ CNY converter and emergency numbers — and a list of Chinese grocery shops under <b>Where to Buy Chinese Food</b>.",
             "Hungry for a taste of home? Chinese restaurants in the centre: <b>Yangtze</b> (Ploshchad Svobody 8, 11:00–23:00), <b>Tan Chao</b> (Oktyabrskaya 19, 11:00–23:00), <b>Gu Xiang</b> (Yakuba Kolasa 37, 11:00–01:00).",
             "Payment: WeChat Pay and Alipay are almost never accepted in Minsk — bring a Visa/Mastercard or cash in BYN.",
+            "Visa: Chinese passport holders can stay visa-free for up to 30 days per visit (90 days a year). Bring a valid passport, a return ticket and proof of funds — and check the latest rules before you travel.",
+            "Staying connected: buy a local SIM (A1, MTS or life:)) at the airport with your passport — cheap data beats roaming. Emergency numbers: police 102, ambulance 103, fire 101; the Chinese Embassy's 24-hour consular line is +375-29-6286868.",
         ],
     ),
     "muslim": (
@@ -538,6 +610,8 @@ PROFILE_WELCOME = {
             "Prayer: <b>Minsk Cathedral Mosque</b> (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.",
             "The four local dishes: draniki (potato — usually fine, but ask — some cafés fry in lard or serve it with meat), borscht (often made with meat broth — ask for a meat-free version), kvass (a fermented drink with a little alcohol — many visitors skip it), kolduny (meat-filled, usually pork — skip unless a halal version is offered).",
             "Alcohol is served in most restaurants and bars. In churches, dress modestly — women cover their heads inside Orthodox churches — and ask before taking photos.",
+            "Money & payment: cards are widely accepted in malls and restaurants, but keep some BYN cash for small shops and markets. ATMs are easy to find in the centre.",
+            "Getting around: the metro has 3 lines and a ride costs 1.25 BYN; Line 1 runs under Independence Avenue, the city's main axis. Emergency numbers: police 102, ambulance 103, fire 101.",
         ],
     ),
     "india": (
@@ -548,6 +622,69 @@ PROFILE_WELCOME = {
             "Spice: Belarusian food is very mild — “spicy” here means a little black pepper. If you like heat, bring your own chilli or ask for hot sauce.",
             "Missing Indian food? <b>Taj</b> is a North Indian restaurant with a tandoor and vegetarian options (Romanovskaya Sloboda 26, 12:00–24:00, English menu available).",
             "Language: English is understood by younger people; Hindi is not spoken. A few Russian phrases help — the food pages list the ones you need to order.",
+            "Visa: Indian passport holders can enter visa-free for up to 30 days only when arriving by air — and only with a valid multiple-entry EU/Schengen visa that has already been used. Otherwise apply for a visa or an e-visa before you travel, and check the latest rules.",
+            "Money: cards are widely accepted, but keep some BYN cash for small shops and markets. The metro costs 1.25 BYN a ride.",
+        ],
+    ),
+}
+
+# 首页访客提示框（按地区组）：每个地区组一个更丰富的欢迎框（签证、语言、
+# 货币支付、交通、紧急电话等实用信息）。地区组框和文化组框同时显示
+# （如 CN 同时看到亚洲区框 + 中国组框）。
+REGION_WELCOME = {
+    "eastern-europe": (
+        "🇧🇾 Visiting from Eastern Europe? Welcome — you're almost home",
+        [
+            "Visa: Russians travel freely under the Union State; Ukrainians can stay visa-free for up to 90 days; Poles, Lithuanians and Latvians for up to 90 days per entry; Estonians for up to 30 days per entry (90 days a year) — under the 38-country scheme, in force until 31 December 2027. Check the latest rules before you travel.",
+            "Language: Russian is the everyday language here, so you will feel at home — street signs, menus and metro announcements are in Russian (and Belarusian).",
+            "Getting here: Minsk is a short hop from Moscow, Kyiv, Warsaw, Vilnius and Riga by train, bus or plane — check current border crossings before you go, as they open and close.",
+            "Money: the Belarusian ruble (BYN) — cards are widely accepted, but keep some cash for small shops and markets. Prices are lower than in Poland or Lithuania.",
+            "Getting around: the metro has 3 lines, a ride costs 1.25 BYN, and Line 1 runs under Independence Avenue — the city's main axis.",
+            "Emergency: police 102, ambulance 103, fire 101 — they work from any phone, no SIM balance needed.",
+        ],
+    ),
+    "western-europe": (
+        "🇪🇺 Visiting from Western Europe? Here's what to know",
+        [
+            "Visa: citizens of 38 European states can enter visa-free for up to 30 days per entry (90 days in a calendar year) through any border crossing — road, rail or air. The scheme runs until 31 December 2027. Bring medical insurance with at least €10,000 cover, valid in Belarus — border guards can ask for it.",
+            "Register: if you stay more than 10 days, you must register your stay — your hotel usually does it for you; ask at check-in.",
+            "Getting here: there are no direct flights from the EU or the UK, so most visitors connect via Istanbul or Dubai — check the latest routes before booking. Note the visa-free stay does not cover onward travel to Russia.",
+            "Money: the Belarusian ruble (BYN). Cards are widely accepted in malls and restaurants, but keep some cash for small shops and markets. Your bank may charge for foreign transactions — check before you travel.",
+            "Language: Russian is the everyday language; younger people speak some English. A few Russian phrases go a long way — the home page has a Survival Kit with the ones you need.",
+            "Getting around: the metro has 3 lines and costs 1.25 BYN a ride; buses, trams and trolleybuses 1.20 BYN. Emergency: police 102, ambulance 103, fire 101.",
+        ],
+    ),
+    "americas": (
+        "🌎 Visiting from the Americas? Here's what to know",
+        [
+            "Visa: Canadians can enter visa-free for up to 30 days when arriving by air; Brazilians for up to 90 days; Mexicans for up to 30 days by air. US passport holders are not covered by the visa-free schemes — apply for an e-visa (available since 2025) or a visa before you travel, and check the latest rules.",
+            "Getting here: fly via Istanbul, Dubai or another hub — there are no direct flights from North or South America. Allow extra time for connections.",
+            "Money: the Belarusian ruble (BYN). Cards are widely accepted in malls and restaurants, but keep some BYN cash for small shops and markets — and tell your bank you are travelling so your card is not blocked.",
+            "Language: Russian is the everyday language; English is understood by younger people and in hotels. The home page has a Survival Kit with Russian phrases.",
+            "Getting around: the metro has 3 lines, a ride costs 1.25 BYN. Emergency: police 102, ambulance 103, fire 101 — they work from any phone.",
+            "Time zone: Minsk is UTC+3 — 7–8 hours ahead of the US East Coast, so expect jet lag on day one.",
+        ],
+    ),
+    "middle-east": (
+        "🌍 Visiting from the Middle East? Here's what to know",
+        [
+            "Visa: Turkish passport holders can stay visa-free for up to 30 days. Citizens of Saudi Arabia and the UAE can enter visa-free for up to 30 days when arriving by air. Egyptians can enter visa-free by air only with a valid multiple-entry EU/Schengen visa that has already been used — otherwise apply for a visa or an e-visa first, and check the latest rules.",
+            "Halal food: formal halal certification is rare in Minsk — Turkish doner shops and Central Asian restaurants are the reliable choice: Halal Doner (Griboyedova 30), Ramiz (Galleria Minsk, 6th floor), Iskender (Komsomolskaya 34).",
+            "Prayer: Minsk Cathedral Mosque (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.",
+            "Getting here: direct flights from Istanbul and Dubai make Minsk an easy trip — check the latest routes before booking.",
+            "Money: the Belarusian ruble (BYN). Cards are widely accepted, but keep some cash for small shops and markets.",
+            "Language & dress: Russian is the everyday language; English is understood by younger people. In Orthodox churches, dress modestly — women cover their heads inside — and ask before taking photos.",
+        ],
+    ),
+    "asia": (
+        "🌏 Visiting from Asia? Here's what to know",
+        [
+            "Visa: Chinese passport holders can stay visa-free for up to 30 days per visit (90 days a year). Japanese, South Korean, Singaporean, Indonesian and Malaysian passport holders can enter visa-free for up to 30 days when arriving by air. Indians can enter visa-free by air only with a valid multiple-entry EU/Schengen visa that has already been used. Kazakhs and Uzbeks can stay visa-free for up to 90 days. Thais and Vietnamese — check whether you need a visa or an e-visa before you travel. Visa rules change — confirm the latest requirements.",
+            "Getting here: fly via Istanbul, Dubai or Beijing — check the latest routes before booking.",
+            "Money: the Belarusian ruble (BYN). Cards are widely accepted, but keep some cash for small shops and markets. WeChat Pay and Alipay are almost never accepted — bring a Visa/Mastercard or cash in BYN.",
+            "Food: draniki (potato pancakes) suit most diets — ask whether they are fried with meat or lard. Borscht is often made with meat broth — ask for a meat-free version. Kolduny are meat-filled, usually pork.",
+            "Language: Russian is the everyday language; English is understood by younger people. The home page has a Survival Kit with Russian phrases and a BYN ↔ CNY converter.",
+            "Getting around: the metro has 3 lines, a ride costs 1.25 BYN. Emergency: police 102, ambulance 103, fire 101.",
         ],
     ),
 }
@@ -561,6 +698,7 @@ PROFILE_FOOD = {
             "Hot water: ask <b>Горячая вода, пожалуйста</b> (Goryachaya voda, pozhalusta). Chopsticks: <b>Можно палочки?</b> (Mozhno palochki?).",
             "Chinese restaurants in the centre: <b>Yangtze</b> (Ploshchad Svobody 8, 11:00–23:00), <b>Tan Chao</b> (Oktyabrskaya 19, 11:00–23:00), <b>Gu Xiang</b> (Yakuba Kolasa 37, 11:00–01:00).",
             "Payment: WeChat Pay and Alipay are almost never accepted — bring a Visa/Mastercard or cash in BYN.",
+            "Vegetarian or no pork? Ask <b>Без мяса, пожалуйста</b> (Bez myasa, pozhalusta) — Without meat, please. <b>Без свинины, пожалуйста</b> (Bez svininy, pozhalusta) — Without pork, please.",
         ],
     ),
     "muslim": (
@@ -569,6 +707,7 @@ PROFILE_FOOD = {
             "What you can eat: draniki ✓ (usually fine — potato-based; ask: some cafés fry in lard or serve it with meat) · borscht ⚠ (often made with meat broth — ask for a meat-free version) · kvass ⚠ (a fermented drink with a little alcohol — many visitors skip it) · kolduny ✗ (meat-filled, usually pork — skip unless a halal version is offered).",
             "Where to eat halal: <b>Halal Doner</b> (Griboyedova 30, 10:00–23:00), <b>Ramiz</b> (6th floor, Galleria Minsk, Pobediteley Ave 9, 11:00–23:00), <b>Iskender</b> (Turkish, Komsomolskaya 34). Formal halal certification is rare in Minsk — Turkish doner shops and Central Asian restaurants are the usual reliable choice.",
             "Useful phrases: <b>Это халяль?</b> (Eto halal'?) — Is this halal? <b>Здесь есть свинина?</b> (Zdes' yest' svinina?) — Is there pork in this? <b>Без свинины, пожалуйста</b> (Bez svininy, pozhalusta) — Without pork, please.",
+            "Vegetarian dishes: ask <b>У вас есть вегетарианские блюда?</b> (U vas yest' vegetarianskie blyuda?) — Do you have vegetarian dishes? Draniki without meat is the easiest safe order.",
         ],
     ),
     "india": (
@@ -578,6 +717,56 @@ PROFILE_FOOD = {
             "Spice: Belarusian food is very mild — “spicy” here means a little black pepper. Bring your own chilli or ask for hot sauce if you like heat.",
             "Missing Indian food? <b>Taj</b> (North Indian, tandoor, vegetarian options, English menu) — Romanovskaya Sloboda 26, 12:00–24:00.",
             "Useful phrase: <b>У вас есть вегетарианские блюда?</b> (U vas yest' vegetarianskie blyuda?) — Do you have vegetarian dishes?",
+            "No beef worries here: beef is rarely in these dishes — kolduny are usually pork. Paneer and dal are not on local menus — Taj (above) is the place for Indian food.",
+        ],
+    ),
+}
+
+# 美食三页的档案内容块（按地区组）：每组一个“能吃什么 / 避开什么”小节。
+REGION_FOOD = {
+    "eastern-europe": (
+        "🇧🇾 Eating in Minsk — if you're visiting from Eastern Europe",
+        [
+            "What you can eat: everything on this page — draniki ✓, borscht ✓, kvass ✓, kolduny ✓. These are your neighbours' dishes too, so nothing here will surprise you.",
+            "What to watch: kolduny are usually pork — fine unless you avoid pork. Kvass is a fermented drink with a little alcohol.",
+            "Prices: a main dish plus a drink is roughly 12–20 BYN — cheaper than in Poland or Lithuania.",
+            "Ordering: Russian is the everyday language, so you can order in Russian. Useful phrases are on the “Eating Out” page.",
+        ],
+    ),
+    "western-europe": (
+        "🇪🇺 Eating in Minsk — if you're visiting from Western Europe",
+        [
+            "What you can eat: draniki ✓ (potato pancakes with sour cream) · borscht ✓ (beetroot soup — ask if it is made with meat broth) · kvass ✓ (lightly sweet, slightly fizzy) · kolduny ✓ (meat dumplings, usually pork).",
+            "What to watch: portions are hearty — one main dish is a full meal. Kvass contains a little alcohol. Vegetarian? Ask for a meat-free borscht or potato draniki without meat.",
+            "Allergies: tell the waiter — <b>У меня аллергия на…</b> (U menya allergiya na…) — I am allergic to…",
+            "Paying: cards are widely accepted in restaurants; keep some cash for small cafés and markets.",
+        ],
+    ),
+    "americas": (
+        "🌎 Eating in Minsk — if you're visiting from the Americas",
+        [
+            "What you can eat: draniki ✓ · borscht ✓ · kvass ✓ · kolduny ✓ (usually pork — ask if you avoid it). Belarusian food is hearty and mild — “spicy” here means a little black pepper.",
+            "What to watch: kvass is fermented and contains a little alcohol. Sour cream comes with almost everything — ask for it on the side if you prefer.",
+            "Tipping: not expected the way it is at home — rounding up the bill is plenty.",
+            "Paying: cards are widely accepted; tell your bank you are travelling so your card is not blocked.",
+        ],
+    ),
+    "middle-east": (
+        "🌍 Eating in Minsk — halal notes",
+        [
+            "What you can eat: draniki ✓ (potato-based — ask: some cafés fry in lard or serve it with meat) · borscht ⚠ (often made with meat broth — ask for a meat-free version) · kvass ⚠ (fermented, a little alcohol — many visitors skip it) · kolduny ✗ (meat-filled, usually pork — skip unless a halal version is offered).",
+            "Where to eat halal: Halal Doner (Griboyedova 30, 10:00–23:00), Ramiz (6th floor, Galleria Minsk, Pobediteley Ave 9, 11:00–23:00), Iskender (Turkish, Komsomolskaya 34). Formal halal certification is rare in Minsk.",
+            "Useful phrases: <b>Это халяль?</b> (Eto halal'?) — Is this halal? <b>Здесь есть свинина?</b> (Zdes' yest' svinina?) — Is there pork in this?",
+            "Alcohol is served in most restaurants and bars — ask for a table away from the bar if you prefer.",
+        ],
+    ),
+    "asia": (
+        "🌏 Eating in Minsk — if you're visiting from Asia",
+        [
+            "What you can eat: draniki ✓ (ask whether it is fried with meat or lard) · borscht ✓ (ask for no meat if you prefer) · kvass ✓ (lightly sweet, slightly fizzy) · kolduny ⚠ (meat-filled, usually pork — ask before you order).",
+            "What to watch: Belarusian food is very mild — “spicy” here means a little black pepper. Bring your own chilli or ask for hot sauce if you like heat.",
+            "Chinese restaurants in the centre: Yangtze (Ploshchad Svobody 8, 11:00–23:00), Tan Chao (Oktyabrskaya 19, 11:00–23:00), Gu Xiang (Yakuba Kolasa 37, 11:00–01:00). Indian: Taj (Romanovskaya Sloboda 26, 12:00–24:00, vegetarian options, English menu).",
+            "Payment: WeChat Pay and Alipay are almost never accepted — bring a Visa/Mastercard or cash in BYN.",
         ],
     ),
 }
@@ -590,6 +779,7 @@ PROFILE_SIGHTS = {
             "Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).",
             "Inside churches, be quiet and ask before taking photos. Photography outdoors is fine everywhere.",
             "Russian is the everyday language; younger people speak some English. The home page has a Survival Kit with Russian phrases and the Chinese Embassy's emergency numbers.",
+            "Emergency: police 102, ambulance 103, fire 101. The Chinese Embassy's 24-hour consular line is +375-29-6286868.",
         ],
     ),
     "muslim": (
@@ -598,6 +788,7 @@ PROFILE_SIGHTS = {
             "Minsk Cathedral Mosque (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.",
             "In Orthodox churches, dress modestly — women cover their heads inside — and ask before taking photos.",
             "Memorials like Victory Square and the Island of Tears are places to be quiet and respectful.",
+            "Friday prayers: the Cathedral Mosque (29 Griboyedov St) is the main place — arrive early, as it fills up.",
         ],
     ),
     "india": (
@@ -606,6 +797,59 @@ PROFILE_SIGHTS = {
             "You don't need to remove your shoes in churches or museums here — that custom doesn't apply in Belarus.",
             "In Orthodox churches, dress modestly and ask before taking photos inside.",
             "Most sights are free and outdoors; the only ticket in this guide is the National Library observation deck (about 10 BYN).",
+            "Emergency: police 102, ambulance 103, fire 101 — they work from any phone, no SIM balance needed.",
+        ],
+    ),
+}
+
+# 景点三页的档案内容块（按地区组）：每组提示 4–5 条。
+REGION_SIGHTS = {
+    "eastern-europe": (
+        "🇧🇾 Visiting from Eastern Europe? At the sights",
+        [
+            "You know the history: Victory Square and the Island of Tears are memorials to the same war your grandparents remember — they are places to be quiet in.",
+            "The National Library observation deck (about 10 BYN) is the only ticket in this guide — everything else is free and outdoors.",
+            "Russian is the everyday language — you can read the signs and ask the way in Russian.",
+            "In Orthodox churches, dress modestly and ask before taking photos inside.",
+        ],
+    ),
+    "western-europe": (
+        "🇪🇺 Visiting from Western Europe? At the sights",
+        [
+            "Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).",
+            "Register if you stay more than 10 days — your hotel usually does it; ask at check-in.",
+            "Inside churches, be quiet, dress modestly and ask before taking photos. Photography outdoors is fine everywhere.",
+            "Memorials like Victory Square and the Island of Tears are places to be quiet and respectful.",
+            "The metro is the easiest way between sights — Line 1 runs under Independence Avenue, 1.25 BYN a ride.",
+        ],
+    ),
+    "americas": (
+        "🌎 Visiting from the Americas? At the sights",
+        [
+            "Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).",
+            "Jet lag tip: Minsk is UTC+3 — 7–8 hours ahead of the US East Coast. Start with the open-air sights on day one and save the museums for when you are rested.",
+            "Inside churches, dress modestly and ask before taking photos. Photography outdoors is fine everywhere.",
+            "The metro is spotless, cheap (1.25 BYN a ride) and easy — Line 1 runs under Independence Avenue.",
+        ],
+    ),
+    "middle-east": (
+        "🌍 Visiting from the Middle East? At the sights",
+        [
+            "Minsk Cathedral Mosque (29 Griboyedov St) is the city's main mosque, a short walk north of Maladzyozhnaya metro station.",
+            "In Orthodox churches, dress modestly — women cover their heads inside — and ask before taking photos.",
+            "Memorials like Victory Square and the Island of Tears are places to be quiet and respectful.",
+            "Most sights are free and outdoors; the only ticket in this guide is the National Library observation deck (about 10 BYN).",
+            "Summer days are long — sunset is late, so you can sightsee well into the evening.",
+        ],
+    ),
+    "asia": (
+        "🌏 Visiting from Asia? At the sights",
+        [
+            "Most sights in this guide are free and outdoors — the only ticket is the National Library observation deck (about 10 BYN).",
+            "Inside churches, be quiet and ask before taking photos. Photography outdoors is fine everywhere.",
+            "You don't need to remove your shoes in churches or museums here — that custom doesn't apply in Belarus.",
+            "Russian is the everyday language; younger people speak some English. The home page has a Survival Kit with Russian phrases.",
+            "The metro has 3 lines and costs 1.25 BYN a ride — Line 1 runs under Independence Avenue, the city's main axis.",
         ],
     ),
 }
@@ -614,26 +858,180 @@ PROFILE_SIGHTS = {
 # ✓ 能吃 / ⚠ 问清楚再吃 / ✗ 避开。只出现在首页美食卡片里，不动原有文字。
 FOOD_FIT = {
     0: {  # Draniki
+        "eastern-europe": "✓ The national dish — potato pancakes with sour cream. Nothing to watch out for.",
+        "western-europe": "✓ Potato pancakes with sour cream — vegetarian-friendly. Ask them to confirm no meat or lard if it matters to you.",
+        "americas": "✓ Potato pancakes with sour cream — the safest first order in Minsk.",
+        "middle-east": "✓ Usually fine — potato-based. Ask: some cafés fry in lard or serve it with meat.",
+        "asia": "✓ Fine for most visitors. Ask if it is fried with meat or lard.",
         "muslim": "✓ Usually fine — potato-based. Ask: some cafés fry in lard or serve it with meat.",
         "india": "✓ Vegetarian-friendly — potato pancakes. Ask them to confirm no meat or lard.",
         "china": "✓ Fine for most visitors. Ask if it is fried with meat or lard.",
     },
     1: {  # Borscht
+        "eastern-europe": "✓ Beetroot soup with sour cream and dark bread — the classic.",
+        "western-europe": "✓ Beetroot soup — ask if it is made with meat broth.",
+        "americas": "✓ Beetroot soup with sour cream — the warmest thing on a cold day.",
+        "middle-east": "⚠ Often cooked with meat broth — ask for a meat-free version.",
+        "asia": "✓ Usually fine. Ask for no meat if you prefer.",
         "muslim": "⚠ Often cooked with meat broth — ask for a meat-free version.",
         "india": "⚠ Often cooked with meat broth — ask for a vegetarian version.",
         "china": "✓ Usually fine. Ask for no meat if you prefer.",
     },
     2: {  # Kvass
+        "eastern-europe": "✓ The local summer drink — lightly sweet, slightly fizzy.",
+        "western-europe": "✓ A local favourite — lightly sweet, slightly fizzy, made from dark bread.",
+        "americas": "✓ Lightly sweet and fizzy, made from dark bread — try a cup on a warm day.",
+        "middle-east": "⚠ Fermented drink — contains a little alcohol. Many visitors skip it.",
+        "asia": "✓ A local favourite — lightly sweet, slightly fizzy.",
         "muslim": "⚠ Fermented drink — contains a little alcohol. Many visitors skip it.",
         "india": "✓ No meat. Lightly sweet and fizzy, made from dark bread.",
         "china": "✓ A local favourite — lightly sweet, slightly fizzy.",
     },
     3: {  # Kolduny
+        "eastern-europe": "✓ Meat dumplings with butter and sour cream — the hearty classic.",
+        "western-europe": "✓ Meat-filled dumplings — usually pork. Ask if you avoid pork.",
+        "americas": "✓ Meat-filled dumplings — usually pork. Order them when you are properly hungry.",
+        "middle-east": "✗ Meat-filled, usually pork — skip unless a halal version is offered.",
+        "asia": "⚠ Meat-filled, usually pork — ask before you order.",
         "muslim": "✗ Meat-filled, usually pork — skip unless a halal version is offered.",
         "india": "✗ Meat-filled — skip. Ask if they have potato or mushroom dumplings.",
         "china": "⚠ Meat-filled, usually pork — ask before you order.",
     },
 }
+
+# 清单页的按组内容块：“出发前按你的地区准备”。键是地区代码（data-region）
+# 或文化组代码（data-profile）。放在清单页 <main> 最前面（profile_top）。
+CHECKLIST_BOXES = {
+    "eastern-europe": (
+        "🧳 Before you go — for visitors from Eastern Europe",
+        [
+            "Passport — Russians can travel on an internal passport; everyone else bring a valid international passport.",
+            "Check the border crossing you plan to use before you go — crossings with Poland, Lithuania and Latvia open and close.",
+            "Medical insurance with at least €10,000 cover — border guards can ask for it.",
+            "Warm clothes in winter — Minsk winters are well below zero, colder than Warsaw or Vilnius.",
+        ],
+    ),
+    "western-europe": (
+        "🧳 Before you go — for visitors from Western Europe",
+        [
+            "Passport (valid for at least 6 months after your trip) and medical insurance with at least €10,000 cover, valid in Belarus.",
+            "Return ticket and hotel booking confirmation — and remember to register if you stay more than 10 days (your hotel usually does it).",
+            "Check your flight connections — there are no direct flights from the EU or the UK; most visitors connect via Istanbul or Dubai.",
+            "Some BYN cash for small shops and markets — and tell your bank you are travelling.",
+        ],
+    ),
+    "americas": (
+        "🧳 Before you go — for visitors from the Americas",
+        [
+            "US passport: apply for an e-visa or a visa before you travel. Canadians, Brazilians and Mexicans: check the visa-free rules for your passport.",
+            "Passport valid for at least 6 months after your trip, plus travel insurance.",
+            "Tell your bank you are travelling, so your card is not blocked — and bring some BYN cash.",
+            "Pack for jet lag: Minsk is UTC+3, 7–8 hours ahead of the US East Coast.",
+        ],
+    ),
+    "middle-east": (
+        "🧳 Before you go — for visitors from the Middle East",
+        [
+            "Passport and — for Egyptians travelling visa-free by air — a valid multiple-entry EU/Schengen visa that has already been used, plus your onward ticket.",
+            "Check halal options before you go: save the addresses of Halal Doner (Griboyedova 30), Ramiz (Galleria Minsk) and Iskender (Komsomolskaya 34).",
+            "A prayer mat and a compass app if you pray on the go — the Cathedral Mosque is at 29 Griboyedov St.",
+            "Modest clothes for visiting churches — women cover their heads inside Orthodox churches.",
+        ],
+    ),
+    "asia": (
+        "🧳 Before you go — for visitors from Asia",
+        [
+            "Passport — Chinese passport holders are visa-free for 30 days per visit; Japanese, Korean, Singaporean, Indonesian and Malaysian for 30 days by air; Indians need a valid multiple-entry Schengen visa for the airport scheme, otherwise a visa or e-visa.",
+            "Some BYN cash — WeChat Pay and Alipay are almost never accepted in Minsk.",
+            "Chilli or your favourite sauce if you like heat — Belarusian food is very mild.",
+            "A plug adapter — Belarus uses type C / F, 220V.",
+        ],
+    ),
+    "muslim": (
+        "🧳 Before you go — for Muslim visitors",
+        [
+            "Check halal options before you go — save the addresses of Halal Doner, Ramiz and Iskender, and the phrase <b>Это халяль?</b> (Eto halal'?) — Is this halal?",
+            "A prayer mat and a compass app if you pray on the go — the Cathedral Mosque is at 29 Griboyedov St.",
+            "Modest clothes for visiting churches — women cover their heads inside Orthodox churches.",
+        ],
+    ),
+    "china": (
+        "🧳 Before you go — for visitors from China",
+        [
+            "Passport (visa-free 30 days per visit, 90 days a year) and a return ticket.",
+            "A Visa/Mastercard or BYN cash — WeChat Pay and Alipay are almost never accepted.",
+            "Your favourite chilli or sauce — Belarusian food is very mild, and Chinese greens are hard to find (HoGo at Oktyabrskaya 6 is the big Chinese grocery).",
+            "A plug adapter — Belarus uses type C / F, 220V.",
+        ],
+    ),
+    "india": (
+        "🧳 Before you go — for visitors from India",
+        [
+            "Passport and — if you are using the airport visa-free scheme — a valid multiple-entry EU/Schengen visa that has already been used, plus your onward ticket. Otherwise apply for a visa or an e-visa first.",
+            "Chilli or your favourite spice — Belarusian food is very mild.",
+            "Save the address of Taj (Romanovskaya Sloboda 26) for North Indian food and vegetarian options.",
+            "A plug adapter — Belarus uses type C / F, 220V.",
+        ],
+    ),
+}
+
+# 博客页的按组内容块：每组一段访客提示（段落，不是列表）。
+# 放在博客页 <main> 最前面（profile_top）。
+BLOG_BOXES = {
+    "eastern-europe": (
+        "🇧🇾 Visiting from Eastern Europe?",
+        [
+            "You will feel at home fast: the language, the food and the history are shared — but Minsk still surprises: the avenues are wider, the metro is spotless, and the National Library changes colour after dark. Give the city two days and it stops feeling like a neighbour and starts feeling like a place of its own.",
+        ],
+    ),
+    "western-europe": (
+        "🇪🇺 Visiting from Western Europe?",
+        [
+            "Minsk is the Europe you don't know yet: Stalinist avenues, a glass diamond of a library, and memorials that are still part of daily life. Come before the 38-country visa-free scheme ends — and remember to register if you stay more than 10 days.",
+        ],
+    ),
+    "americas": (
+        "🌎 Visiting from the Americas?",
+        [
+            "The flight is long and the time difference is real (UTC+3), so take day one slowly: walk Independence Avenue, eat draniki, and let the city come to you. By day two the jet lag fades — and Minsk starts to feel small, green and easy.",
+        ],
+    ),
+    "middle-east": (
+        "🌍 Visiting from the Middle East?",
+        [
+            "Minsk is closer than you think — a short flight from Istanbul or Dubai — and the halal doner shops and the Cathedral Mosque make it easy to settle in. Summer evenings are long here: the light lasts well past dinner.",
+        ],
+    ),
+    "asia": (
+        "🌏 Visiting from Asia?",
+        [
+            "Minsk is a different kind of trip: no crowds, no haggling, just wide avenues, potato pancakes and a library that lights up at night. Bring cash in BYN — WeChat Pay and Alipay don't work here — and ask for hot water in any restaurant.",
+        ],
+    ),
+    "muslim": (
+        "☪️ Visiting from a Muslim-majority country?",
+        [
+            "Halal food takes a little planning in Minsk, but the Turkish doner shops and Central Asian restaurants have you covered — and the Cathedral Mosque on Griboyedov St is the place to start your first day.",
+        ],
+    ),
+    "china": (
+        "🇨🇳 Visiting from China?",
+        [
+            "Minsk is visa-free for 30 days, the metro costs about 3 CNY a ride, and HoGo (Oktyabrskaya 6) sells the sauces and hot pot bases you will miss. The Survival Kit on the home page has the Russian phrases — start with <b>Спасибо</b> (Spasibo).",
+        ],
+    ),
+    "india": (
+        "🇮🇳 Visiting from India?",
+        [
+            "Draniki are your friend — potato pancakes, vegetarian-friendly, about 12 BYN a plate. Taj (Romanovskaya Sloboda 26) has the tandoor and the vegetarian options when you want a taste of home.",
+        ],
+    ),
+}
+
+# 合并字典：地区组框 + 文化组框一起渲染（一个国家同时看到两组）。
+WELCOME_BOXES = {**REGION_WELCOME, **PROFILE_WELCOME}
+FOOD_BOXES = {**REGION_FOOD, **PROFILE_FOOD}
+SIGHTS_BOXES = {**REGION_SIGHTS, **PROFILE_SIGHTS}
 
 # ---------------------------------------------------------------- 样式区
 # 纯 CSS，不依赖任何外部图片或字体文件，单文件就能完整显示。
@@ -836,6 +1234,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 /* ---- Visitor profile picker (2026-12-10) ---- */
 .visitor-pick { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 10px; white-space: nowrap; }
 .visitor-pick select { font-size: 14px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.visitor-badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--navy); background: #fdf3e0; border: 1px solid var(--gold); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 .profile-box { display: none; background: #eef6f0; border: 1px solid #cfe4d4; border-radius: 14px; padding: 20px 22px; margin-top: 20px; }
 .profile-box h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
 .profile-box p { font-size: 14px; color: #3d4e5e; margin: 6px 0; }
@@ -1074,32 +1473,80 @@ JS_FEEDBACK = """
 })();
 """
 
-# 访客档案切换（2026-12-10，老师新要求：按访客国家/文化动态呈现内容）：
-# 导航栏的下拉框让访客自选国家/地区；选择存 localStorage
-# （minsk-visitor-profile），换页、刷新后保持；默认版（Europe / elsewhere）
-# 不显示任何额外内容块，就是现有内容。带 data-profile 的内容块按所选档案
-# 显示或隐藏：每个页面都加载这段 JS。
+# 访客档案切换（2026-12-10 升级：按国家代码的地区组合配置）：
+# 导航栏是按地区分组的国家下拉框；选择存 localStorage
+# （minsk-visitor-profile），存的是国家代码（如 CN），换页、刷新后保持；
+# 旧存值 china / muslim / india 映射到 CN / TR / IN，非法值回落默认。
+# JS 按所选国家查地区组（REGIONS）和文化组（CULTURES），再控制内容块显隐：
+# 带 data-region 的块在所选国家属于该地区组时显示，带 data-profile 的块
+# 在所选国家属于该文化组时显示；一个国家可以同时属于一个地区组和一个
+# 文化组（如 TR = 中东区 + 穆斯林组），两组的内容块都显示。默认版什么
+# 额外块都不显示。徽章（#visitor-badge）显示国家代码 + 地区组，如 CN · 亚洲区。
 JS_PROFILE = """
 (function () {
     var KEY = 'minsk-visitor-profile';
-    var VALID = ['default', 'china', 'muslim', 'india'];
+    var LEGACY = { china: 'CN', muslim: 'TR', india: 'IN' };
+    var REGIONS = {
+        'eastern-europe': { label: '东欧区', countries: ['BY', 'RU', 'UA', 'PL', 'LT', 'LV', 'EE'] },
+        'western-europe': { label: '西欧区', countries: ['DE', 'FR', 'GB', 'IT', 'ES', 'NL', 'AT', 'CH', 'SE', 'NO', 'DK', 'FI', 'BE', 'IE', 'PT', 'GR', 'CZ', 'HU', 'SK', 'HR', 'RO', 'BG', 'SI', 'MT', 'LU', 'IS', 'LI', 'MC', 'AD', 'SM', 'VA', 'BA', 'MK', 'CY'] },
+        'americas': { label: '美洲区', countries: ['US', 'CA', 'BR', 'MX', 'AR', 'CL', 'UY', 'PE', 'CO', 'VE', 'EC'] },
+        'middle-east': { label: '中东区', countries: ['TR', 'SA', 'AE', 'EG', 'IL', 'QA', 'KW', 'BH', 'JO', 'LB', 'OM', 'IQ', 'IR', 'YE', 'AZ'] },
+        'asia': { label: '亚洲区', countries: ['CN', 'JP', 'KR', 'IN', 'SG', 'TH', 'ID', 'MY', 'VN', 'PH', 'KZ', 'UZ', 'KG', 'TJ', 'TM', 'MN', 'PK', 'AF', 'BD'] }
+    };
+    var CULTURES = {
+        muslim: ['TR', 'SA', 'AE', 'EG', 'ID', 'MY', 'KZ', 'UZ', 'KG', 'TJ', 'TM', 'QA', 'KW', 'BH', 'JO', 'LB', 'OM', 'IQ', 'IR', 'AZ', 'PK', 'AF', 'BD'],
+        china: ['CN'],
+        india: ['IN']
+    };
     var select = document.getElementById('visitor-profile');
+    var badge = document.getElementById('visitor-badge');
     var saved = 'default';
     try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) { saved = 'default'; }
-    if (VALID.indexOf(saved) === -1) saved = 'default';
-    function apply(profile) {
-        var blocks = document.querySelectorAll('[data-profile]');
-        for (var i = 0; i < blocks.length; i++) {
-            var want = blocks[i].getAttribute('data-profile').split(' ');
-            blocks[i].style.display = want.indexOf(profile) !== -1 ? 'block' : 'none';
+    if (LEGACY[saved]) saved = LEGACY[saved];
+    function lookup(code) {
+        for (var r in REGIONS) {
+            if (REGIONS[r].countries.indexOf(code) !== -1) return r;
         }
-        if (select) select.value = profile;
+        return null;
+    }
+    function culturesFor(code) {
+        var out = [];
+        for (var c in CULTURES) {
+            if (CULTURES[c].indexOf(code) !== -1) out.push(c);
+        }
+        return out;
+    }
+    if (saved !== 'default' && !lookup(saved)) saved = 'default';
+    function apply(code) {
+        var region = code === 'default' ? null : lookup(code);
+        var cultures = code === 'default' ? [] : culturesFor(code);
+        var blocks = document.querySelectorAll('[data-region], [data-profile]');
+        for (var i = 0; i < blocks.length; i++) {
+            var show = false;
+            var dr = blocks[i].getAttribute('data-region');
+            if (dr && region && dr.split(' ').indexOf(region) !== -1) show = true;
+            var dp = blocks[i].getAttribute('data-profile');
+            if (dp) {
+                var want = dp.split(' ');
+                for (var j = 0; j < want.length; j++) {
+                    if (cultures.indexOf(want[j]) !== -1) show = true;
+                }
+            }
+            blocks[i].style.display = show ? 'block' : 'none';
+        }
+        if (badge) {
+            badge.textContent = (code === 'default' || !region)
+                ? '默认版 · Europe / elsewhere'
+                : code + ' · ' + REGIONS[region].label
+                    + (cultures.indexOf('muslim') !== -1 ? ' + 穆斯林组' : '');
+        }
+        if (select) select.value = code;
     }
     if (select) {
         select.addEventListener('change', function () {
-            var p = select.value;
-            try { localStorage.setItem(KEY, p); } catch (e) {}
-            apply(p);
+            var c = select.value;
+            try { localStorage.setItem(KEY, c); } catch (e) {}
+            apply(c);
         });
     }
     apply(saved);
@@ -1163,8 +1610,8 @@ def render_foods() -> str:
     cards = []
     for i, (name, desc, price) in enumerate(FOODS):
         fits = "".join(
-            f'<span class="fit" data-profile="{p}">{esc(note)}</span>'
-            for p, note in FOOD_FIT.get(i, {}).items()
+            f'<span class="fit" data-{"region" if g in REGION_GROUPS else "profile"}="{g}">{esc(note)}</span>'
+            for g, note in FOOD_FIT.get(i, {}).items()
         )
         cards.append(
             f'<div class="food"><b>{esc(name)}</b> <span class="price">≈ {price} BYN</span>'
@@ -1346,37 +1793,49 @@ def render_blog() -> str:
     return "".join(cards)
 
 
-def render_profile_box(data: dict) -> str:
-    """访客档案内容块：每个档案一个 div，带 data-profile 属性，JS 按选择显示。
-    默认版没有块，所以 data 里没有 default。"""
+def render_group_boxes(data: dict, as_list: bool = True) -> str:
+    """按组渲染访客内容块：键是地区代码时打 data-region，键是文化组代码时
+    打 data-profile，JS 按所选国家映射到地区组 / 文化组再控制显隐。
+    默认版没有块。as_list=False 时内容是段落（博客页用），否则是列表。"""
     boxes = []
-    for profile, (title, lines) in data.items():
-        items = "".join(f"<li>{line}</li>" for line in lines)
+    for group, (title, lines) in data.items():
+        attr = "region" if group in REGION_GROUPS else "profile"
+        if as_list:
+            inner = "<ul>" + "".join(f"<li>{line}</li>" for line in lines) + "</ul>"
+        else:
+            inner = "".join(f"<p>{line}</p>" for line in lines)
         boxes.append(
-            f'<div class="profile-box" data-profile="{profile}">'
-            f"<h3>{title}</h3><ul>{items}</ul></div>"
+            f'<div class="profile-box" data-{attr}="{group}">'
+            f"<h3>{title}</h3>{inner}</div>"
         )
     return "".join(boxes)
 
 
 def render_profile_welcome() -> str:
-    """首页访客提示框：欢迎语 + 贴士 + 禁忌（放在 <main> 最前面）。"""
-    return render_profile_box(PROFILE_WELCOME)
+    """首页访客提示框：地区组框 + 文化组框（放在 <main> 最前面）。"""
+    return render_group_boxes(WELCOME_BOXES)
 
 
 def render_profile_food() -> str:
-    """美食三页的档案内容块：能吃什么 / 避开什么 + 点餐提示（放在正文后面）。"""
-    return render_profile_box(PROFILE_FOOD)
+    """美食三页的档案内容块：地区组 + 文化组，能吃什么 / 避开什么 + 点餐提示（放在正文后面）。"""
+    return render_group_boxes(FOOD_BOXES)
 
 
 def render_profile_sights() -> str:
-    """景点三页的档案内容块：轻量提示（放在正文后面）。"""
-    return render_profile_box(PROFILE_SIGHTS)
+    """景点三页的档案内容块：地区组 + 文化组提示（放在正文后面）。"""
+    return render_group_boxes(SIGHTS_BOXES)
 
 
 def profile_top(page: str) -> str:
-    """页面顶部的档案块：只有首页有欢迎框。"""
-    return render_profile_welcome() if page == "index" else ""
+    """页面顶部的档案块：首页是欢迎框；清单页是“出发前按你的地区准备”；
+    博客页是每组一段访客提示。其余页面没有。"""
+    if page == "index":
+        return render_profile_welcome()
+    if page == "checklist":
+        return render_group_boxes(CHECKLIST_BOXES)
+    if page == "blog":
+        return render_group_boxes(BLOG_BOXES, as_list=False)
+    return ""
 
 
 def profile_bottom(page: str) -> str:
@@ -1723,14 +2182,21 @@ def render_nav(current: str) -> str:
     for page, label in NAV_PAGES:
         cls = ' class="active"' if page == current else ""
         links.append(f'<a href="{page}.html"{cls}>{label}</a>')
+    groups = []
+    for region, countries in COUNTRY_OPTIONS:
+        label = REGION_GROUPS[region][0]
+        opts = "".join(
+            f'<option value="{code}">{esc(name)} ({code})</option>'
+            for code, name in countries
+        )
+        groups.append(f'<optgroup label="{esc(label)}">{opts}</optgroup>')
     picker = (
         '<label class="visitor-pick">🌍 Where are you from? '
         '<select id="visitor-profile">'
-        + "".join(
-            f'<option value="{value}">{esc(label)}</option>'
-            for value, label in PROFILES
-        )
-        + "</select></label>"
+        '<option value="default">Europe / elsewhere (default)</option>'
+        + "".join(groups)
+        + "</select>"
+        '<span class="visitor-badge" id="visitor-badge">默认版 · Europe / elsewhere</span></label>'
     )
     return "<nav>\n  " + "\n  ".join(links) + "\n  " + picker + "\n</nav>"
 
@@ -1788,7 +2254,7 @@ def main() -> None:
     print(f"中国食品店 {len(CHINESE_STORES)} 家 · 买菜提醒 {len(CHINESE_FOOD_TIPS)} 条")
     print(f"FAQ {len(FAQS)} 条 · 清单 {sum(len(items) for _g, items in CHECKLIST)} 项（{len(CHECKLIST)} 组）· 博客 {len(BLOG_POSTS)} 篇")
     print("基石金字塔：景点 1 篇基石 + 2 篇支撑 · 美食 1 篇基石 + 2 篇支撑（共 6 个新页面）")
-    print(f"访客档案：{len(PROFILES)} 组（default / china / muslim / india）· 选择器在导航栏，选择存 localStorage")
+    print(f"访客档案：{len(REGION_GROUPS)} 个地区组（{sum(len(v[1]) for v in REGION_GROUPS.values())} 个国家代码）+ {len(CULTURE_GROUPS)} 个文化组 · 国家下拉框在导航栏，徽章显示国家代码 + 地区组，选择存 localStorage（国家代码），旧存值 china/muslim/india 映射到 CN/TR/IN")
 
 
 if __name__ == "__main__":

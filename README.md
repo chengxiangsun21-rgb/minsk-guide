@@ -195,6 +195,69 @@ python generate.py
 - 访客档案：导航栏选国家 / 地区，首页、美食页、景点页的内容跟着变
   （吃什么、避开什么、禁忌、祈祷场所），选择存浏览器里，换页后保持。
 - 页脚有访问计数器：自己写的 JavaScript 计数器，显示当前浏览器的访问次数。
+
+## 访客个性化大升级：按国家代码的地区组合配置（2026-12-10 晚，老师要求的第 3 点）
+
+上一版（同日白天）只有 4 个档案、内容较少，换了选项在 checklist / blog
+两页上完全看不出变化。这次升级只加法、不改现有内容：
+
+- **地区组（国家代码写死）**：东欧区 BY + RU + UA + PL + LT + LV + EE；
+  西欧区是 38 国免签名单的其余 34 国（DE、FR、GB、IT、ES、NL、AT、CH、
+  SE、NO、DK、FI、BE、IE、PT、GR、CZ、HU、SK、HR、RO、BG、SI、MT、LU、
+  IS、LI、MC、AD、SM、VA、BA、MK、CY；PL、LT、LV、EE 在东欧区）；美洲区
+  US + CA + BR + MX + AR + CL + UY + PE + CO + VE + EC；中东区 TR + SA +
+  AE + EG + IL + QA + KW + BH + JO + LB + OM + IQ + IR + YE + AZ；亚洲区
+  CN + JP + KR + IN + SG + TH + ID + MY + VN + PH + KZ + UZ + KG + TJ +
+  TM + MN + PK + AF + BD。
+  再加一个跨地区的**穆斯林国家组**（TR、SA、AE、EG、ID、MY、KZ、UZ、
+  KG、TJ、TM、QA、KW、BH、JO、LB、OM、IQ、IR、AZ、PK、AF、BD），用于清真内容。
+- **选择器改成国家下拉框**：按地区分组（optgroup）列出 33 个常见国家，
+  每个国家带代码；选后导航栏选择器旁边显示徽章，如 `CN · 亚洲区`、
+  `TR · 中东区 + 穆斯林组`，默认项显示 `默认版 · Europe / elsewhere`。
+  仍用手动选择，**没有加 IP 自动识别**。
+- **切换逻辑**：内容块按地区组（`data-region`）和文化组（`data-profile`）
+  打标签，JS 按所选国家映射到地区组再控制显隐；一个国家可同时属于一个
+  地区组和一个文化组（如 TR = 中东区 + 穆斯林组），两组内容块都显示；
+  默认项什么额外块都不显示。localStorage 里存国家代码（key 不变，
+  仍是 `minsk-visitor-profile`）；旧存值 china / muslim / india 映射到
+  CN / TR / IN，非法值回落默认。刷新、换页后恢复。
+- **内容大幅增加**：首页每个地区/文化组各一个欢迎框（签证、语言、货币
+  支付、交通、紧急电话，5–6 条；中国/穆斯林/印度三组在旧框基础上各加
+  2 条）；美食三页每组一个“能吃什么 / 避开什么”小节（共 8 组），每道菜
+  对 8 组都打 ✓/⚠/✗ 标注（4 道菜 × 8 组 = 32 条）；景点三页每组提示
+  4–5 条（共 8 组）；checklist 页新增“出发前按你的地区准备”（8 组，
+  每组 3–4 条）；blog 页每组一段访客提示（8 组）；FAQ 从 9 条加到 12 条
+  （新增签证、清真/素食、支付各 1 条）。现在 10 个页面换了选项都有变化。
+- **事实核实（2026-12-10 web search）**：38 个欧洲国家 30 天免签至
+  2027-12-31（PL/LT/LV 90 天，需 €10,000 医疗保险、住满 10 天要登记、
+  免签不可续去俄罗斯）——白俄罗斯外交部 mfa.gov.by；中国 30 天/次、
+  每年 90 天（FAQ 第 1 条已有说法）；俄罗斯自由流动；土耳其 30 天；
+  加拿大/日本/韩国/新加坡/印尼/马来西亚/沙特/阿联酋经机场 30 天免签；
+  巴西 90 天、墨西哥经机场 30 天；美国不在免签名单内，需提前办电子签
+  （2025 年 3 月起对 67 国开放）；印度/埃及经机场免签须另持有效多次
+  申根签；哈萨克斯坦/乌兹别克斯坦 90 天；泰国、越南写的是“出行前确认
+  是否需要签证或电子签”。不确定的政策一律没写死天数。
+  来源：mfa.gov.by/en/visa/freemove/europe/、
+  en.wikipedia.org/wiki/Visa_policy_of_Belarus、
+  blog.wego.com/belarus-visa-free-countries/。
+- **验证**：重新生成全部 10 页；`node --check` 验过每页全部内联 JS；
+  diff 确认现有文字只增不改（删掉的行只是旧选择器、旧 JS 和被原样重写
+  的旧内容块）；用 node + DOM 桩实测 26 项切换逻辑全过（CN → 亚洲区 +
+  中国组、BY/RU → 东欧区、TR → 中东区 + 穆斯林组、回默认、非法存值回
+  落、刷新恢复、旧存值 china/muslim/india 映射）；两个金字塔正文之间仍
+  零交叉链接（新内容块里没有任何跨页链接）。
+- 代码在 `generate.py` 的 `REGION_GROUPS`、`CULTURE_GROUPS`、
+  `COUNTRY_OPTIONS`、`LEGACY_PROFILE_MAP`、`REGION_WELCOME` /
+  `REGION_FOOD` / `REGION_SIGHTS`、`CHECKLIST_BOXES`、`BLOG_BOXES`、
+  `WELCOME_BOXES` / `FOOD_BOXES` / `SIGHTS_BOXES`、`JS_PROFILE`、
+  `render_group_boxes()`、`profile_top()` / `profile_bottom()`、
+  `render_nav()` 里；FAQ 新增 3 条在 `FAQS` 末尾。
+
+演示给老师：打开首页 → 导航栏选 “China (CN)” → 徽章显示 `CN · 亚洲区`，
+首页出现亚洲区欢迎框 + 中国组欢迎框，美食卡片出现 8 组标注 → 点进
+Food guide，同一国家的“能吃什么”小节还在（localStorage 跨页保持）→
+再选 “Türkiye (TR)”，徽章变 `TR · 中东区 + 穆斯林组`，清真内容跟着变；
+选回 “Europe / elsewhere (default)” 回到默认版。
 - Yandex Metrica 计数器代码在页面 `<head>` 里（填入自己的计数器编号后生效）。
 - 单文件、无外部图片或字体：离线也能完整显示（Metrica 脚本加载不到时
   只是不统计，不影响页面显示）。

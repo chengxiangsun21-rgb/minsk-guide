@@ -219,6 +219,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 /* ---- Visitor profile picker (2026-12-10) ---- */
 .visitor-pick { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 10px; white-space: nowrap; }
 .visitor-pick select { font-size: 14px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.visitor-badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--navy); background: #fdf3e0; border: 1px solid var(--gold); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 .profile-box { display: none; background: #eef6f0; border: 1px solid #cfe4d4; border-radius: 14px; padding: 20px 22px; margin-top: 20px; }
 .profile-box h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
 .profile-box p { font-size: 14px; color: #3d4e5e; margin: 6px 0; }
@@ -248,7 +249,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
   <a href="faq.html">FAQ &amp; Feedback</a>
   <a href="checklist.html">Checklist</a>
   <a href="blog.html">Blog</a>
-  <label class="visitor-pick">🌍 Where are you from? <select id="visitor-profile"><option value="default">Europe / elsewhere</option><option value="china">China （中国）</option><option value="muslim">Muslim-majority country</option><option value="india">India （印度）</option></select></label>
+  <label class="visitor-pick">🌍 Where are you from? <select id="visitor-profile"><option value="default">Europe / elsewhere (default)</option><optgroup label="东欧区"><option value="BY">Belarus (BY)</option><option value="RU">Russia (RU)</option><option value="UA">Ukraine (UA)</option><option value="PL">Poland (PL)</option><option value="LT">Lithuania (LT)</option><option value="LV">Latvia (LV)</option><option value="EE">Estonia (EE)</option></optgroup><optgroup label="西欧区"><option value="DE">Germany (DE)</option><option value="FR">France (FR)</option><option value="GB">United Kingdom (GB)</option><option value="IT">Italy (IT)</option><option value="ES">Spain (ES)</option><option value="NL">Netherlands (NL)</option><option value="CH">Switzerland (CH)</option><option value="SE">Sweden (SE)</option></optgroup><optgroup label="美洲区"><option value="US">United States (US)</option><option value="CA">Canada (CA)</option><option value="BR">Brazil (BR)</option><option value="MX">Mexico (MX)</option></optgroup><optgroup label="中东区"><option value="TR">Türkiye (TR)</option><option value="SA">Saudi Arabia (SA)</option><option value="AE">United Arab Emirates (AE)</option><option value="EG">Egypt (EG)</option></optgroup><optgroup label="亚洲区"><option value="CN">China (CN)</option><option value="JP">Japan (JP)</option><option value="KR">South Korea (KR)</option><option value="IN">India (IN)</option><option value="SG">Singapore (SG)</option><option value="TH">Thailand (TH)</option><option value="ID">Indonesia (ID)</option><option value="MY">Malaysia (MY)</option><option value="KZ">Kazakhstan (KZ)</option><option value="UZ">Uzbekistan (UZ)</option></optgroup></select><span class="visitor-badge" id="visitor-badge">默认版 · Europe / elsewhere</span></label>
 </nav>
 <main>
   <section id="foods-eating-out">
@@ -282,7 +283,7 @@ footer .counter { margin-top: 8px; font-size: 12px; }
       <p>Cards are widely accepted in restaurants, but keep some cash for small shops and market stalls. WeChat Pay and Alipay are almost never accepted in Minsk — bring a Visa or Mastercard, or cash in BYN.</p>
     </div><div class="pyramid"><b>&uarr; Back one level</b><br>back to <a href="foods-dishes.html">Belarusian Classics on the Plate</a>.</div>
   </section>
-<div class="profile-box" data-profile="china"><h3>🇨🇳 Eating in Minsk — if you're visiting from China</h3><ul><li>What you can eat: draniki ✓ (ask whether it is fried with meat or lard) · borscht ✓ (ask for no meat if you prefer) · kvass ✓ (lightly sweet, slightly fizzy) · kolduny ⚠ (meat-filled, usually pork — ask before you order).</li><li>Hot water: ask <b>Горячая вода, пожалуйста</b> (Goryachaya voda, pozhalusta). Chopsticks: <b>Можно палочки?</b> (Mozhno palochki?).</li><li>Chinese restaurants in the centre: <b>Yangtze</b> (Ploshchad Svobody 8, 11:00–23:00), <b>Tan Chao</b> (Oktyabrskaya 19, 11:00–23:00), <b>Gu Xiang</b> (Yakuba Kolasa 37, 11:00–01:00).</li><li>Payment: WeChat Pay and Alipay are almost never accepted — bring a Visa/Mastercard or cash in BYN.</li></ul></div><div class="profile-box" data-profile="muslim"><h3>☪️ Eating in Minsk — halal notes</h3><ul><li>What you can eat: draniki ✓ (usually fine — potato-based; ask: some cafés fry in lard or serve it with meat) · borscht ⚠ (often made with meat broth — ask for a meat-free version) · kvass ⚠ (a fermented drink with a little alcohol — many visitors skip it) · kolduny ✗ (meat-filled, usually pork — skip unless a halal version is offered).</li><li>Where to eat halal: <b>Halal Doner</b> (Griboyedova 30, 10:00–23:00), <b>Ramiz</b> (6th floor, Galleria Minsk, Pobediteley Ave 9, 11:00–23:00), <b>Iskender</b> (Turkish, Komsomolskaya 34). Formal halal certification is rare in Minsk — Turkish doner shops and Central Asian restaurants are the usual reliable choice.</li><li>Useful phrases: <b>Это халяль?</b> (Eto halal'?) — Is this halal? <b>Здесь есть свинина?</b> (Zdes' yest' svinina?) — Is there pork in this? <b>Без свинины, пожалуйста</b> (Bez svininy, pozhalusta) — Without pork, please.</li></ul></div><div class="profile-box" data-profile="india"><h3>🇮🇳 Eating in Minsk — vegetarian notes</h3><ul><li>What you can eat: draniki ✓ (vegetarian-friendly potato pancakes — ask them to confirm no meat or lard) · borscht ⚠ (often made with meat broth — ask for a vegetarian version) · kvass ✓ (no meat — lightly sweet, slightly fizzy, made from dark bread) · kolduny ✗ (meat-filled — skip; ask if they have potato or mushroom dumplings).</li><li>Spice: Belarusian food is very mild — “spicy” here means a little black pepper. Bring your own chilli or ask for hot sauce if you like heat.</li><li>Missing Indian food? <b>Taj</b> (North Indian, tandoor, vegetarian options, English menu) — Romanovskaya Sloboda 26, 12:00–24:00.</li><li>Useful phrase: <b>У вас есть вегетарианские блюда?</b> (U vas yest' vegetarianskie blyuda?) — Do you have vegetarian dishes?</li></ul></div></main>
+<div class="profile-box" data-region="eastern-europe"><h3>🇧🇾 Eating in Minsk — if you're visiting from Eastern Europe</h3><ul><li>What you can eat: everything on this page — draniki ✓, borscht ✓, kvass ✓, kolduny ✓. These are your neighbours' dishes too, so nothing here will surprise you.</li><li>What to watch: kolduny are usually pork — fine unless you avoid pork. Kvass is a fermented drink with a little alcohol.</li><li>Prices: a main dish plus a drink is roughly 12–20 BYN — cheaper than in Poland or Lithuania.</li><li>Ordering: Russian is the everyday language, so you can order in Russian. Useful phrases are on the “Eating Out” page.</li></ul></div><div class="profile-box" data-region="western-europe"><h3>🇪🇺 Eating in Minsk — if you're visiting from Western Europe</h3><ul><li>What you can eat: draniki ✓ (potato pancakes with sour cream) · borscht ✓ (beetroot soup — ask if it is made with meat broth) · kvass ✓ (lightly sweet, slightly fizzy) · kolduny ✓ (meat dumplings, usually pork).</li><li>What to watch: portions are hearty — one main dish is a full meal. Kvass contains a little alcohol. Vegetarian? Ask for a meat-free borscht or potato draniki without meat.</li><li>Allergies: tell the waiter — <b>У меня аллергия на…</b> (U menya allergiya na…) — I am allergic to…</li><li>Paying: cards are widely accepted in restaurants; keep some cash for small cafés and markets.</li></ul></div><div class="profile-box" data-region="americas"><h3>🌎 Eating in Minsk — if you're visiting from the Americas</h3><ul><li>What you can eat: draniki ✓ · borscht ✓ · kvass ✓ · kolduny ✓ (usually pork — ask if you avoid it). Belarusian food is hearty and mild — “spicy” here means a little black pepper.</li><li>What to watch: kvass is fermented and contains a little alcohol. Sour cream comes with almost everything — ask for it on the side if you prefer.</li><li>Tipping: not expected the way it is at home — rounding up the bill is plenty.</li><li>Paying: cards are widely accepted; tell your bank you are travelling so your card is not blocked.</li></ul></div><div class="profile-box" data-region="middle-east"><h3>🌍 Eating in Minsk — halal notes</h3><ul><li>What you can eat: draniki ✓ (potato-based — ask: some cafés fry in lard or serve it with meat) · borscht ⚠ (often made with meat broth — ask for a meat-free version) · kvass ⚠ (fermented, a little alcohol — many visitors skip it) · kolduny ✗ (meat-filled, usually pork — skip unless a halal version is offered).</li><li>Where to eat halal: Halal Doner (Griboyedova 30, 10:00–23:00), Ramiz (6th floor, Galleria Minsk, Pobediteley Ave 9, 11:00–23:00), Iskender (Turkish, Komsomolskaya 34). Formal halal certification is rare in Minsk.</li><li>Useful phrases: <b>Это халяль?</b> (Eto halal'?) — Is this halal? <b>Здесь есть свинина?</b> (Zdes' yest' svinina?) — Is there pork in this?</li><li>Alcohol is served in most restaurants and bars — ask for a table away from the bar if you prefer.</li></ul></div><div class="profile-box" data-region="asia"><h3>🌏 Eating in Minsk — if you're visiting from Asia</h3><ul><li>What you can eat: draniki ✓ (ask whether it is fried with meat or lard) · borscht ✓ (ask for no meat if you prefer) · kvass ✓ (lightly sweet, slightly fizzy) · kolduny ⚠ (meat-filled, usually pork — ask before you order).</li><li>What to watch: Belarusian food is very mild — “spicy” here means a little black pepper. Bring your own chilli or ask for hot sauce if you like heat.</li><li>Chinese restaurants in the centre: Yangtze (Ploshchad Svobody 8, 11:00–23:00), Tan Chao (Oktyabrskaya 19, 11:00–23:00), Gu Xiang (Yakuba Kolasa 37, 11:00–01:00). Indian: Taj (Romanovskaya Sloboda 26, 12:00–24:00, vegetarian options, English menu).</li><li>Payment: WeChat Pay and Alipay are almost never accepted — bring a Visa/Mastercard or cash in BYN.</li></ul></div><div class="profile-box" data-profile="china"><h3>🇨🇳 Eating in Minsk — if you're visiting from China</h3><ul><li>What you can eat: draniki ✓ (ask whether it is fried with meat or lard) · borscht ✓ (ask for no meat if you prefer) · kvass ✓ (lightly sweet, slightly fizzy) · kolduny ⚠ (meat-filled, usually pork — ask before you order).</li><li>Hot water: ask <b>Горячая вода, пожалуйста</b> (Goryachaya voda, pozhalusta). Chopsticks: <b>Можно палочки?</b> (Mozhno palochki?).</li><li>Chinese restaurants in the centre: <b>Yangtze</b> (Ploshchad Svobody 8, 11:00–23:00), <b>Tan Chao</b> (Oktyabrskaya 19, 11:00–23:00), <b>Gu Xiang</b> (Yakuba Kolasa 37, 11:00–01:00).</li><li>Payment: WeChat Pay and Alipay are almost never accepted — bring a Visa/Mastercard or cash in BYN.</li><li>Vegetarian or no pork? Ask <b>Без мяса, пожалуйста</b> (Bez myasa, pozhalusta) — Without meat, please. <b>Без свинины, пожалуйста</b> (Bez svininy, pozhalusta) — Without pork, please.</li></ul></div><div class="profile-box" data-profile="muslim"><h3>☪️ Eating in Minsk — halal notes</h3><ul><li>What you can eat: draniki ✓ (usually fine — potato-based; ask: some cafés fry in lard or serve it with meat) · borscht ⚠ (often made with meat broth — ask for a meat-free version) · kvass ⚠ (a fermented drink with a little alcohol — many visitors skip it) · kolduny ✗ (meat-filled, usually pork — skip unless a halal version is offered).</li><li>Where to eat halal: <b>Halal Doner</b> (Griboyedova 30, 10:00–23:00), <b>Ramiz</b> (6th floor, Galleria Minsk, Pobediteley Ave 9, 11:00–23:00), <b>Iskender</b> (Turkish, Komsomolskaya 34). Formal halal certification is rare in Minsk — Turkish doner shops and Central Asian restaurants are the usual reliable choice.</li><li>Useful phrases: <b>Это халяль?</b> (Eto halal'?) — Is this halal? <b>Здесь есть свинина?</b> (Zdes' yest' svinina?) — Is there pork in this? <b>Без свинины, пожалуйста</b> (Bez svininy, pozhalusta) — Without pork, please.</li><li>Vegetarian dishes: ask <b>У вас есть вегетарианские блюда?</b> (U vas yest' vegetarianskie blyuda?) — Do you have vegetarian dishes? Draniki without meat is the easiest safe order.</li></ul></div><div class="profile-box" data-profile="india"><h3>🇮🇳 Eating in Minsk — vegetarian notes</h3><ul><li>What you can eat: draniki ✓ (vegetarian-friendly potato pancakes — ask them to confirm no meat or lard) · borscht ⚠ (often made with meat broth — ask for a vegetarian version) · kvass ✓ (no meat — lightly sweet, slightly fizzy, made from dark bread) · kolduny ✗ (meat-filled — skip; ask if they have potato or mushroom dumplings).</li><li>Spice: Belarusian food is very mild — “spicy” here means a little black pepper. Bring your own chilli or ask for hot sauce if you like heat.</li><li>Missing Indian food? <b>Taj</b> (North Indian, tandoor, vegetarian options, English menu) — Romanovskaya Sloboda 26, 12:00–24:00.</li><li>Useful phrase: <b>У вас есть вегетарианские блюда?</b> (U vas yest' vegetarianskie blyuda?) — Do you have vegetarian dishes?</li><li>No beef worries here: beef is rarely in these dishes — kolduny are usually pork. Paneer and dal are not on local menus — Taj (above) is the place for Indian food.</li></ul></div></main>
 <footer>
   明斯克 · Minsk City Guide — a short Minsk guide generated by the Python script generate.py.
   Edit the data in the script and run it again to update the page.
@@ -302,24 +303,68 @@ footer .counter { margin-top: 8px; font-size: 12px; }
 <script>
 (function () {
     var KEY = 'minsk-visitor-profile';
-    var VALID = ['default', 'china', 'muslim', 'india'];
+    var LEGACY = { china: 'CN', muslim: 'TR', india: 'IN' };
+    var REGIONS = {
+        'eastern-europe': { label: '东欧区', countries: ['BY', 'RU', 'UA', 'PL', 'LT', 'LV', 'EE'] },
+        'western-europe': { label: '西欧区', countries: ['DE', 'FR', 'GB', 'IT', 'ES', 'NL', 'AT', 'CH', 'SE', 'NO', 'DK', 'FI', 'BE', 'IE', 'PT', 'GR', 'CZ', 'HU', 'SK', 'HR', 'RO', 'BG', 'SI', 'MT', 'LU', 'IS', 'LI', 'MC', 'AD', 'SM', 'VA', 'BA', 'MK', 'CY'] },
+        'americas': { label: '美洲区', countries: ['US', 'CA', 'BR', 'MX', 'AR', 'CL', 'UY', 'PE', 'CO', 'VE', 'EC'] },
+        'middle-east': { label: '中东区', countries: ['TR', 'SA', 'AE', 'EG', 'IL', 'QA', 'KW', 'BH', 'JO', 'LB', 'OM', 'IQ', 'IR', 'YE', 'AZ'] },
+        'asia': { label: '亚洲区', countries: ['CN', 'JP', 'KR', 'IN', 'SG', 'TH', 'ID', 'MY', 'VN', 'PH', 'KZ', 'UZ', 'KG', 'TJ', 'TM', 'MN', 'PK', 'AF', 'BD'] }
+    };
+    var CULTURES = {
+        muslim: ['TR', 'SA', 'AE', 'EG', 'ID', 'MY', 'KZ', 'UZ', 'KG', 'TJ', 'TM', 'QA', 'KW', 'BH', 'JO', 'LB', 'OM', 'IQ', 'IR', 'AZ', 'PK', 'AF', 'BD'],
+        china: ['CN'],
+        india: ['IN']
+    };
     var select = document.getElementById('visitor-profile');
+    var badge = document.getElementById('visitor-badge');
     var saved = 'default';
     try { saved = localStorage.getItem(KEY) || 'default'; } catch (e) { saved = 'default'; }
-    if (VALID.indexOf(saved) === -1) saved = 'default';
-    function apply(profile) {
-        var blocks = document.querySelectorAll('[data-profile]');
-        for (var i = 0; i < blocks.length; i++) {
-            var want = blocks[i].getAttribute('data-profile').split(' ');
-            blocks[i].style.display = want.indexOf(profile) !== -1 ? 'block' : 'none';
+    if (LEGACY[saved]) saved = LEGACY[saved];
+    function lookup(code) {
+        for (var r in REGIONS) {
+            if (REGIONS[r].countries.indexOf(code) !== -1) return r;
         }
-        if (select) select.value = profile;
+        return null;
+    }
+    function culturesFor(code) {
+        var out = [];
+        for (var c in CULTURES) {
+            if (CULTURES[c].indexOf(code) !== -1) out.push(c);
+        }
+        return out;
+    }
+    if (saved !== 'default' && !lookup(saved)) saved = 'default';
+    function apply(code) {
+        var region = code === 'default' ? null : lookup(code);
+        var cultures = code === 'default' ? [] : culturesFor(code);
+        var blocks = document.querySelectorAll('[data-region], [data-profile]');
+        for (var i = 0; i < blocks.length; i++) {
+            var show = false;
+            var dr = blocks[i].getAttribute('data-region');
+            if (dr && region && dr.split(' ').indexOf(region) !== -1) show = true;
+            var dp = blocks[i].getAttribute('data-profile');
+            if (dp) {
+                var want = dp.split(' ');
+                for (var j = 0; j < want.length; j++) {
+                    if (cultures.indexOf(want[j]) !== -1) show = true;
+                }
+            }
+            blocks[i].style.display = show ? 'block' : 'none';
+        }
+        if (badge) {
+            badge.textContent = (code === 'default' || !region)
+                ? '默认版 · Europe / elsewhere'
+                : code + ' · ' + REGIONS[region].label
+                    + (cultures.indexOf('muslim') !== -1 ? ' + 穆斯林组' : '');
+        }
+        if (select) select.value = code;
     }
     if (select) {
         select.addEventListener('change', function () {
-            var p = select.value;
-            try { localStorage.setItem(KEY, p); } catch (e) {}
-            apply(p);
+            var c = select.value;
+            try { localStorage.setItem(KEY, c); } catch (e) {}
+            apply(c);
         });
     }
     apply(saved);
