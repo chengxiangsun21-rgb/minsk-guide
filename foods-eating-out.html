@@ -358,7 +358,9 @@ footer .counter { margin-top: 8px; font-size: 12px; }
             applyLanguage(l);
         });
     }
-    applyLanguage(paramLang() || storedLang() || 'en');
+    var p = paramLang();
+    if (p) storeLang(p);
+    applyLanguage(p || storedLang() || 'en');
 })();
 </script>
 <script>

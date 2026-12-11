@@ -2190,6 +2190,8 @@ JS_PROFILE = """
 """
 
 # 语言切换（2026-12-11）：客户端词典路线，仿照 JS_PROFILE 的做法。
+# ?lang= 参数也会存入 localStorage（2026-12-11 修复：之前只用参数不存，
+# 点站内链接换页后语言就弹回英文）；下拉框选择同样存 localStorage。
 # 词典嵌进每个页面；data-i18n 的元素换 textContent，data-i18n-html 的换
 # innerHTML，data-i18n-ph 的换 placeholder。带 data-n 的元素把数字当作
 # {n} 代入。切换是纯手动，不碰国家选择；动态文案（收藏、规划器、清单、
@@ -2260,7 +2262,9 @@ JS_I18N_TEMPLATE = """
             applyLanguage(l);
         });
     }
-    applyLanguage(paramLang() || storedLang() || 'en');
+    var p = paramLang();
+    if (p) storeLang(p);
+    applyLanguage(p || storedLang() || 'en');
 })();
 """
 

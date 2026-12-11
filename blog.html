@@ -359,7 +359,9 @@ My advice: warm up with a bowl of borscht, buy a pair of felt souvenirs at the m
             applyLanguage(l);
         });
     }
-    applyLanguage(paramLang() || storedLang() || 'en');
+    var p = paramLang();
+    if (p) storeLang(p);
+    applyLanguage(p || storedLang() || 'en');
 })();
 </script>
 <script>
