@@ -291,3 +291,47 @@ Food guide，同一国家的“能吃什么”小节还在（localStorage 跨页
   `index.html?country=CN`、`index.html?country=TR`、
   `index.html?country=US`，打开就是对应国家的内容，换页后参数不带走、
   按手动选择/自动检测继续。
+
+## 2026-12-11：多语言切换（英语 / 俄语 / 中文，手动切换）
+
+- 导航栏国家下拉框旁边新增 “🌐 Language / Язык / 语言” 下拉框，
+  10 个页面都有。切换是**纯手动**：选国家不会自动换语言，也不按 IP
+  判断语言。选择存浏览器 `localStorage`（key `minsk-language`），
+  换页、刷新后保持；地址栏支持 `?lang=en|ru|zh` 参数，优先级：
+  `?lang=` 参数 > localStorage 手动选择 > 默认英文。切换后更新
+  `<html lang>` 属性和页面标题（`<title>`）。
+- 翻译范围：导航、页脚、首页 hero、首页 8 个栏目、子页标题和导语、
+  FAQ 问答、清单分组和条目、生存工具包、美食/景点名称和简介、
+  规划器/反馈表/收藏等交互文案、按地区组分的欢迎框和美食标注、
+  金字塔面包屑和上下级链接盒、博客标题/摘要/日期。共 **500 条**
+  （词典 `I18N`，英/俄/中三种语言都有值，无空值）。
+- 专名处理：景点/美食名保留原文并给出常用译名（如 Draniki →
+  Драники / 土豆饼）。俄语和中文按旅游指南语气写，检查过占位符
+  `{n}`、`{done}` 等和 HTML 标签原样保留。
+- 技术路线：客户端词典。`generate.py` 仍是唯一来源，词典嵌进每个页面
+  的第一个 `<script>`（`JS_I18N`，`js_i18n_script()` 生成）；页面元素
+  打 `data-i18n`（换文字）、`data-i18n-html`（换带标签的内容）、
+  `data-i18n-ph`（换输入框提示）标记，切换时 JS 按标记替换；动态文案
+  （收藏数、规划器总价、清单进度、反馈列表）由各自脚本在切换后重渲染
+  （`window.__refreshFavs` / `__calcPlan` / `__updateCheck` /
+  `__renderFeedback`）。国家个性化（`JS_PROFILE`）一字未动，语言选择
+  与国家选择互不影响（不同的 localStorage key）。
+- **仍显示英文的内容（回落清单）**：3 篇博客正文（`blog_0/1/2_body`，
+  长文，只翻了标题/摘要/日期）；6 篇金字塔文章的正文段落
+  （`sights-guide`、`sights-old-town`、`sights-landmarks`、
+  `foods-guide`、`foods-dishes`、`foods-eating-out` 的 `<h3>`/`<p>`/
+  `<ul>` 正文，标题和导语已翻译）；专名与数字本身：景点本地名
+  （如 Площадь Победы）、中国食品店名/地址/电话/营业时间、国家下拉框
+  里的国家英文名与地区组中文标签（`东欧区` 等，2026-12-10 既有设计，
+  未动）、货币代码 BYN/CNY、页眉 `MINSK · BELARUS` 与站名。
+- 翻译工作文件在 `../i18n-work/`（不在仓库上传包里）：`extract_i18n.py`
+  （从 `generate.py` 抽取 500 条英文进 `src/*.json`）、`out/*.json`
+  （俄/中译文）、`merge_i18n.py`（校验占位符与标签后合并进
+  `generate.py` 的 `I18N` 词典）、`check_i18n_coverage.py`（对照生成
+  的 10 页核查 key 完整性）、`test_i18n_switch.js`（Node + DOM 桩，
+  26 项切换逻辑全过：默认英文、localStorage、`?lang=` 优先级、非法值
+  回落、下拉框切换存值、语言与国家互不干扰、`<html lang>` 与标题跟随、
+  `{n}` 占位符替换）。另有 `node --check` 验过 10 页全部 35 段内联 JS。
+- 演示给老师：打开首页 → 导航栏选 “Русский” 或 “中文”，整页跟着变；
+  想直接看某语言，在地址栏后面加参数，例如
+  `index.html?lang=ru`、`index.html?lang=zh`。
